@@ -75,9 +75,9 @@ export function enquirySubject(e: Enquiry): string {
 
 export function enquiryEmailHtml(e: Enquiry): string {
   const row = (k: string, v: string) =>
-    `<tr><td style="padding:6px 12px 6px 0;color:#4d5f58;vertical-align:top"><b>${k}</b></td><td style="padding:6px 0">${escapeHtml(v) || "-"}</td></tr>`;
-  return `<div style="font-family:Arial,sans-serif;color:#132A24;font-size:15px">
+    `<tr><td style="padding:6px 12px 6px 0;color:#5b635d;vertical-align:top"><b>${k}</b></td><td style="padding:6px 0">${escapeHtml(v) || "-"}</td></tr>`;
+  return `<div style="font-family:Arial,sans-serif;color:#2D5A47;font-size:15px">
 <h2 style="margin:0 0 12px">New consultancy enquiry</h2>
 <table>${row("Name", e.name)}${row("Work email", e.email)}${row("Company", e.company)}${row("Team size", e.teamSize)}${row("Service", SERVICE_LABEL[e.service])}${row("Message", e.message).replace("<td style=\"padding:6px 0\">", "<td style=\"padding:6px 0;white-space:pre-wrap\">")}</table>
-<p style="color:#4d5f58;font-size:13px;margin-top:16px">Reply directly to ${escapeHtml(e.email)}.</p></div>`;
+<p style="color:#5b635d;font-size:13px;margin-top:16px">Reply directly to ${escapeHtml(e.email)}.</p></div>`;
 }

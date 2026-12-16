@@ -1,7 +1,7 @@
 // Generates the Kaur Care consultancy site (static HTML) into public/consultancy/.
 // Pages: index (/), employers, advisory, about, legal, insights hub + articles.
 // Run: node scripts/generate-consultancy.mjs
-// Design tokens live in public/consultancy/site.css (see DESIGN.md).
+// Uses the existing Kaur Care brand palette, defined in public/consultancy/site.css (see DESIGN.md).
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,7 +70,7 @@ function nav() {
 function footer() {
   return `<footer><div class="wrap">
 <div class="cols">
-<div><div class="logo" style="color:#F9F7F3;display:inline-block;margin-bottom:10px">KAUR CARE</div>
+<div><div class="logo" style="color:#fff;display:inline-block;margin-bottom:10px">KAUR CARE</div>
 <p>UK health navigation and policy consultancy for employers, charities and health organisations.</p>
 <p><a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a></p></div>
 <div><h4>Work with us</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
@@ -111,7 +111,7 @@ function page({ path, title, description, body, schema, noBanner, type = "websit
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Kaur Care"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}">
-<meta name="theme-color" content="#132A24">
+<meta name="theme-color" content="#2D5A47">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${FONTS}
 <link rel="stylesheet" href="/consultancy/site.css">
@@ -201,7 +201,7 @@ ${pillar("For charities, ICBs &amp; health tech", "Health equity &amp; pathway a
 <section id="tools-showcase" class="dark"><div class="wrap">
 <p class="kicker">Free NHS tools</p>
 <h2>Built on practical frameworks, not vague advice</h2>
-<p class="lead" style="margin-bottom:30px;color:rgba(249,247,243,.82)">These interactive tools are free to try and show how we think. They are the same frameworks we teach in workshops.</p>
+<p class="lead" style="margin-bottom:30px;color:rgba(255,255,255,.86)">These interactive tools are free to try and show how we think. They are the same frameworks we teach in workshops.</p>
 <div class="grid3">
 <article class="card"><h3>NHS Right to Choose letter generator</h3><p>Draft a clear, polite written request to your GP, with a reply deadline.</p><a class="arrow" href="/tools/right-to-choose">Open the tool &rarr;</a></article>
 <article class="card"><h3>SBAR GP appointment brief builder</h3><p>Turn a messy list of worries into a one-page brief you can read out or hand over.</p><a class="arrow" href="/tools/sbar">Open the tool &rarr;</a></article>
