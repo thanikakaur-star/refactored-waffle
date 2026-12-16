@@ -367,7 +367,7 @@ describe("Consultancy site", () => {
   });
 
   it("serves the consultancy pages, insights and the tool routes", async () => {
-    for (const p of ["/employers", "/advisory", "/about", "/legal", "/insights", "/insights/beyond-fit-notes-sbar-gp-communication"]) {
+    for (const p of ["/employers", "/advisory", "/about", "/legal", "/glossary", "/insights", "/insights/beyond-fit-notes-sbar-gp-communication"]) {
       const res = await fetch(`${BASE}${p}`);
       expect(res.status, p).toBe(200);
       expect(await res.text(), p).toContain("/consultancy/site.css");
@@ -377,6 +377,12 @@ describe("Consultancy site", () => {
       expect(res.status, p).toBe(200);
       expect(await res.text(), p).toContain("data-kc");
     }
+  });
+
+  it("gives individuals a visible door from the consultancy homepage", async () => {
+    const home = await (await fetch(`${BASE}/`)).text();
+    expect(home).toContain('href="/nhs-search"');
+    expect(home).toContain("Looking for help with your own appointment?");
   });
 
   it("states the clinical scope in every page footer", async () => {

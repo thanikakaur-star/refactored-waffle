@@ -1653,7 +1653,7 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(wantsApp ? publicDir : consultancyDir, wantsApp ? "fast-track.html" : "index.html"));
 });
 // Consultancy pages.
-for (const page of ["employers", "advisory", "about", "legal"]) {
+for (const page of ["employers", "advisory", "about", "legal", "glossary"]) {
   app.get(`/${page}`, (_req, res) => {
     res.sendFile(path.join(consultancyDir, `${page}.html`));
   });

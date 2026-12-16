@@ -43,6 +43,7 @@ function nav() {
   return `<nav class="nav" aria-label="Main"><div class="wrap">
 <a class="logo" href="/" aria-label="Kaur Care home"><img class="emblem" src="/logo-emblem.png" alt="" width="40" height="40"><img class="wm" src="/consultancy/logo-wordmark.png" alt="Kaur Care" width="125" height="28"></a>
 <div class="links">
+<a href="/nhs-search">For Individuals</a>
 <a href="/employers">For Employers</a>
 <a href="/advisory">Advisory &amp; Audits</a>
 <div class="dropdown"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Free NHS Tools ${CHEV}</button>
@@ -59,6 +60,7 @@ function nav() {
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false">${MENU}</button>
 </div></nav>
 <div class="drawer" aria-label="Mobile menu">
+<a href="/nhs-search">For Individuals</a>
 <a href="/employers">For Employers</a>
 <a href="/advisory">Advisory &amp; Audits</a>
 <a href="/insights">Insights</a>
@@ -81,7 +83,7 @@ function footer() {
 <p><a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a></p></div>
 <div><h4>Work with us</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
 <div><h4>Free NHS tools</h4><ul><li><a href="/tools/right-to-choose">Right to Choose letters</a></li><li><a href="/tools/sbar">SBAR GP brief</a></li><li><a href="/tools/pharmacy-first">Pharmacy First checker</a></li><li><a href="/nhs-search">NHS search</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="/insights">Insights</a></li><li><a href="/about">About</a></li><li><a href="/legal">Legal and data protection</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/insights">Insights</a></li><li><a href="/about">About</a></li><li><a href="/glossary">Plain-English glossary</a></li><li><a href="/legal">Legal and data protection</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
 </div>
 <div class="legalbox"><p><strong>Scope of service.</strong> ${esc(DISCLAIMER)}</p><p>${esc(DATA_LINE)}</p><p>&copy; ${new Date().getFullYear()} Kaur Care. All rights reserved.</p></div>
 </div></footer>`;
@@ -142,8 +144,8 @@ const pathwayCard = `<div class="pcard" aria-label="Illustrative pathway compari
 <li>Do not know that a choice of provider may be available.</li>
 <li>Chase only when something has already gone wrong.</li></ol></div>
 <div data-panel="nav" hidden><ol>
-<li><span><span class="tag">SBAR</span>Arrive with a brief: situation, background, assessment and what you are asking for.</span></li>
-<li><span><span class="tag">Right to Choose</span>Ask in writing about choice of provider where it applies.</span></li>
+<li><span><span class="tag">SBAR</span>Arrive with a one-page brief (SBAR is a simple four-step way to say what matters) and what you are asking for.</span></li>
+<li><span><span class="tag">Right to Choose</span>Ask in writing whether you can be seen at a different NHS clinic, where it applies.</span></li>
 <li><span><span class="tag">Ref</span>Note the referral date and reference, and diarise a polite chase.</span></li>
 <li><span><span class="tag">Work</span>Start the adjustments conversation early, not after a long absence.</span></li></ol></div>
 <p class="note">Illustrative only. Navigation does not guarantee a faster appointment, a diagnosis or a particular waiting time.</p></div>`;
@@ -189,13 +191,24 @@ const home = page({
 <div class="reveal">
 <span class="eyebrow">UK health navigation &amp; policy consultancy</span>
 <h1>Policy, <em>Clarity</em> &amp; Care.</h1>
-<p class="lead">Translating NHS policy into practical pathways for UK workplaces and people. We help employers cut waiting-list absenteeism and equip teams to navigate NHS referrals, neurodiversity pathways and primary care.</p>
+<p class="lead">Translating NHS policy into practical pathways for UK workplaces and people. We help employers cut waiting-list absenteeism and equip teams to navigate NHS referrals, neurodiversity assessments and primary care.</p>
 <div class="btns"><a class="btn primary" href="/employers#book" data-book="workshop">Book a Corporate Workshop</a><a class="btn ghost" href="#tools-showcase">Explore Free NHS Tools ${"&rarr;"}</a></div>
 <ul class="trust"><li>NMC-registered NHS nurse</li><li>LSE MSc Global Health Policy</li><li>${esc(TRUST_DATA)}</li></ul>
 </div>
 <div class="reveal"><div class="frame">${pathwayCard}<span class="annot">bridging NHS policy &amp; frontline reality</span></div></div>
 </div></div></section>
 <div class="kint"></div>
+
+<section style="padding:48px 0"><div class="wrap"><div class="card alt duo">
+<div class="reveal"><span class="kicker">For individuals</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">Looking for help with your own appointment?</h2>
+<p style="font-size:1rem;max-width:46ch">Start with the NHS search, then use the tools to know what you can ask for and what to say. In plain English, for England.</p></div>
+<div class="reveal" style="display:grid;gap:10px">
+<a class="btn primary" href="/nhs-search">Search NHS care near you ${"&rarr;"}</a>
+<a class="btn ghost" href="/tools/right-to-choose">Write a letter to ask for a different clinic</a>
+<a class="btn ghost" href="/tools/pharmacy-first">See what a pharmacist can help with</a>
+<a class="btn ghost" href="/tools/sbar">Prepare a one-page note for your GP</a>
+<p class="fine" style="margin:4px 0 0">Navigation and communication help. Not medical advice.</p></div>
+</div></div></section>
 
 <section><div class="wrap">
 <div class="reveal"><span class="kicker">Why employers hire Kaur Care</span>
@@ -412,6 +425,35 @@ const legal = page({
 </div>`,
 });
 
+
+// ---------- Glossary ----------
+const TERMS = [
+  ["Health policy", "The rules and decisions about how healthcare is paid for, organised and used, including who can get care, where, and how quickly."],
+  ["Primary care", "The first place most people go for health help: GP practices, pharmacies, dentists and opticians."],
+  ["Referral", "When your GP asks another NHS service, such as a hospital clinic, to see you."],
+  ["Right to Choose", "In England, for a first outpatient appointment, you can often ask your GP to refer you to a different NHS-funded hospital or clinic, where it is clinically appropriate. You have to ask your GP, and it is not a promise of a faster date."],
+  ["Pharmacy First", "An NHS England service where pharmacists can advise on, and sometimes treat, a set of common conditions without a GP appointment. Age limits and exclusions apply."],
+  ["SBAR", "Situation, Background, Assessment, Recommendation. A four-step way to explain something clearly in a short time. Clinicians use it, and we adapt it so you can say what matters in a GP appointment."],
+  ["Fit note", "A note from a healthcare professional about whether someone can work. It can say \"not fit for work\" or \"may be fit for work\" with changes, such as a phased return or different duties."],
+  ["Self-certification", "In England, an employee can say they were ill for the first seven calendar days without a fit note. After that, employers usually ask for one."],
+  ["Reasonable adjustments", "Changes an employer may need to make so that someone with a disability can do their job, under the Equality Act 2010. A formal diagnosis is not always needed first."],
+  ["EAP (employee assistance programme)", "A confidential support service, often a phone line or counselling, that some employers pay for. It supports wellbeing. It does not help someone move an NHS referral forward."],
+  ["ICB (integrated care board)", "The NHS organisation that plans and buys local health services in an area of England."],
+  ["Health navigation", "Helping people understand and use the health services that already exist. It is not diagnosis, treatment or medical advice."],
+];
+const glossaryPage = page({
+  path: "/glossary",
+  title: "Plain-English Glossary of NHS Terms | Kaur Care",
+  description: "Plain-English explanations of common NHS and workplace health terms in England, including Right to Choose, Pharmacy First, SBAR, fit notes and EAPs.",
+  body: `<div class="prose">
+<span class="kicker">Glossary</span><h1 style="font-size:clamp(2rem,4.4vw,3rem)">NHS terms, in plain English</h1>
+<p class="lead">Short explanations of the words you hear in NHS and workplace health conversations. Written for England, in everyday language.</p>
+${TERMS.map(([t, d]) => `<h3 style="font-size:1.1rem">${esc(t)}</h3><p>${esc(d)}</p>`).join("")}
+<div class="related"><strong>Want to use these routes?</strong><ul><li><a href="/nhs-search">Search NHS care near you</a></li><li><a href="/tools/right-to-choose">Right to Choose letters</a></li><li><a href="/tools/sbar">One-page GP brief</a></li><li><a href="/employers#book" data-book="workshop">Bring this to your workplace</a></li></ul></div>
+<p class="fine">${esc(DISCLAIMER)}</p>
+</div>`,
+});
+
 // ---------- Insights ----------
 const insightsHub = page({
   path: "/insights",
@@ -459,6 +501,7 @@ const files = [
   ["advisory.html", advisory],
   ["about.html", about],
   ["legal.html", legal],
+  ["glossary.html", glossaryPage],
   ["insights/index.html", insightsHub],
   ...ARTICLES.map((a) => [`insights/${a.slug}.html`, articlePage(a)]),
 ];

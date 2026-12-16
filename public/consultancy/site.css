@@ -103,6 +103,7 @@ svg.i{width:1em;height:1em;vertical-align:-.12em;flex:none}
 .stagger>:nth-child(2){margin-top:44px}.stagger>:nth-child(3){margin-top:12px}
 .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
 .split.even{grid-template-columns:1fr 1fr;gap:28px}
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:34px}
 .pillar{display:flex;flex-direction:column}
 .pillar p{flex:1}
 .pillar .btn{align-self:flex-start;margin-top:6px}
@@ -110,7 +111,7 @@ svg.i{width:1em;height:1em;vertical-align:-.12em;flex:none}
   .grid3,.grid2{grid-template-columns:1fr}
   .asym{grid-template-columns:1fr}.asym>*{grid-column:auto!important;grid-row:auto!important}
   .stagger>:nth-child(n){margin-top:0}
-  .split,.split.even{grid-template-columns:1fr;gap:24px}
+  .split,.split.even,.duo{grid-template-columns:1fr;gap:24px}
   section{padding:60px 0}
 }
 
