@@ -27,8 +27,8 @@ p{margin:0 0 14px}
 .lead,.prose p,.prose li,.editorial p{font-family:var(--prose);font-size:1.3rem;line-height:1.55;color:#33403a}
 .lead{font-size:clamp(1.25rem,2vw,1.5rem);color:var(--muted);max-width:60ch}
 .editorial p{max-width:72ch}
-.mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
-.eyebrow,.kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-style:italic;color:var(--terra-d);margin:0 0 14px;display:block}
+/* Uppercase labels (.mono, .eyebrow, .kicker, .badge ...) share the global .eyebrow-label typography, see the block at the end of this file and eyebrow-label.css. */
+.eyebrow,.kicker{color:var(--terra-d);margin:0 0 14px;display:block}
 section{padding:84px 0}
 svg.i{width:1em;height:1em;vertical-align:-.12em;flex:none}
 
@@ -81,7 +81,7 @@ svg.i{width:1em;height:1em;vertical-align:-.12em;flex:none}
 .hero .wrap{width:100%}
 .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 24px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:0;margin:0;list-style:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);padding:0;margin:0;list-style:none}
 .trust li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--terra);margin-right:8px;vertical-align:middle;transform:rotate(45deg)}
 .frame{position:relative;padding:34px 28px 54px;background:var(--tint);border:1px solid var(--line);border-radius:58% 42% 46% 54% / 44% 52% 48% 56%}
 .frame .annot{position:absolute;left:12%;bottom:14px;font-family:var(--prose);font-style:italic;font-size:1.2rem;color:var(--terra-d);transform:rotate(-2deg)}
@@ -92,9 +92,9 @@ svg.i{width:1em;height:1em;vertical-align:-.12em;flex:none}
 .card{background:var(--linen);border:1px solid var(--line);border-radius:var(--corner);padding:28px;box-shadow:var(--shadow)}
 .card.alt{border-radius:var(--corner-alt)}
 .card .num{font-family:var(--mono);font-size:.8rem;color:var(--terra-d);margin-bottom:10px;letter-spacing:.08em}
-.badge{display:inline-block;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:var(--tint);color:var(--brand);border:1px solid var(--line);padding:5px 10px;margin-bottom:14px}
+.badge{display:inline-block;background:var(--tint);color:var(--brand);border:1px solid var(--line);padding:5px 10px;margin-bottom:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
-.chips li{font-family:var(--mono);font-size:.68rem;background:var(--canvas);border:1px solid var(--line);padding:4px 9px;text-transform:uppercase;letter-spacing:.04em}
+.chips li{background:var(--canvas);border:1px solid var(--line);padding:4px 9px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 /* Asymmetric layouts */
@@ -125,7 +125,7 @@ svg.i{width:1em;height:1em;vertical-align:-.12em;flex:none}
 .pcard li:first-child{border-top:0}
 .pcard li::before{content:counter(s);flex:none;width:26px;height:26px;border:1px solid var(--hair);color:var(--terra-d);font-family:var(--mono);font-size:.72rem;display:flex;align-items:center;justify-content:center}
 .pcard [data-panel][hidden]{display:none}
-.pcard .tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;background:var(--tint);border:1px solid var(--line);padding:1px 6px;margin-right:6px;color:var(--brand)}
+.pcard .tag{background:var(--tint);border:1px solid var(--line);padding:1px 6px;margin-right:6px;color:var(--brand)}
 .pcard .note{font-size:.76rem;color:var(--muted);margin:14px 0 0}
 
 /* Dark ink band */
@@ -152,13 +152,13 @@ svg.i{width:1em;height:1em;vertical-align:-.12em;flex:none}
 .prose h2{font-size:2rem;margin-top:40px}
 .prose h3{font-family:var(--ui);font-weight:700;font-size:1.05rem;margin-top:26px;letter-spacing:0;color:var(--ink)}
 .prose ul,.prose ol{padding-left:22px}
-.meta{font-family:var(--mono);color:var(--muted);font-size:.74rem;letter-spacing:.04em}
+.meta{color:var(--muted)}
 .callout{background:var(--tint);border:1px solid var(--line);border-left:3px solid var(--terra);padding:16px 20px;margin:26px 0}
 .callout p{margin:0;font-family:var(--ui);font-size:.95rem}
 .tablewrap{overflow-x:auto;margin:22px 0}
 table{border-collapse:collapse;width:100%;font-size:.92rem;font-family:var(--ui)}
 th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}
-th{background:var(--linen);font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+th{background:var(--linen)}
 .related{background:var(--linen);border:1px solid var(--line);border-radius:var(--corner);padding:22px;margin:34px 0}
 .related ul{font-family:var(--ui)}
 
@@ -195,7 +195,7 @@ footer a{color:#fff}
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
 @media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){footer .cols{grid-template-columns:1fr}}
-footer h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#f0c9b6;margin:0 0 12px;font-weight:500}
+footer h4{color:#f0c9b6;margin:0 0 12px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer .legalbox{border-top:1px solid rgba(255,255,255,.25);margin-top:34px;padding-top:22px;font-size:.8rem}
 footer .logo .emblem{width:44px;height:44px;background:rgba(255,255,255,.92);padding:5px}
@@ -212,4 +212,18 @@ html.js .reveal.in{opacity:1;transform:none}
   html{scroll-behavior:auto}
   html.js .reveal{opacity:1;transform:none;transition:none}
   .btn{transition:none}
+}
+
+/* Eyebrows, kickers and uppercase category labels: one shared typography.
+   Upright Plus Jakarta Sans Medium, uppercase, 12px, tracking 0.16em. Same values as .eyebrow-label
+   in eyebrow-label.css. Add class="eyebrow-label" to any new label and it inherits this. */
+.eyebrow-label,.eyebrow,.kicker,.mono,.meta,.badge,.chips li,.trust,.pcard .tag,th,footer h4,
+.prose .eyebrow-label,.prose .eyebrow,.prose .kicker,.prose .meta,.prose .kicker a{
+  font-family:var(--eyebrow-font,'Plus Jakarta Sans',system-ui,sans-serif);
+  font-style:normal;
+  font-weight:var(--eyebrow-weight,500);
+  font-size:var(--eyebrow-size,.75rem);
+  line-height:1.4;
+  letter-spacing:var(--eyebrow-tracking,.16em);
+  text-transform:uppercase;
 }

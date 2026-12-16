@@ -7,7 +7,7 @@
   <title>HealthProcure Intel, Global Healthcare Procurement Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-base: #000000;
@@ -369,6 +369,7 @@
       border-top-color: var(--gold);
     }
   </style>
+  <link rel="stylesheet" href="/eyebrow-label.css">
 </head>
 <body class="min-h-screen">
 
@@ -385,7 +386,7 @@
         </div>
         <div>
           <h1 style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 16px; letter-spacing: 0.2px; color: var(--gold); line-height: 1.1;">HealthProcure</h1>
-          <p class="text-xs" style="color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; font-size: 9px; margin-top: 2px;">Intel Platform</p>
+          <p class="eyebrow-label" style="color: var(--text-muted); margin-top: 2px;">Intel Platform</p>
         </div>
       </div>
     </div>
@@ -521,7 +522,7 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-8">
           <div class="stat-card glass-card p-6 fade-in stagger-1">
             <div class="flex items-center justify-between mb-3">
-              <p class="text-xs font-medium uppercase tracking-wider" style="color: var(--text-muted);">Total Tenders</p>
+              <p class="eyebrow-label" style="color: var(--text-muted);">Total Tenders</p>
               <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l7 3.5-7 3.5-7-3.5z"/><path d="M3 10l7 3.5 7-3.5M3 13.5l7 3.5 7-3.5"/></svg>
             </div>
             <p id="stat-total" class="text-3xl font-bold" style="color: var(--text-primary);">--</p>
@@ -529,7 +530,7 @@
           </div>
           <div class="stat-card glass-card p-6 fade-in stagger-2">
             <div class="flex items-center justify-between mb-3">
-              <p class="text-xs font-medium uppercase tracking-wider" style="color: var(--text-muted);">Open Tenders</p>
+              <p class="eyebrow-label" style="color: var(--text-muted);">Open Tenders</p>
               <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.8 2.8"/></svg>
             </div>
             <p id="stat-open" class="text-3xl font-bold" style="color: var(--teal);">--</p>
@@ -537,7 +538,7 @@
           </div>
           <div class="stat-card glass-card p-6 fade-in stagger-3">
             <div class="flex items-center justify-between mb-3">
-              <p class="text-xs font-medium uppercase tracking-wider" style="color: var(--text-muted);">Total Award Value</p>
+              <p class="eyebrow-label" style="color: var(--text-muted);">Total Award Value</p>
               <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6.3v7.4M12.2 8c0-1-1-1.7-2.2-1.7s-2.2.6-2.2 1.6c0 2.3 4.4 1.1 4.4 3.4 0 1-1 1.7-2.2 1.7s-2.2-.7-2.2-1.7"/></svg>
             </div>
             <p id="stat-award-value" class="text-3xl font-bold" style="color: var(--gold);">--</p>
@@ -545,7 +546,7 @@
           </div>
           <div class="stat-card glass-card p-6 fade-in stagger-4">
             <div class="flex items-center justify-between mb-3">
-              <p class="text-xs font-medium uppercase tracking-wider" style="color: var(--text-muted);">Avg Contract Value</p>
+              <p class="eyebrow-label" style="color: var(--text-muted);">Avg Contract Value</p>
               <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="var(--gold-highlight)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5h14M5 15.5v-4.2M9 15.5V6.7M13 15.5v-7"/><path d="M4 8.5l4-3.3 3.5 2 4.5-4"/></svg>
             </div>
             <p id="stat-avg-value" class="text-3xl font-bold" style="color: var(--text-primary);">--</p>
@@ -613,9 +614,9 @@
               <table class="w-full text-sm dark-table">
                 <thead>
                   <tr style="border-bottom: 1px solid rgba(148,163,184,0.1);">
-                    <th class="text-left py-3 px-4 font-medium text-xs uppercase tracking-wider" style="color: var(--text-muted);">Buyer</th>
-                    <th class="text-left py-3 px-4 font-medium text-xs uppercase tracking-wider" style="color: var(--text-muted);">Country</th>
-                    <th class="text-right py-3 px-4 font-medium text-xs uppercase tracking-wider" style="color: var(--text-muted);">Tender Count</th>
+                    <th class="text-left py-3 px-4 eyebrow-label" style="color: var(--text-muted);">Buyer</th>
+                    <th class="text-left py-3 px-4 eyebrow-label" style="color: var(--text-muted);">Country</th>
+                    <th class="text-right py-3 px-4 eyebrow-label" style="color: var(--text-muted);">Tender Count</th>
                   </tr>
                 </thead>
                 <tbody id="buyers-table"></tbody>
@@ -751,11 +752,11 @@
           <table class="w-full text-sm dark-table">
             <thead>
               <tr style="border-bottom: 1px solid rgba(148,163,184,0.1);">
-                <th class="text-left py-3 px-4 font-medium text-xs uppercase tracking-wider" style="color: var(--text-muted);">Supplier</th>
-                <th class="text-left py-3 px-4 font-medium text-xs uppercase tracking-wider" style="color: var(--text-muted);">Won</th>
-                <th class="text-left py-3 px-4 font-medium text-xs uppercase tracking-wider" style="color: var(--text-muted);">Country</th>
-                <th class="text-right py-3 px-4 font-medium text-xs uppercase tracking-wider" style="color: var(--text-muted);">Value (USD)</th>
-                <th class="text-left py-3 px-4 font-medium text-xs uppercase tracking-wider" style="color: var(--text-muted);">Awarded</th>
+                <th class="text-left py-3 px-4 eyebrow-label" style="color: var(--text-muted);">Supplier</th>
+                <th class="text-left py-3 px-4 eyebrow-label" style="color: var(--text-muted);">Won</th>
+                <th class="text-left py-3 px-4 eyebrow-label" style="color: var(--text-muted);">Country</th>
+                <th class="text-right py-3 px-4 eyebrow-label" style="color: var(--text-muted);">Value (USD)</th>
+                <th class="text-left py-3 px-4 eyebrow-label" style="color: var(--text-muted);">Awarded</th>
               </tr>
             </thead>
             <tbody id="awards-table-body"></tbody>

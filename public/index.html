@@ -91,7 +91,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -165,6 +165,7 @@
     .product-card { position:relative; transition:border-color 0.3s ease, background 0.3s ease; }
     .product-card:hover { border-color:rgba(201,169,110,0.22); background:rgba(255,255,255,0.06); }
   </style>
+  <link rel="stylesheet" href="/eyebrow-label.css">
 </head>
 <body class="antialiased">
 
@@ -224,7 +225,7 @@
 
         <!-- Left: thesis -->
         <div>
-          <p class="fade-up flex items-center gap-2.5 text-xs font-mono text-gold/80 tracking-[0.18em] uppercase mb-6">
+          <p class="fade-up flex items-center gap-2.5 text-gold/80 mb-6 eyebrow-label">
             <span class="w-1.5 h-1.5 rounded-full bg-teal-light"></span>
             The intelligence layer for global healthcare procurement
           </p>
@@ -267,7 +268,7 @@
                 <div class="animate-slide-up p-3 rounded-lg bg-white/5 border border-gold/20 hover:border-gold/40 transition-colors">
                   <div class="flex items-start justify-between gap-2">
                     <div class="flex-1 min-w-0">
-                      <p class="text-xs text-gold font-semibold uppercase tracking-wide">TED Europa • Medical Devices</p>
+                      <p class="text-gold eyebrow-label">TED Europa • Medical Devices</p>
                       <p class="text-sm text-white font-medium mt-1 truncate">MRI Equipment Supply Framework</p>
                       <p class="text-xs text-gray-400 mt-1">Contract value: €2.4M • Deadline: 45 days</p>
                     </div>
@@ -277,7 +278,7 @@
                 <div class="animate-slide-up p-3 rounded-lg bg-white/5 border border-gold/20 hover:border-gold/40 transition-colors" style="animation-delay: 1s;">
                   <div class="flex items-start justify-between gap-2">
                     <div class="flex-1 min-w-0">
-                      <p class="text-xs text-gold font-semibold uppercase tracking-wide">UK Find a Tender • Surgical Instruments</p>
+                      <p class="text-gold eyebrow-label">UK Find a Tender • Surgical Instruments</p>
                       <p class="text-sm text-white font-medium mt-1 truncate">Sterile Surgical Instruments Supply</p>
                       <p class="text-xs text-gray-400 mt-1">Contract value: £1.2M • NHS Supply Chain</p>
                     </div>
@@ -287,7 +288,7 @@
                 <div class="animate-slide-up p-3 rounded-lg bg-white/5 border border-gold/20 hover:border-gold/40 transition-colors" style="animation-delay: 2s;">
                   <div class="flex items-start justify-between gap-2">
                     <div class="flex-1 min-w-0">
-                      <p class="text-xs text-gold font-semibold uppercase tracking-wide">SAM.gov • Pharmaceuticals</p>
+                      <p class="text-gold eyebrow-label">SAM.gov • Pharmaceuticals</p>
                       <p class="text-sm text-white font-medium mt-1 truncate">Biotech Manufacturing Equipment</p>
                       <p class="text-xs text-gray-400 mt-1">Contract value: $3.8M • US Federal</p>
                     </div>
@@ -312,7 +313,7 @@
   <section id="sources" class="relative py-24 lg:py-32 bg-dark-200 overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-16 fade-up">
-        <p class="text-gold text-sm font-semibold tracking-wider uppercase mb-4">Trusted Data Sources</p>
+        <p class="text-gold mb-4 eyebrow-label">Trusted Data Sources</p>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Five Markets, One Feed</h2>
         <p class="max-w-2xl mx-auto text-gray-400 text-lg">We aggregate from the world's most authoritative healthcare procurement databases, covering every major market.</p>
       </div>
@@ -323,7 +324,7 @@
             <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="1.5"/><path stroke-linecap="round" stroke-width="1.5" d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10zM2 12h20"/></svg>
           </div>
           <h3 class="font-display text-xl font-semibold text-white mb-2 group-hover:text-gold transition-colors">TED Europa</h3>
-          <p class="text-xs text-blue-400/70 font-medium uppercase tracking-wider mb-3">European Union, 27 Member States</p>
+          <p class="text-blue-400/70 mb-3 eyebrow-label">European Union, 27 Member States</p>
           <p class="text-sm text-gray-400 leading-relaxed mb-4">Official journal of EU public procurement. 500,000+ tenders per year from 27 member states. CPV code classification. Full framework agreement tracking.</p>
           <div class="flex flex-wrap gap-2">
             <span class="text-xs px-2 py-1 rounded-md bg-blue-500/10 text-blue-400/80 border border-blue-500/10">CPV Codes</span>
@@ -337,7 +338,7 @@
             <svg class="w-7 h-7 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21V7l9-4 9 4v14M3 7l9 4m0 0l9-4m-9 4v10"/></svg>
           </div>
           <h3 class="font-display text-xl font-semibold text-white mb-2 group-hover:text-gold transition-colors">SAM.gov</h3>
-          <p class="text-xs text-red-400/70 font-medium uppercase tracking-wider mb-3">United States, Federal Government</p>
+          <p class="text-red-400/70 mb-3 eyebrow-label">United States, Federal Government</p>
           <p class="text-sm text-gray-400 leading-relaxed mb-4">US federal procurement system. $700B+ annual contract value. NAICS code mapping. Set-aside and socioeconomic categorization for small business compliance.</p>
           <div class="flex flex-wrap gap-2">
             <span class="text-xs px-2 py-1 rounded-md bg-red-500/10 text-red-400/80 border border-red-500/10">NAICS Codes</span>
@@ -351,7 +352,7 @@
             <svg class="w-7 h-7 text-teal-light" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke-width="1.5"/><path stroke-linecap="round" stroke-width="1.5" d="M21 21l-4.35-4.35"/></svg>
           </div>
           <h3 class="font-display text-xl font-semibold text-white mb-2 group-hover:text-gold transition-colors">Find a Tender</h3>
-          <p class="text-xs text-teal-light/70 font-medium uppercase tracking-wider mb-3">United Kingdom, High-Value Contracts</p>
+          <p class="text-teal-light/70 mb-3 eyebrow-label">United Kingdom, High-Value Contracts</p>
           <p class="text-sm text-gray-400 leading-relaxed mb-4">The UK's official portal for above-threshold public contracts, including NHS trusts and NHS Supply Chain tenders. Open OCDS data with CPV classification and full notice detail.</p>
           <div class="flex flex-wrap gap-2">
             <span class="text-xs px-2 py-1 rounded-md bg-teal/10 text-teal-light/80 border border-teal/10">OCDS Data</span>
@@ -365,7 +366,7 @@
             <svg class="w-7 h-7 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v12M6 12h12M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
           </div>
           <h3 class="font-display text-xl font-semibold text-white mb-2 group-hover:text-gold transition-colors">Contracts Finder</h3>
-          <p class="text-xs text-indigo-400/70 font-medium uppercase tracking-wider mb-3">United Kingdom, Local Authority &amp; NHS</p>
+          <p class="text-indigo-400/70 mb-3 eyebrow-label">United Kingdom, Local Authority &amp; NHS</p>
           <p class="text-sm text-gray-400 leading-relaxed mb-4">UK public sector contracts below the high-value threshold, local authorities, NHS trusts, and clinical service commissions including therapy, social care, and community health.</p>
           <div class="flex flex-wrap gap-2">
             <span class="text-xs px-2 py-1 rounded-md bg-indigo-500/10 text-indigo-400/80 border border-indigo-500/10">Local Authority</span>
@@ -379,7 +380,7 @@
             <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="1.5"/><path stroke-linecap="round" stroke-width="1.5" d="M2 12h20M12 2c2.5 2.8 4 6.2 4 10s-1.5 7.2-4 10c-2.5-2.8-4-6.2-4-10s1.5-7.2 4-10z"/></svg>
           </div>
           <h3 class="font-display text-xl font-semibold text-white mb-2 group-hover:text-gold transition-colors">World Bank</h3>
-          <p class="text-xs text-emerald-400/70 font-medium uppercase tracking-wider mb-3">Global, Development Financing</p>
+          <p class="text-emerald-400/70 mb-3 eyebrow-label">Global, Development Financing</p>
           <p class="text-sm text-gray-400 leading-relaxed mb-4">Procurement notices for World Bank-financed development projects worldwide, including health-sector infrastructure and equipment contracts.</p>
           <div class="flex flex-wrap gap-2">
             <span class="text-xs px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-400/80 border border-emerald-500/10">Development Projects</span>
@@ -394,7 +395,7 @@
   <section id="products" class="relative py-24 lg:py-32 bg-dark overflow-hidden">
     <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-16 fade-up">
-        <p class="text-gold text-sm font-semibold tracking-wider uppercase mb-4">Our Products</p>
+        <p class="text-gold mb-4 eyebrow-label">Our Products</p>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">What You Get</h2>
         <p class="max-w-2xl mx-auto text-gray-400 text-lg">Four distinct product offerings to match how your team consumes procurement intelligence, from raw API access to white-label enterprise feeds.</p>
       </div>
@@ -423,7 +424,7 @@
                 <li class="flex items-start gap-3 text-sm text-gray-300"><svg class="w-5 h-5 text-teal-light flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Export-ready charts for board presentations</li>
               </ul>
               <div class="glass rounded-xl p-4 mb-6">
-                <p class="text-xs text-teal-light/70 font-semibold uppercase tracking-wider mb-2">Perfect for</p>
+                <p class="text-teal-light/70 mb-2 eyebrow-label">Perfect for</p>
                 <p class="text-sm text-gray-400">Procurement managers wanting visual market intelligence, executives needing board-ready procurement reports, operations teams tracking market dynamics.</p>
               </div>
               <a href="/dashboard" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-teal/30 text-teal-light font-semibold text-sm hover:bg-teal/5 hover:border-teal/50 transition-all duration-200">
@@ -484,7 +485,7 @@
                 <li class="flex items-start gap-3 text-sm text-gray-300"><svg class="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Historical trend data for year-over-year comparison</li>
               </ul>
               <div class="glass rounded-xl p-4 mb-6">
-                <p class="text-xs text-purple-400/70 font-semibold uppercase tracking-wider mb-2">Perfect for</p>
+                <p class="text-purple-400/70 mb-2 eyebrow-label">Perfect for</p>
                 <p class="text-sm text-gray-400">Pricing strategists benchmarking against regional norms, market researchers analyzing procurement patterns, bid writers calibrating competitive proposals.</p>
               </div>
               <a href="#pricing" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-purple-500/30 text-purple-400 font-semibold text-sm hover:bg-purple-500/5 hover:border-purple-500/50 transition-all duration-200">
@@ -493,7 +494,7 @@
               </a>
             </div>
             <div class="glass rounded-xl p-6">
-              <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider mb-4">Sample Benchmark: Medical Devices (Q2 2026)</p>
+              <p class="text-gray-500 mb-4 eyebrow-label">Sample Benchmark: Medical Devices (Q2 2026)</p>
               <div class="space-y-4 overflow-x-auto">
                 <div class="min-w-[320px]">
                   <div class="flex items-center justify-between border-b border-white/5 pb-3">
@@ -534,7 +535,7 @@
                 <li class="flex items-start gap-3 text-sm text-gray-300"><svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Priority support with dedicated account manager</li>
               </ul>
               <div class="rounded-lg p-4 mb-6 border border-gold/15 bg-gold/5">
-                <p class="text-xs text-gold font-semibold uppercase tracking-wider mb-2">Perfect for</p>
+                <p class="text-gold mb-2 eyebrow-label">Perfect for</p>
                 <p class="text-sm text-gray-400">Large medical device manufacturers, pharmaceutical distributors, Group Purchasing Organizations (GPOs), and health system supply chain teams.</p>
               </div>
               <a href="#pricing" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-dark font-semibold text-sm hover:opacity-90 transition-all duration-200">
@@ -575,7 +576,7 @@
   <section id="how-it-works" class="relative py-24 lg:py-32 bg-dark-200 overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-16 fade-up">
-        <p class="text-gold text-sm font-semibold tracking-wider uppercase mb-4">How It Works</p>
+        <p class="text-gold mb-4 eyebrow-label">How It Works</p>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Four Steps to Intelligence</h2>
         <p class="max-w-xl mx-auto text-gray-400 text-lg">Raw procurement data transformed into actionable insights, delivered through a clean API and interactive dashboard.</p>
       </div>
@@ -628,7 +629,7 @@
   <section id="features" class="relative py-24 lg:py-32 bg-dark overflow-hidden">
     <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-16 fade-up">
-        <p class="text-gold text-sm font-semibold tracking-wider uppercase mb-4">Platform Capabilities</p>
+        <p class="text-gold mb-4 eyebrow-label">Platform Capabilities</p>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Intelligence at Every Layer</h2>
         <p class="max-w-xl mx-auto text-gray-400 text-lg">From raw data scraping to normalized analytics, every component is built for procurement professionals.</p>
       </div>
@@ -749,7 +750,7 @@
   <section id="pricing" class="relative py-24 lg:py-32 bg-dark-200 overflow-hidden">
     <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-16 fade-up">
-        <p class="text-gold text-sm font-semibold tracking-wider uppercase mb-4">Pricing</p>
+        <p class="text-gold mb-4 eyebrow-label">Pricing</p>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Plans that pay for themselves</h2>
         <p class="max-w-2xl mx-auto text-gray-400 text-lg">Win <span class="text-white font-medium">one</span> contract because you saw it first, and the subscription pays for itself many times over. Start free, upgrade when the intelligence is earning its keep. Billed monthly via Stripe, cancel anytime.</p>
       </div>
@@ -819,7 +820,7 @@
         <!-- Pro (Featured) -->
         <div class="fade-up relative lg:-mt-4" style="transition-delay:0.2s">
           <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-            <span class="px-4 py-1.5 rounded-full bg-gold text-dark text-xs font-bold uppercase tracking-wider">Most Popular</span>
+            <span class="px-4 py-1.5 rounded-full bg-gold text-dark eyebrow-label">Most Popular</span>
           </div>
           <div class="glass-strong rounded-lg p-6 border-2 border-gold/30 border-glow gold-glow hover-lift">
             <h3 class="font-display text-lg font-semibold text-gold mb-1">Pro</h3>
@@ -891,7 +892,7 @@
   <section class="relative py-24 lg:py-32 bg-dark overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-16 fade-up">
-        <p class="text-gold text-sm font-semibold tracking-wider uppercase mb-4">Early Feedback</p>
+        <p class="text-gold mb-4 eyebrow-label">Early Feedback</p>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">What People Are Saying</h2>
         <p class="max-w-xl mx-auto text-gray-400 text-lg">
           We're newly launched, here's genuine feedback from early conversations with procurement and healthcare teams.
@@ -920,7 +921,7 @@
   <section id="faq" class="relative py-24 lg:py-32 bg-dark-200 overflow-hidden">
     <div class="max-w-3xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-16 fade-up">
-        <p class="text-gold text-sm font-semibold tracking-wider uppercase mb-4">FAQ</p>
+        <p class="text-gold mb-4 eyebrow-label">FAQ</p>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Frequently Asked Questions</h2>
       </div>
       <div class="space-y-4 fade-up">
@@ -1355,7 +1356,7 @@
           : '<span class="text-xs px-2 py-1 rounded bg-green-500/20 text-green-300 font-medium">' + (isNew ? 'New' : 'Open') + '</span>';
         return '<div class="animate-slide-up p-3 rounded-lg bg-white/5 border border-gold/20 hover:border-gold/40 transition-colors">'
           + '<div class="flex items-start justify-between gap-2"><div class="flex-1 min-w-0">'
-          + '<p class="text-xs text-gold font-semibold uppercase tracking-wide">' + esc(SOURCE_LABELS[t.source] || titleCase(t.source)) + ' • ' + esc(titleCase(t.category)) + '</p>'
+          + '<p class="text-gold eyebrow-label">' + esc(SOURCE_LABELS[t.source] || titleCase(t.source)) + ' • ' + esc(titleCase(t.category)) + '</p>'
           + '<p class="text-sm text-white font-medium mt-1 truncate">' + esc(t.title) + '</p>'
           + (meta ? '<p class="text-xs text-gray-400 mt-1">' + esc(meta) + '</p>' : '')
           + '</div>' + badge + '</div></div>';

@@ -410,3 +410,15 @@ The B2B consultancy front door (`/`, `/employers`, `/advisory`, `/insights`, `/a
 - **Rules.** No emojis (inline SVG icons only), no stock medical imagery, no "elevate", "seamless", "unleash" or "next-gen", no personal anecdotes.
 - **Mandatory in every footer, the booking modal and the tool pages:** the non-clinical scope notice. An ICO registration is only stated when `ICO_REF` is set at generation time.
 - The free tools (`/tools/*`, `/nhs-search`) remain the consumer app, in its existing sage styling.
+
+## Eyebrow labels: `.eyebrow-label`
+
+Every eyebrow heading, section kicker and uppercase category label across the site uses one shared style, defined in `public/eyebrow-label.css` and linked from every page.
+
+- **Typography:** upright Plus Jakarta Sans Medium (500), uppercase, 12px (0.75rem), letter-spacing 0.16em. No italics and no monospace.
+- **Utility:** add `class="eyebrow-label"` to any new label and it inherits the style. Set colour, margin and display on the component itself. `.eyebrow` and `.kicker` are kept as aliases.
+- **Tokens:** `--eyebrow-font`, `--eyebrow-size`, `--eyebrow-weight`, `--eyebrow-tracking`. Page stylesheets that need a label-like element (badges, table headers, chips) group it with the same declarations or use these tokens.
+- **Tailwind pages:** do not use `uppercase`, `tracking-*`, `font-bold` or `text-xs` for labels. Use `eyebrow-label` plus a colour class. `tests/eyebrow-label.test.ts` fails if a loose `uppercase` utility returns.
+- **Font loading:** pages must load Plus Jakarta Sans weight 500 (the shared stylesheet documents the URL).
+- **Not included:** the LinkedIn banner source files (`public/linkedin-*.html`) and the PDF export (`public/kc-pdf.js`, which has Regular and Bold subsets only).
+

@@ -92,7 +92,7 @@
     .seg-btn { border: 0; background: transparent; border-radius: 10px; padding: 9px 8px; font-size: 13.5px; font-weight: 600; color: #5c564c; cursor: pointer; transition: all .15s; }
     .seg-btn:hover { color: var(--brand-primary); }
     .seg-btn.active { background: #fff; color: var(--brand-primary); box-shadow: 0 1px 2px rgba(45,90,71,.12); }
-    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow { color: var(--accent); }
     .feature-ico { width: 44px; height: 44px; border-radius: 12px; background: #EDF3EF; color: var(--brand-primary); display: flex; align-items: center; justify-content: center; }
     body.embed nav, body.embed .site-section, body.embed footer { display: none; }
     /* Multi-page router: each top-level block is a "page"; show only the current one. */
@@ -119,6 +119,7 @@
     body > footer { margin-top: auto; }
     @media print { body * { visibility: hidden; } #print-area, #print-area * { visibility: visible; } #print-area { position: absolute; left: 0; top: 0; width: 100%; } }
   </style>
+  <link rel="stylesheet" href="/eyebrow-label.css">
 </head>
 <body class="antialiased">
 
@@ -197,7 +198,7 @@
         </div>
         <p class="text-sm text-slate-muted mb-6">The search is free. <a href="/prep-tools" class="text-sage font-semibold underline">Prep tools from £4.99</a> help you walk in prepared.</p>
         <div>
-          <p class="text-xs font-semibold text-slate-muted uppercase tracking-wider mb-2.5">Popular searches</p>
+          <p class="text-slate-muted mb-2.5 eyebrow-label">Popular searches</p>
           <div id="quick" class="flex flex-wrap gap-2">
             <button class="quick-pill" data-who="Child Under 16" data-c="Earache">Kid's earache</button>
             <button class="quick-pill" data-who="Adult 16+" data-c="Sore throat">Sore throat</button>
@@ -281,8 +282,8 @@
           <a href="/prep-tools" class="inline-block ml-2 px-5 py-3 rounded-2xl border border-sage text-sage font-semibold text-sm hover:bg-sage/5">See pricing from £4.99</a>
         </div>
         <div class="card p-6 md:p-7 relative" style="background:#fff;box-shadow:0 14px 40px rgba(45,90,71,.12)">
-          <span class="absolute -top-3 right-5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-terracotta text-white">Example only</span>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-muted mb-1">1-page GP / appointment brief</p>
+          <span class="absolute -top-3 right-5 px-3 py-1 rounded-full bg-terracotta text-white eyebrow-label">Example only</span>
+          <p class="text-slate-muted mb-1 eyebrow-label">1-page GP / appointment brief</p>
           <p class="font-display text-xl font-semibold text-sage mb-3">Heavy, painful periods</p>
           <dl class="text-sm space-y-2.5">
             <div><dt class="font-semibold">Duration</dt><dd class="text-slate-soft">About 8 months, getting worse</dd></div>
@@ -343,24 +344,24 @@
         <p class="text-sm text-slate-soft mb-4">Build a 1-page brief with a 30-second opening script, SBAR layout, questions suggested for your concern, a "before you leave" checklist, an eConsult-ready version and a printable page. Plus two letter builders: Right to Choose, and referral or second-opinion requests.</p>
         <div class="grid md:grid-cols-2 gap-4 text-left mb-6" data-preview>
           <div class="relative rounded-2xl border border-sand bg-white overflow-hidden" style="height:250px">
-            <span class="absolute top-3 right-3 z-10 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-terracotta text-white">Example</span>
+            <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-terracotta text-white eyebrow-label">Example</span>
             <div class="p-4">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-sage mb-1">1-page brief</p>
-              <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta">My 30-second opener</p>
+              <p class="text-sage mb-1 eyebrow-label">1-page brief</p>
+              <p class="text-terracotta eyebrow-label">My 30-second opener</p>
               <p class="text-xs text-slate italic mb-2">&ldquo;I&rsquo;m here about heavy periods. It&rsquo;s been going on for 8 months. It&rsquo;s affecting my sleep and work.&rdquo;</p>
             </div>
             <div class="px-4" style="filter:blur(5px);user-select:none;pointer-events:none" aria-hidden="true">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta">S: Situation</p><p class="text-xs text-slate mb-1.5">Heavy, painful periods for about 8 months, getting worse.</p>
-              <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta">A: Assessment</p><p class="text-xs text-slate mb-1.5">Severity 7/10. Missing work 3 to 4 days a month.</p>
-              <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta">My questions</p><p class="text-xs text-slate">1. What could be causing this? 2. Can I have an iron check? 3. Is a referral appropriate?</p>
+              <p class="text-terracotta eyebrow-label">S: Situation</p><p class="text-xs text-slate mb-1.5">Heavy, painful periods for about 8 months, getting worse.</p>
+              <p class="text-terracotta eyebrow-label">A: Assessment</p><p class="text-xs text-slate mb-1.5">Severity 7/10. Missing work 3 to 4 days a month.</p>
+              <p class="text-terracotta eyebrow-label">My questions</p><p class="text-xs text-slate">1. What could be causing this? 2. Can I have an iron check? 3. Is a referral appropriate?</p>
             </div>
             <div class="absolute inset-x-0 bottom-0 h-24" style="background:linear-gradient(to top,#fff 25%,rgba(255,255,255,0))"></div>
             <div class="absolute bottom-3 inset-x-0 text-center text-xs font-semibold text-sage">&#128274; Unlocks with a pass</div>
           </div>
           <div class="relative rounded-2xl border border-sand bg-white overflow-hidden" style="height:250px">
-            <span class="absolute top-3 right-3 z-10 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-terracotta text-white">Example</span>
+            <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-terracotta text-white eyebrow-label">Example</span>
             <div class="p-4">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-sage mb-1">Right to Choose letter</p>
+              <p class="text-sage mb-1 eyebrow-label">Right to Choose letter</p>
               <p class="text-xs text-slate font-semibold">Subject: Request for referral under NHS Right to Choose: dermatology</p>
               <p class="text-xs text-slate mb-2">Dear Dr Patel, I am writing to ask you to refer me, and to exercise my right to choose the provider&hellip;</p>
             </div>
@@ -430,7 +431,7 @@
             <button type="button" class="seg-btn" data-mode="ref" onclick="setLetterMode('ref')">Referral or second opinion</button>
           </div>
           <p id="l-mode-help" class="text-xs text-slate-muted mb-3">Ask your GP to refer you to a different NHS-funded provider for a first outpatient appointment, in England, where it is clinically appropriate.</p>
-          <p class="text-xs font-semibold text-sage uppercase tracking-wider mb-2">About you</p>
+          <p class="text-sage mb-2 eyebrow-label">About you</p>
           <div class="grid sm:grid-cols-2 gap-3 mb-3">
             <input id="l-name" placeholder="Full name" class="px-4 py-2.5 rounded-xl border border-[#d8d0c4] text-sm" />
             <input id="l-dob" placeholder="Date of birth (e.g. 12/03/1990)" class="px-4 py-2.5 rounded-xl border border-[#d8d0c4] text-sm" />
@@ -439,7 +440,7 @@
             <input id="l-gp" placeholder="GP surgery name" class="px-4 py-2.5 rounded-xl border border-[#d8d0c4] text-sm" />
             <input id="l-gpname" placeholder="GP's name (optional)" class="px-4 py-2.5 rounded-xl border border-[#d8d0c4] text-sm" />
           </div>
-          <p class="text-xs font-semibold text-sage uppercase tracking-wider mb-2">What you are asking for</p>
+          <p class="text-sage mb-2 eyebrow-label">What you are asking for</p>
           <input id="l-condition" placeholder="Condition / service (e.g. dermatology, ADHD assessment, MRI)" class="w-full px-4 py-2.5 rounded-xl border border-[#d8d0c4] text-sm mb-3" />
           <div id="l-rtc-fields">
             <div class="grid sm:grid-cols-2 gap-3 mb-3">
@@ -458,7 +459,7 @@
             </select>
             <textarea id="l-reason" placeholder="Why you are asking (e.g. symptoms have continued despite treatment)" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-[#d8d0c4] text-sm mb-3"></textarea>
           </div>
-          <p class="text-xs font-semibold text-sage uppercase tracking-wider mb-2">Your situation, briefly</p>
+          <p class="text-sage mb-2 eyebrow-label">Your situation, briefly</p>
           <textarea id="l-summary" placeholder="Your symptoms and how long (e.g. skin condition for 2 years, flares monthly)" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-[#d8d0c4] text-sm mb-3"></textarea>
           <div class="grid sm:grid-cols-2 gap-3 mb-3">
             <input id="l-tried" placeholder="What has been tried so far" class="px-4 py-2.5 rounded-xl border border-[#d8d0c4] text-sm" />
@@ -477,18 +478,18 @@
             <input id="b-name" placeholder="Name (optional)" class="px-4 py-2.5 border border-sand text-sm" />
             <input id="b-age" placeholder="Age (optional)" class="px-4 py-2.5 border border-sand text-sm" />
           </div>
-          <p class="text-xs font-semibold text-sage uppercase tracking-wider mb-2">S: Situation</p>
+          <p class="text-sage mb-2 eyebrow-label">S: Situation</p>
           <div class="grid sm:grid-cols-2 gap-3 mb-3">
             <input id="b-condition" placeholder="Main concern (e.g. heavy periods, eczema, earache)" class="px-4 py-2.5 border border-sand text-sm" />
             <input id="b-duration" placeholder="How long (e.g. 6 months)" class="px-4 py-2.5 border border-sand text-sm" />
           </div>
-          <p class="text-xs font-semibold text-sage uppercase tracking-wider mb-2">B: Background</p>
+          <p class="text-sage mb-2 eyebrow-label">B: Background</p>
           <input id="b-triggers" placeholder="Pattern, triggers or examples (when it happens, what makes it better or worse)" class="w-full px-4 py-2.5 border border-sand text-sm mb-3" />
           <div class="grid sm:grid-cols-2 gap-3 mb-3">
             <input id="b-tried" placeholder="What you've already tried (and whether it helped)" class="px-4 py-2.5 border border-sand text-sm" />
             <input id="b-meds" placeholder="Current medicines, supplements &amp; allergies" class="px-4 py-2.5 border border-sand text-sm" />
           </div>
-          <p class="text-xs font-semibold text-sage uppercase tracking-wider mb-2">A: Assessment</p>
+          <p class="text-sage mb-2 eyebrow-label">A: Assessment</p>
           <div class="mb-3">
             <label class="text-sm font-semibold block mb-1">How bad at its worst? <span id="b-sev-val" class="text-terracotta">5</span>/10</label>
             <input id="b-sev" type="range" min="0" max="10" value="5" class="w-full accent-[#2D5A47]" oninput="document.getElementById('b-sev-val').textContent=this.value" />
@@ -504,7 +505,7 @@
           </div>
           <textarea id="b-impact" placeholder="Anything more on the impact (e.g. missed 3 days of work this month)" rows="2" class="w-full px-4 py-2.5 border border-sand text-sm mb-3"></textarea>
           <input id="b-worry" placeholder="What worries you most (optional)" class="w-full px-4 py-2.5 border border-sand text-sm mb-3" />
-          <p class="text-xs font-semibold text-sage uppercase tracking-wider mb-2">R: Request</p>
+          <p class="text-sage mb-2 eyebrow-label">R: Request</p>
           <input id="b-ask" placeholder="What are you hoping for today? (a test, a plan, a referral, treatment options)" class="w-full px-4 py-2.5 border border-sand text-sm mb-3" />
           <div class="flex items-center justify-between mb-1"><label class="text-sm font-semibold">Questions for the GP (one per line)</label><button type="button" onclick="suggestQuestions()" class="text-xs font-semibold text-sage underline">Suggest questions for my concern</button></div>
           <textarea id="b-questions" placeholder="Your questions" rows="4" class="w-full px-4 py-2.5 border border-sand text-sm mb-4"></textarea>
@@ -961,7 +962,7 @@
         <h3 class="font-display text-2xl font-semibold text-sage mb-2">What things typically cost (indicative)</h3>
         <p class="text-sm text-slate-soft mb-4">These are rough self-pay ranges drawn from several commercial UK price guides in late 2026. The guides disagree with each other, and prices depend on region (London is usually higher), hospital and consultant. <strong>Treat them as a guide for sense-checking a quote, not as a price list.</strong></p>
         <div class="overflow-x-auto"><table class="w-full text-sm text-left">
-          <thead><tr class="border-b border-sand text-xs uppercase tracking-wider text-slate-muted"><th class="py-2 pr-3">Service</th><th class="py-2 pr-3">Rough range</th><th class="py-2">Notes</th></tr></thead>
+          <thead><tr class="border-b border-sand text-slate-muted eyebrow-label"><th class="py-2 pr-3">Service</th><th class="py-2 pr-3">Rough range</th><th class="py-2">Notes</th></tr></thead>
           <tbody class="text-slate-soft">
             <tr class="border-b border-[#f0ebe3]"><td class="py-2.5 pr-3 font-semibold text-slate">Private GP, video or phone</td><td class="py-2.5 pr-3">about £30 to £105</td><td class="py-2.5">Often cheaper than face to face</td></tr>
             <tr class="border-b border-[#f0ebe3]"><td class="py-2.5 pr-3 font-semibold text-slate">Private GP, face to face</td><td class="py-2.5 pr-3">about £60 to £250</td><td class="py-2.5">Higher in central London</td></tr>
@@ -1083,7 +1084,7 @@
           <div class="bg-white rounded-2xl border border-sand p-4"><p class="font-semibold text-sage mb-1">R — Request</p><p class="text-sm text-slate-soft">What you're hoping for: a test, a referral, a treatment, or a clear plan.</p></div>
         </div>
         <div class="rounded-2xl border border-[#efe6d4] bg-[#fdf9f2] p-4 mb-5">
-          <p class="text-xs font-semibold text-slate-muted uppercase tracking-wide mb-1">For example</p>
+          <p class="text-slate-muted mb-1 eyebrow-label">For example</p>
           <p class="text-sm text-slate-soft"><strong>S:</strong> "I've had headaches most days for two months." <strong>B:</strong> "They started after a bad bout of stress; paracetamol barely touches them." <strong>A:</strong> "I'm missing work and can't focus by the afternoon." <strong>R:</strong> "I'd like to understand what's causing them and whether I need a scan or a referral."</p>
         </div>
         <button type="button" class="px-5 py-3 rounded-2xl bg-sage text-white font-semibold text-sm hover:bg-sage-dark" onclick="sbarPrefill()">Pre-fill these four prompts into my GP brief</button>
@@ -1164,9 +1165,9 @@
       <p class="review-slot hidden text-xs font-semibold text-sage mb-4" role="note"></p>
       <p class="mb-8"><a href="#plans" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'});return false;" class="inline-block px-6 py-3.5 rounded-2xl bg-sage text-white font-semibold hover:bg-sage-dark">See the plans</a></p>
       <div class="grid sm:grid-cols-3 gap-4 text-left mb-10">
-        <div class="card p-5"><p class="text-[11px] font-bold uppercase tracking-wider text-terracotta mb-1">Step 1</p><p class="font-semibold mb-1">Tell us what is happening</p><p class="text-sm text-slate-soft">A few plain questions about your symptoms, what you have tried and what you hope for.</p></div>
-        <div class="card p-5"><p class="text-[11px] font-bold uppercase tracking-wider text-terracotta mb-1">Step 2</p><p class="font-semibold mb-1">Get your brief and letters</p><p class="text-sm text-slate-soft">Built in the order clinicians use, with questions picked for your concern.</p></div>
-        <div class="card p-5"><p class="text-[11px] font-bold uppercase tracking-wider text-terracotta mb-1">Step 3</p><p class="font-semibold mb-1">Hand it over or send it</p><p class="text-sm text-slate-soft">Download a PDF, print it, or paste the short version into eConsult or the NHS App.</p></div>
+        <div class="card p-5"><p class="text-terracotta mb-1 eyebrow-label">Step 1</p><p class="font-semibold mb-1">Tell us what is happening</p><p class="text-sm text-slate-soft">A few plain questions about your symptoms, what you have tried and what you hope for.</p></div>
+        <div class="card p-5"><p class="text-terracotta mb-1 eyebrow-label">Step 2</p><p class="font-semibold mb-1">Get your brief and letters</p><p class="text-sm text-slate-soft">Built in the order clinicians use, with questions picked for your concern.</p></div>
+        <div class="card p-5"><p class="text-terracotta mb-1 eyebrow-label">Step 3</p><p class="font-semibold mb-1">Hand it over or send it</p><p class="text-sm text-slate-soft">Download a PDF, print it, or paste the short version into eConsult or the NHS App.</p></div>
       </div>
       <div class="grid sm:grid-cols-2 gap-5 text-left">
         <div class="card p-6">
@@ -1181,24 +1182,24 @@
       <div class="mt-8 max-w-3xl mx-auto">
         <div class="grid md:grid-cols-2 gap-4 text-left mb-2" data-preview>
           <div class="relative rounded-2xl border border-sand bg-white overflow-hidden" style="height:250px">
-            <span class="absolute top-3 right-3 z-10 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-terracotta text-white">Example</span>
+            <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-terracotta text-white eyebrow-label">Example</span>
             <div class="p-4">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-sage mb-1">1-page brief</p>
-              <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta">My 30-second opener</p>
+              <p class="text-sage mb-1 eyebrow-label">1-page brief</p>
+              <p class="text-terracotta eyebrow-label">My 30-second opener</p>
               <p class="text-xs text-slate italic mb-2">&ldquo;I&rsquo;m here about heavy periods. It&rsquo;s been going on for 8 months. It&rsquo;s affecting my sleep and work.&rdquo;</p>
             </div>
             <div class="px-4" style="filter:blur(5px);user-select:none;pointer-events:none" aria-hidden="true">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta">S: Situation</p><p class="text-xs text-slate mb-1.5">Heavy, painful periods for about 8 months, getting worse.</p>
-              <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta">A: Assessment</p><p class="text-xs text-slate mb-1.5">Severity 7/10. Missing work 3 to 4 days a month.</p>
-              <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta">My questions</p><p class="text-xs text-slate">1. What could be causing this? 2. Can I have an iron check? 3. Is a referral appropriate?</p>
+              <p class="text-terracotta eyebrow-label">S: Situation</p><p class="text-xs text-slate mb-1.5">Heavy, painful periods for about 8 months, getting worse.</p>
+              <p class="text-terracotta eyebrow-label">A: Assessment</p><p class="text-xs text-slate mb-1.5">Severity 7/10. Missing work 3 to 4 days a month.</p>
+              <p class="text-terracotta eyebrow-label">My questions</p><p class="text-xs text-slate">1. What could be causing this? 2. Can I have an iron check? 3. Is a referral appropriate?</p>
             </div>
             <div class="absolute inset-x-0 bottom-0 h-24" style="background:linear-gradient(to top,#fff 25%,rgba(255,255,255,0))"></div>
             <div class="absolute bottom-3 inset-x-0 text-center text-xs font-semibold text-sage">&#128274; Unlocks with a pass</div>
           </div>
           <div class="relative rounded-2xl border border-sand bg-white overflow-hidden" style="height:250px">
-            <span class="absolute top-3 right-3 z-10 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-terracotta text-white">Example</span>
+            <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-terracotta text-white eyebrow-label">Example</span>
             <div class="p-4">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-sage mb-1">Right to Choose letter</p>
+              <p class="text-sage mb-1 eyebrow-label">Right to Choose letter</p>
               <p class="text-xs text-slate font-semibold">Subject: Request for referral under NHS Right to Choose: dermatology</p>
               <p class="text-xs text-slate mb-2">Dear Dr Patel, I am writing to ask you to refer me, and to exercise my right to choose the provider&hellip;</p>
             </div>
@@ -1218,14 +1219,14 @@
         <input type="email" placeholder="Your email (optional, for your receipt)" class="u-email w-full max-w-xs mx-auto block px-4 py-2.5 rounded-xl border border-[#d8d0c4] text-sm mb-6 focus:outline-none focus:border-sage" />
         <div class="grid sm:grid-cols-2 gap-5">
           <div class="card p-6 flex flex-col border-sage relative" style="box-shadow:0 10px 30px rgba(45,90,71,.12)">
-            <span class="absolute -top-3 left-5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sage text-white">Best for one appointment</span>
+            <span class="absolute -top-3 left-5 px-3 py-1 rounded-full bg-sage text-white eyebrow-label">Best for one appointment</span>
             <p class="font-semibold">Fast-Track Pass</p>
             <p class="my-2"><span class="font-display text-5xl font-semibold text-sage">£4.99</span> <span class="text-sm text-slate-muted">pay once</span></p>
             <ul class="text-sm text-slate-soft space-y-1.5 mb-5 flex-1"><li>&#10003; The 1-page brief and both letter builders</li><li>&#10003; Download a polished PDF, or paste into eConsult</li><li>&#10003; Yours to keep. No renewal, no account</li></ul>
             <button type="button" data-plan="one_off" class="unlock-btn px-5 py-3.5 rounded-xl bg-sage text-white font-semibold hover:bg-sage-dark">Unlock for £4.99</button>
           </div>
           <div class="card p-6 flex flex-col relative">
-            <span class="absolute -top-3 left-5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-terracotta text-white">For ongoing care</span>
+            <span class="absolute -top-3 left-5 px-3 py-1 rounded-full bg-terracotta text-white eyebrow-label">For ongoing care</span>
             <p class="font-semibold">Family &amp; Women&rsquo;s Health Pass</p>
             <p class="my-2"><span class="font-display text-5xl font-semibold text-sage">£7.99</span> <span class="text-sm text-slate-muted">per month</span></p>
             <ul class="text-sm text-slate-soft space-y-1.5 mb-5 flex-1"><li>&#10003; Everything in the Fast-Track Pass</li><li>&#10003; A saved profile for each family member, up to 6</li><li>&#10003; Cancel any time: email admin@kaurcare.com</li></ul>
@@ -1350,17 +1351,17 @@
       </div>
       <div class="grid md:grid-cols-3 gap-6">
         <a href="/journal/nhs-referral-loop-how-to-get-seen-faster" class="card p-6 block hover:shadow-md transition">
-          <p class="text-xs font-semibold uppercase tracking-wide text-[color:var(--accent)] mb-2">NHS Shortcuts &middot; 6 min</p>
+          <p class="text-[color:var(--accent)] mb-2 eyebrow-label">NHS Shortcuts &middot; 6 min</p>
           <h3 class="font-display text-lg font-semibold text-sage mb-1.5">Stuck in the NHS referral loop?</h3>
           <p class="text-sm text-slate-soft">How the referral ping-pong works, and the legitimate ways to get seen faster.</p>
         </a>
         <a href="/journal/nhs-right-to-choose-adhd-autism-guide" class="card p-6 block hover:shadow-md transition">
-          <p class="text-xs font-semibold uppercase tracking-wide text-[color:var(--accent)] mb-2">ADHD &amp; Autism &middot; 4 min</p>
+          <p class="text-[color:var(--accent)] mb-2 eyebrow-label">ADHD &amp; Autism &middot; 4 min</p>
           <h3 class="font-display text-lg font-semibold text-sage mb-1.5">Right to Choose for ADHD &amp; autism</h3>
           <p class="text-sm text-slate-soft">How to use your legal right to a shorter NHS assessment wait in England.</p>
         </a>
         <a href="/journal/kids-earache-sore-throat-calm-parent-guide" class="card p-6 block hover:shadow-md transition">
-          <p class="text-xs font-semibold uppercase tracking-wide text-[color:var(--accent)] mb-2">Parents &amp; Kids &middot; 4 min</p>
+          <p class="text-[color:var(--accent)] mb-2 eyebrow-label">Parents &amp; Kids &middot; 4 min</p>
           <h3 class="font-display text-lg font-semibold text-sage mb-1.5">Kids' earache, sore throat or rash</h3>
           <p class="text-sm text-slate-soft">Calm next steps for UK parents, and the red flags that mean 111 or 999.</p>
         </a>
@@ -1591,7 +1592,7 @@
         + '<p class="text-xs text-slate-muted mt-1 mb-3">Official NHS and advocacy resources that save time and help you be heard. These are national links; add your postcode on each page for local results.</p>'
         + '<div class="grid sm:grid-cols-3 gap-4">'
         + groups.map(function(g){
-            return '<div><p class="text-xs font-semibold uppercase tracking-wide text-terracotta mb-1.5">' + esc(g.h) + '</p><ul class="space-y-1.5">'
+            return '<div><p class="text-terracotta mb-1.5 eyebrow-label">' + esc(g.h) + '</p><ul class="space-y-1.5">'
               + g.items.map(function(it){ return '<li><a class="text-sm text-sage underline decoration-sage/30 hover:decoration-sage" target="_blank" rel="noopener" href="' + it[1] + '">' + esc(it[0]) + '</a></li>'; }).join('')
               + '</ul></div>';
           }).join('')
@@ -2369,7 +2370,7 @@
         ? ['Check the provider on the official NHS and CQC directories','Ask the provider: do you accept Right to Choose referrals for my area (ICB)?','Ask how they receive referrals (NHS e-Referral Service, direct, email) and what the GP must include','Ask the current wait for a first appointment, and whether it is face to face or remote','Ask what happens after the first appointment (follow-up, any medication arrangements)','Confirm there is no charge for NHS-funded care','Send or hand in your letter with your 1-page brief and any relevant results']
         : ['Attach your 1-page brief and any relevant results or letters','Hand it in at the start, or send it by the NHS App, eConsult or the surgery’s online form','Note the date you sent it and the reply date you asked for','If you get no reply, follow up politely once, then ask the practice manager','If you still have concerns, the practice complaints process or PALS can help']
       el.insertAdjacentHTML('beforeend',
-        '<div class="rounded-2xl border border-[#d9e6de] bg-[#f6faf7] p-4 mt-4"><p class="text-[11px] font-bold uppercase tracking-wider text-sage mb-1">Before you send</p><ul class="text-sm text-slate-soft space-y-1">' + checks.map(function(c){ return '<li>☐ ' + esc(c) + '</li>'; }).join('') + '</ul></div>'
+        '<div class="rounded-2xl border border-[#d9e6de] bg-[#f6faf7] p-4 mt-4"><p class="text-sage mb-1 eyebrow-label">Before you send</p><ul class="text-sm text-slate-soft space-y-1">' + checks.map(function(c){ return '<li>☐ ' + esc(c) + '</li>'; }).join('') + '</ul></div>'
         + '<div class="flex flex-wrap gap-2 mt-3"><button class="pill" onclick="copyShort()">Copy short version for eConsult / NHS App</button></div>');
     }
     function copyShort(){ navigator.clipboard.writeText($('l-out').dataset.short || '').then(function(){ flash('Short version copied.'); }).catch(function(){ flash('Could not copy. Select the text and copy it manually.'); }); }
@@ -2478,10 +2479,10 @@
       return t;
     }
     function briefCardHtml(m){
-      function row(k, v){ return v ? '<div class="py-1.5 border-b border-[#f0ebe3]"><dt class="text-[11px] font-bold uppercase tracking-wider text-terracotta">' + esc(k) + '</dt><dd class="text-sm text-slate">' + esc(v) + '</dd></div>' : ''; }
-      var logHtml = m.log.length ? '<div class="py-1.5 border-b border-[#f0ebe3]"><dt class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Recent symptom log</dt><dd class="text-sm text-slate">' + m.log.map(function(e){ return esc(e.date) + ': ' + esc(e.note); }).join('<br>') + '</dd></div>' : '';
+      function row(k, v){ return v ? '<div class="py-1.5 border-b border-[#f0ebe3]"><dt class="text-terracotta eyebrow-label">' + esc(k) + '</dt><dd class="text-sm text-slate">' + esc(v) + '</dd></div>' : ''; }
+      var logHtml = m.log.length ? '<div class="py-1.5 border-b border-[#f0ebe3]"><dt class="text-terracotta eyebrow-label">Recent symptom log</dt><dd class="text-sm text-slate">' + m.log.map(function(e){ return esc(e.date) + ': ' + esc(e.note); }).join('<br>') + '</dd></div>' : '';
       return '<div class="rounded-2xl border border-sand bg-white p-5">'
-        + '<div class="rounded-xl bg-[#EDF3EF] p-4 mb-4"><p class="text-[11px] font-bold uppercase tracking-wider text-sage mb-1">My 30-second opener</p><p class="text-sm text-slate italic">“' + esc(openerText(m)) + '”</p></div>'
+        + '<div class="rounded-xl bg-[#EDF3EF] p-4 mb-4"><p class="text-sage mb-1 eyebrow-label">My 30-second opener</p><p class="text-sm text-slate italic">“' + esc(openerText(m)) + '”</p></div>'
         + '<dl>'
         + row('S: Situation', (m.concern || '') + (m.duration ? ' (for ' + m.duration + ')' : ''))
         + row('B: Pattern / triggers', m.pattern) + row('B: Already tried', m.tried) + row('B: Medicines & allergies', m.meds)
@@ -2489,8 +2490,8 @@
         + logHtml
         + row('R: Hoping for', m.ask)
         + '</dl>'
-        + (m.questions.length ? '<p class="text-[11px] font-bold uppercase tracking-wider text-terracotta mt-3 mb-1">My questions</p><ol class="list-decimal pl-5 text-sm text-slate space-y-0.5">' + m.questions.map(function(q){ return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '')
-        + '<div class="rounded-xl bg-[#FBF3EE] p-4 mt-4"><p class="text-[11px] font-bold uppercase tracking-wider text-[#8a4b32] mb-1">Before I leave, I will ask</p><ul class="text-sm text-slate space-y-0.5"><li>☐ What is the plan, and who is doing what?</li><li>☐ When is my follow-up?</li><li>☐ What would mean I should come back or call 111 / 999 sooner?</li><li>☐ Can my concerns and the plan be written in my notes?</li></ul></div>'
+        + (m.questions.length ? '<p class="text-terracotta mt-3 mb-1 eyebrow-label">My questions</p><ol class="list-decimal pl-5 text-sm text-slate space-y-0.5">' + m.questions.map(function(q){ return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '')
+        + '<div class="rounded-xl bg-[#FBF3EE] p-4 mt-4"><p class="text-[#8a4b32] mb-1 eyebrow-label">Before I leave, I will ask</p><ul class="text-sm text-slate space-y-0.5"><li>☐ What is the plan, and who is doing what?</li><li>☐ When is my follow-up?</li><li>☐ What would mean I should come back or call 111 / 999 sooner?</li><li>☐ Can my concerns and the plan be written in my notes?</li></ul></div>'
         + '<p class="text-[11px] text-slate-muted mt-3">My own summary to help the appointment. Not a diagnosis. For an emergency call 999; for urgent advice call NHS 111. Prepared with Kaur Care.</p></div>';
     }
     function genBrief(){

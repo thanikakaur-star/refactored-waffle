@@ -1,0 +1,42 @@
+/*
+ * Global eyebrow / kicker / uppercase category label.
+ *
+ * Upright Plus Jakarta Sans Medium, uppercase, 12px (0.75rem), letter-spacing 0.16em.
+ * No italics and no monospace. Colour, margin and display are left to each component.
+ *
+ * Use class="eyebrow-label" on any new eyebrow heading, section kicker, step label or
+ * category tag, and it inherits this automatically. The older class names .eyebrow and
+ * .kicker are kept as aliases so existing markup stays consistent.
+ *
+ * Load Plus Jakarta Sans weight 500 on the page:
+ * https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500
+ */
+:root {
+  --eyebrow-font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --eyebrow-size: 0.75rem;
+  --eyebrow-weight: 500;
+  --eyebrow-tracking: 0.16em;
+}
+
+.eyebrow-label,
+.eyebrow,
+.kicker {
+  font-family: var(--eyebrow-font);
+  font-style: normal;
+  font-weight: var(--eyebrow-weight);
+  font-size: var(--eyebrow-size);
+  line-height: 1.4;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+/* Table cells: when the label class is on a row, cells inherit its weight instead of the browser's
+   default bold. When the class is on the cell itself, the cell takes the label weight directly. */
+.eyebrow-label th,
+.eyebrow-label td {
+  font-weight: inherit;
+}
+th.eyebrow-label,
+td.eyebrow-label {
+  font-weight: var(--eyebrow-weight);
+}

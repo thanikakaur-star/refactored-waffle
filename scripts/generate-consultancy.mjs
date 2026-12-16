@@ -125,6 +125,7 @@ function page({ path, title, description, body, schema, noBanner, type = "websit
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 ${FONTS}
 <script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/eyebrow-label.css">
 <link rel="stylesheet" href="/consultancy/site.css">
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ""}
 </head><body>
