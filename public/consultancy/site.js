@@ -2,6 +2,19 @@
 (function () {
   "use strict";
 
+  // Entry reveal (fade + 16px rise). Respects reduced motion via CSS.
+  var revealSel = ".reveal, .card, .steps li, .creds li, details.faq, .pcard";
+  var targets = document.querySelectorAll(revealSel);
+  Array.prototype.forEach.call(targets, function (el) { if (!el.classList.contains("reveal")) el.classList.add("reveal"); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (el) { io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (el) { el.classList.add("in"); });
+  }
+
   // Dropdown + mobile drawer
   var dd = document.querySelector(".dropdown");
   if (dd) {
@@ -46,7 +59,9 @@
       var days = Math.round(people * weeks * 5);
       var value = Math.round(days * cost);
       out.textContent = "Bringing " + people + (people === 1 ? " person" : " people") + " back " + weeks + (weeks === 1 ? " week" : " weeks") + " earlier avoids about " + days + " working days of absence, worth about \u00a3" + value.toLocaleString("en-GB") + " at your daily cost.";
+      if (note) note.textContent = value >= 1500 ? "Above the \u00a31,500 starting point for a workshop" : "A workshop starts from \u00a31,500";
     };
+    var note = document.getElementById("roi-note");
     roi.addEventListener("input", update);
     update();
   }

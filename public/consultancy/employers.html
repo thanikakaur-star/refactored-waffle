@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#2D5A47">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/consultancy/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you handle employees' health information?","acceptedAnswer":{"@type":"Answer","text":"Workshops do not require any personal health information. For the retainer, employees opt in individually, and we do not share individual details with the employer. HR receives anonymised, aggregated themes only. We process data under UK GDPR and explain this in writing before any work starts."}},{"@type":"Question","name":"Is this clinical advice?","acceptedAnswer":{"@type":"Answer","text":"No. Kaur Care provides health navigation, policy literacy and communication support. We do not diagnose, treat or prescribe, and we do not replace a GP, occupational health or an employee assistance programme."}},{"@type":"Question","name":"How does this fit with our EAP and occupational health?","acceptedAnswer":{"@type":"Answer","text":"It complements them. An EAP supports wellbeing and occupational health advises on fitness for work. We help employees understand and use NHS routes, and help managers have clearer conversations."}},{"@type":"Question","name":"How are workshops delivered?","acceptedAnswer":{"@type":"Answer","text":"Remote, hybrid or in person anywhere in the UK. Content is adapted to England, and we note where Scotland, Wales and Northern Ireland differ."}},{"@type":"Question","name":"Who is it for?","acceptedAnswer":{"@type":"Answer","text":"HR and wellbeing leads, line managers and employees. Workshops suit teams of any size. The retainer is designed for employers of roughly 50 to 500 staff."}},{"@type":"Question","name":"How is it priced?","acceptedAnswer":{"@type":"Answer","text":"Every engagement is proposal-based. After a short discovery call we scope the format, group size and duration, and send a fixed-fee proposal."}}]}</script>
 </head><body>
@@ -17,7 +18,7 @@
 <div class="links">
 <a href="/employers">For Employers</a>
 <a href="/advisory">Advisory &amp; Audits</a>
-<div class="dropdown"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Free NHS Tools &#9662;</button>
+<div class="dropdown"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Free NHS Tools <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="menu" role="menu">
 <a role="menuitem" href="/tools/right-to-choose">Right to Choose letters<small>Draft a polite written request</small></a>
 <a role="menuitem" href="/tools/sbar">SBAR GP brief builder<small>A one-page appointment brief</small></a>
@@ -28,7 +29,7 @@
 <a href="/about">About</a>
 <a class="btn primary sm" href="/employers#book" data-book="workshop">Book a Discovery Call</a>
 </div>
-<button class="burger" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
 <div class="drawer" aria-label="Mobile menu">
 <a href="/employers">For Employers</a>
@@ -44,13 +45,13 @@
 <a class="btn primary" href="/employers#book" data-book="workshop">Book a Discovery Call</a>
 </div>
 <main id="main">
-<section class="hero" style="padding-bottom:28px"><div class="wrap">
+<section class="hero paper" style="min-height:0;padding:56px 0 44px"><div class="wrap">
 <span class="eyebrow">For employers</span>
 <h1>Help your people use the NHS, so they are back at work sooner and better supported.</h1>
 <p class="lead">Practical workshops, licensed toolkits and a pathway retainer for HR and people leaders. Non-clinical, structured and built around what employees and managers can actually do.</p>
 <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn primary" href="#book">Book a discovery call</a><a class="btn ghost" href="#syllabus">See the syllabus</a></div>
 </div></section>
-<hr class="rule">
+<div class="kint"></div>
 
 <section id="syllabus"><div class="wrap">
 <p class="kicker">60-minute corporate workshop</p><h2>The syllabus</h2>
@@ -68,6 +69,7 @@
 <div><label for="roi-cost">Cost of one day of absence (&pound;)</label><input id="roi-cost" type="number" min="0" value="250" inputmode="numeric"></div>
 <p class="fine">The &pound;250 is an example. Replace it with your own figure.</p></form>
 <div class="card" style="align-self:start"><p class="kicker">Your illustration</p><p id="roi-out" style="font-family:var(--display);font-size:24px;color:var(--brand);line-height:1.3;margin-bottom:10px"></p>
+<p id="roi-note" class="mono" style="margin:0 0 12px;color:var(--terra-d)"></p>
 <p class="fine">Illustrative arithmetic using your own inputs. It is not a forecast, and Kaur Care cannot guarantee that any employee returns to work by a particular date.</p>
 <a class="btn primary sm" href="#book" data-book="workshop" style="margin-top:10px">Request a proposal</a></div>
 </div></div></section>
@@ -82,7 +84,7 @@
 <tr><td><strong>Duration</strong></td><td>One session, plus 12 months of toolkit access</td><td>90 days or 6 months</td></tr>
 <tr><td><strong>Includes</strong></td><td>Staff toolkit, manager one-pager, access to Kaur Care's digital navigation tools for your people</td><td>Employee pathway mapping and follow-up, plus anonymised quarterly HR trend reports</td></tr>
 <tr><td><strong>Privacy</strong></td><td>No personal health information needed</td><td>Opt-in only. Individual details are never shared with the employer</td></tr>
-<tr><td><strong>Pricing</strong></td><td>Proposal-based</td><td>Proposal-based</td></tr>
+<tr><td><strong>Pricing</strong></td><td>Proposal-based, from &pound;1,500</td><td>Proposal-based</td></tr>
 <tr><td></td><td><a class="btn primary sm" href="#book" data-book="workshop">Request a workshop proposal</a></td><td><a class="btn primary sm" href="#book" data-book="retainer">Book a briefing</a></td></tr>
 </table></div>
 <p class="fine">Looking for patient pathway or health equity audits for a charity, ICB or health technology team? See <a href="/advisory">Advisory &amp; audits</a>.</p>
@@ -126,7 +128,7 @@
 <div class="legalbox"><p><strong>Scope of service.</strong> Kaur Care provides health navigation, policy literacy, and communication advocacy services. We do not provide clinical diagnosis, medical treatment, or prescribing. Always consult a qualified healthcare professional for medical emergencies or clinical advice. In an emergency call 999. For urgent advice call NHS 111.</p><p>Kaur Care handles personal data under UK GDPR. See our privacy policy for details.</p><p>&copy; 2026 Kaur Care. All rights reserved.</p></div>
 </div></footer>
 <div class="modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bm-title" aria-hidden="true"><div class="box">
-<button class="x" type="button" aria-label="Close">&times;</button>
+<button class="x" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <h2 id="bm-title" style="font-size:28px">Book a discovery call</h2>
 <p class="fine" style="font-size:14.5px">Tell us a little about your organisation. We reply within two working days to arrange a 20-minute call.</p>
 <form class="form" data-enquiry><div class="row"><div><label for="bm-name">Name</label><input id="bm-name" name="name" required autocomplete="name"></div>

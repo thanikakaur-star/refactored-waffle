@@ -32,7 +32,12 @@ const SERVICES = [
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">`;
+const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">`;
+const SVG = (d) => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ARROW = SVG('<path d="M5 12h14M13 6l6 6-6 6"/>');
+const CHEV = SVG('<path d="M6 9l6 6 6-6"/>');
+const MENU = SVG('<path d="M4 7h16M4 12h16M4 17h16"/>');
+const CLOSE = SVG('<path d="M6 6l12 12M18 6L6 18"/>');
 
 function nav() {
   return `<nav class="nav" aria-label="Main"><div class="wrap">
@@ -40,7 +45,7 @@ function nav() {
 <div class="links">
 <a href="/employers">For Employers</a>
 <a href="/advisory">Advisory &amp; Audits</a>
-<div class="dropdown"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Free NHS Tools &#9662;</button>
+<div class="dropdown"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Free NHS Tools ${CHEV}</button>
 <div class="menu" role="menu">
 <a role="menuitem" href="/tools/right-to-choose">Right to Choose letters<small>Draft a polite written request</small></a>
 <a role="menuitem" href="/tools/sbar">SBAR GP brief builder<small>A one-page appointment brief</small></a>
@@ -51,7 +56,7 @@ function nav() {
 <a href="/about">About</a>
 <a class="btn primary sm" href="/employers#book" data-book="workshop">Book a Discovery Call</a>
 </div>
-<button class="burger" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false">${MENU}</button>
 </div></nav>
 <div class="drawer" aria-label="Mobile menu">
 <a href="/employers">For Employers</a>
@@ -97,7 +102,7 @@ function formFields(idp) {
 
 function modal() {
   return `<div class="modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bm-title" aria-hidden="true"><div class="box">
-<button class="x" type="button" aria-label="Close">&times;</button>
+<button class="x" type="button" aria-label="Close">${CLOSE}</button>
 <h2 id="bm-title" style="font-size:28px">Book a discovery call</h2>
 <p class="fine" style="font-size:14.5px">Tell us a little about your organisation. We reply within two working days to arrange a 20-minute call.</p>
 <form class="form" data-enquiry>${formFields("bm")}</form>
@@ -117,6 +122,7 @@ function page({ path, title, description, body, schema, noBanner, type = "websit
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 ${FONTS}
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/consultancy/site.css">
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ""}
 </head><body>
@@ -125,7 +131,7 @@ ${nav()}
 ${footer()}
 ${modal()}
 <script src="/consultancy/site.js" defer></script>
-</body></html>`;
+</body></html>`.replaceAll("&rarr;", ARROW);
 }
 
 const pathwayCard = `<div class="pcard" aria-label="Illustrative pathway comparison">
@@ -136,14 +142,14 @@ const pathwayCard = `<div class="pcard" aria-label="Illustrative pathway compari
 <li>Do not know that a choice of provider may be available.</li>
 <li>Chase only when something has already gone wrong.</li></ol></div>
 <div data-panel="nav" hidden><ol>
-<li>Arrive with an SBAR brief: situation, background, assessment and what you are asking for.</li>
-<li>Ask in writing about Right to Choose where it applies.</li>
-<li>Note the referral date and reference, and diarise a polite chase.</li>
-<li>Start the adjustments conversation at work early, not after a long absence.</li></ol></div>
+<li><span><span class="tag">SBAR</span>Arrive with a brief: situation, background, assessment and what you are asking for.</span></li>
+<li><span><span class="tag">Right to Choose</span>Ask in writing about choice of provider where it applies.</span></li>
+<li><span><span class="tag">Ref</span>Note the referral date and reference, and diarise a polite chase.</span></li>
+<li><span><span class="tag">Work</span>Start the adjustments conversation early, not after a long absence.</span></li></ol></div>
 <p class="note">Illustrative only. Navigation does not guarantee a faster appointment, a diagnosis or a particular waiting time.</p></div>`;
 
-function pillar(badge, title, copy, chips, cta, service) {
-  return `<article class="card pillar"><span class="badge">${badge}</span><h3>${title}</h3><p>${copy}</p>
+function pillar(badge, title, copy, chips, cta, service, alt) {
+  return `<article class="card pillar a4${alt ? " alt" : ""}"><span class="badge">${badge}</span><h3>${title}</h3><p>${copy}</p>
 <ul class="chips">${chips.map((c) => `<li>${c}</li>`).join("")}</ul>
 <a class="btn ghost sm" href="/employers#book" data-book="${service}">${cta}</a></article>`;
 }
@@ -153,11 +159,21 @@ const insightsPreview = ARTICLES.map(
   (a) => `<article class="card"><span class="badge">${esc(a.category)}</span><h3><a href="/insights/${a.slug}" style="text-decoration:none">${esc(a.short)}</a></h3><p class="meta">${a.readMins} min read</p><p>${esc(a.description)}</p><a href="/insights/${a.slug}" style="font-weight:700">Read the article &rarr;</a></article>`
 ).join("");
 
+const insightsAsym = ARTICLES.map(
+  (a, i) => `<article class="card${i === 0 ? " a7" : i === 1 ? " a5 alt" : " a12"}"><span class="badge">${esc(a.category)}</span><h3><a href="/insights/${a.slug}" style="text-decoration:none;color:inherit">${esc(a.short)}</a></h3><p class="meta">${a.readMins} MIN READ</p><p>${esc(a.description)}</p><a href="/insights/${a.slug}" style="font-weight:700">Read the article &rarr;</a></article>`
+).join("");
+
+const TOOLS = [
+  ["01", "NHS Right to Choose letter generator", "Draft a clear, polite written request to your GP, with a reply deadline.", "/tools/right-to-choose"],
+  ["02", "SBAR GP appointment brief builder", "Turn a messy list of worries into a one-page brief you can read out or hand over.", "/tools/sbar"],
+  ["03", "Pharmacy First pathway checker", "See which common conditions a pharmacist can help with the same day in England.", "/tools/pharmacy-first"],
+];
+
 const home = page({
   path: "/",
   title: "Kaur Care | UK Health Navigation & Policy Consultancy",
   description:
-    "Kaur Care helps employers and health organisations turn NHS policy into practical pathways: workplace workshops, complex absence support and patient pathway audits. Led by an NMC-registered nurse and LSE Global Health Policy alumna.",
+    "Policy, clarity and care. Kaur Care helps employers and health organisations turn NHS policy into practical pathways: workplace workshops, complex absence support and patient pathway audits. Led by an NMC-registered nurse and LSE Global Health Policy alumna.",
   schema: {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -169,60 +185,57 @@ const home = page({
     founder: { "@type": "Person", name: "Thanika Kaur-Scille" },
   },
   body: `
-<section class="hero"><div class="wrap"><div class="grid">
-<div>
+<section class="hero paper"><div class="wrap"><div class="grid">
+<div class="reveal">
 <span class="eyebrow">UK health navigation &amp; policy consultancy</span>
-<h1>Translating NHS policy into practical pathways for UK workplaces and people.</h1>
-<p class="lead">We help employers cut waiting-list absenteeism and equip teams to navigate NHS referrals, neurodiversity pathways and primary care. Led by an NMC-registered nurse and LSE Global Health Policy alumna.</p>
-<div class="btns"><a class="btn primary" href="/employers#book">Book a Corporate Workshop</a><a class="btn ghost" href="#tools-showcase">Explore Free NHS Tools &rarr;</a></div>
-<ul class="trust"><li>Clinical NHS nursing foundation</li><li>LSE MSc Global Health Policy</li><li>${esc(TRUST_DATA)}</li></ul>
+<h1>Policy, <em>Clarity</em> &amp; Care.</h1>
+<p class="lead">Translating NHS policy into practical pathways for UK workplaces and people. We help employers cut waiting-list absenteeism and equip teams to navigate NHS referrals, neurodiversity pathways and primary care.</p>
+<div class="btns"><a class="btn primary" href="/employers#book" data-book="workshop">Book a Corporate Workshop</a><a class="btn ghost" href="#tools-showcase">Explore Free NHS Tools ${"&rarr;"}</a></div>
+<ul class="trust"><li>NMC-registered NHS nurse</li><li>LSE MSc Global Health Policy</li><li>${esc(TRUST_DATA)}</li></ul>
 </div>
-<div>${pathwayCard}</div>
+<div class="reveal"><div class="frame">${pathwayCard}<span class="annot">bridging NHS policy &amp; frontline reality</span></div></div>
 </div></div></section>
-<hr class="rule">
+<div class="kint"></div>
 
 <section><div class="wrap">
-<p class="kicker">Why employers hire Kaur Care</p>
+<div class="reveal"><span class="kicker">Why employers hire Kaur Care</span>
 <h2>Your employees already have an EAP. They are still stuck on NHS waiting lists.</h2>
-<p class="lead" style="margin-bottom:30px">An employee assistance programme supports wellbeing. It does not tell someone how to ask for a referral, use a statutory right or prepare for a ten-minute appointment.</p>
-<div class="grid3">
-<article class="card"><div class="num">01</div><h3>The waiting-list bottleneck</h3><p>Employees lose months to unmanaged referrals and unmonitored GP follow-ups, which can prolong sickness absence and reduce productivity.</p></article>
-<article class="card"><div class="num">02</div><h3>The policy literacy gap</h3><p>Most staff, and many HR managers, do not know how to use rights such as Right to Choose or services such as Pharmacy First, so faster routes go unused.</p></article>
-<article class="card"><div class="num">03</div><h3>The communication breakdown</h3><p>Ten-minute GP slots fail when patients arrive overwhelmed. Structured communication turns a stalled appointment into a clear action plan.</p></article>
+<p class="lead" style="margin-bottom:34px">An employee assistance programme supports wellbeing. It does not tell someone how to ask for a referral, use a statutory right or prepare for a ten-minute appointment.</p></div>
+<div class="asym">
+<article class="card a7" style="grid-row:span 2;display:flex;flex-direction:column;justify-content:center;padding:40px"><div class="num">01</div><h3 style="font-size:2rem">The waiting-list bottleneck</h3><p style="font-size:1.02rem">Employees lose months to unmanaged referrals and unmonitored GP follow-ups, which can prolong sickness absence and reduce productivity. Few know a referral can be chased, or that a choice of provider may exist.</p></article>
+<article class="card alt a5"><div class="num">02</div><h3>The policy literacy gap</h3><p>Most staff, and many HR managers, do not know how to use rights such as Right to Choose or services such as Pharmacy First, so faster routes go unused.</p></article>
+<article class="card a5"><div class="num">03</div><h3>The communication breakdown</h3><p>Ten-minute GP slots fail when patients arrive overwhelmed. Structured communication turns a stalled appointment into a clear action plan.</p></article>
 </div></div></section>
 
-<section style="background:var(--surface)"><div class="wrap">
-<p class="kicker">How we work with organisations</p>
+<section class="paper"><div class="wrap">
+<div class="reveal"><span class="kicker">How we work with organisations</span>
 <h2>Three ways to work together</h2>
-<p class="lead" style="margin-bottom:30px">Each service is non-clinical. We help people and teams understand and use the system. We do not diagnose or treat.</p>
-<div class="grid3">
-${pillar("For HR &amp; wellbeing leads", "Corporate lunch &amp; learns + licensed toolkits", "60-minute interactive workshops on Navigating the NHS, Neurodiversity and Right to Choose, and Managing Chronic Conditions at Work, bundled with 12 months of toolkit access for your staff.", ["60 minutes", "Remote or in person", "12-month toolkit"], "Request syllabus", "workshop")}
-${pillar("For mid-sized employers (50 to 500 staff)", "Complex absence &amp; pathway retainer", "90 days of non-clinical, one-to-one pathway mapping for employees who opt in after sick leave or while stuck in a referral backlog, with anonymised quarterly trend insights for HR.", ["90 days", "Employee opt-in", "Anonymised insights"], "Book a briefing", "retainer")}
-${pillar("For charities, ICBs &amp; health tech", "Health equity &amp; triage audits", "Patient experience and access reviews of triage flows, patient communications and outreach, including for South Asian and other underserved UK communities.", ["Pathway mapping", "Accessibility review", "Recommendations"], "Enquire on audits", "audit")}
+<p class="lead" style="margin-bottom:34px">Each service is non-clinical. We help people and teams understand and use the system. We do not diagnose or treat.</p></div>
+<div class="asym stagger">
+${pillar("For HR &amp; people leads", "Corporate workshops &amp; licensed toolkits", "60-minute interactive workshops on Navigating the NHS, Neurodiversity and Right to Choose, and Managing Chronic Conditions at Work, bundled with 12 months of toolkit access for your staff.", ["60 minutes", "Remote or in person", "12-month toolkit"], "Request syllabus", "workshop")}
+${pillar("For 50 to 500 staff", "Complex absence &amp; pathway retainer", "90 days or 6 months of non-clinical, one-to-one pathway navigation for employees who opt in after sick leave or while stuck in a referral backlog, with anonymised quarterly HR trend reports.", ["Employee opt-in", "Anonymised insights"], "Book a briefing", "retainer", true)}
+${pillar("For charities, ICBs &amp; health tech", "Health equity &amp; triage audits", "Patient experience and access reviews of triage flows, patient communications and outreach, including for South Asian and other underserved UK communities.", ["Pathway mapping", "Accessibility review", "Roadmap"], "Enquire on audits", "audit")}
 </div></div></section>
 
 <section id="tools-showcase" class="dark"><div class="wrap">
-<p class="kicker">Free NHS tools</p>
+<div class="reveal"><span class="kicker">Free NHS tools</span>
 <h2>Built on practical frameworks, not vague advice</h2>
-<p class="lead" style="margin-bottom:30px;color:rgba(255,255,255,.86)">These interactive tools are free to try and show how we think. They are the same frameworks we teach in workshops.</p>
-<div class="grid3">
-<article class="card"><h3>NHS Right to Choose letter generator</h3><p>Draft a clear, polite written request to your GP, with a reply deadline.</p><a class="arrow" href="/tools/right-to-choose">Open the tool &rarr;</a></article>
-<article class="card"><h3>SBAR GP appointment brief builder</h3><p>Turn a messy list of worries into a one-page brief you can read out or hand over.</p><a class="arrow" href="/tools/sbar">Open the tool &rarr;</a></article>
-<article class="card"><h3>Pharmacy First pathway checker</h3><p>See which common conditions a pharmacist can help with the same day in England.</p><a class="arrow" href="/tools/pharmacy-first">Open the tool &rarr;</a></article>
-</div></div></section>
+<p class="lead" style="margin-bottom:34px">Three working tools sit behind our workshops. They are free to try, and they show how we think.</p></div>
+<div>${TOOLS.map(([n, t, d, h]) => `<div class="tool-row reveal"><span class="n">${n}</span><div><h3>${t}</h3><p>${d}</p></div><a class="go" href="${h}">Open the tool ${"&rarr;"}</a></div>`).join("")}</div>
+</div></section>
 
 <section><div class="wrap"><div class="split">
-<div><p class="kicker">Founder</p><h2>Clinical reality meets health policy rigour</h2>
-<ul class="creds"><li>Qualified NHS nurse, NMC-registered<small>2,300+ clinical placement hours</small></li><li>MSc Global Health Policy<small>The London School of Economics (LSE), 2026</small></li></ul></div>
-<div><p>Kaur Care was founded by Thanika Kaur-Scille, a qualified NHS nurse with more than 2,300 hours of clinical placement experience and an MSc in Global Health Policy from the London School of Economics.</p>
+<div class="reveal"><span class="kicker">Founder</span><h2>Clinical reality meets <em>health policy</em> rigour</h2>
+<ul class="creds"><li>Qualified NHS nurse, NMC-registered<small>2,300+ clinical placement hours</small></li><li>MSc Global Health Policy (2026)<small>The London School of Economics (LSE)</small></li></ul></div>
+<div class="reveal editorial"><p>Kaur Care was founded by Thanika Kaur-Scille, a qualified NHS nurse with more than 2,300 hours of clinical placement experience and an MSc in Global Health Policy from the London School of Economics.</p>
 <p>That combination matters. Ward-level experience shows where patients lose time, confidence and information. Policy training shows why the system works the way it does, and which statutory routes are open. Kaur Care connects the two, so employers and health organisations get advice that is both practical and grounded.</p>
-<p><a class="btn ghost" href="/about">About Kaur Care</a></p></div>
+<p><a class="btn ghost" href="/about">About Kaur Care ${"&rarr;"}</a></p></div>
 </div></div></section>
 
-<section style="background:var(--surface)"><div class="wrap">
-<p class="kicker">Insights</p><h2>Practical reading for HR and health teams</h2>
-<div class="grid3" style="margin-top:26px">${insightsPreview}</div>
-<p style="margin-top:22px"><a href="/insights" style="font-weight:700">All insights &rarr;</a></p>
+<section class="paper"><div class="wrap">
+<div class="reveal"><span class="kicker">Insights</span><h2>Practical reading for HR and health teams</h2></div>
+<div class="asym" style="margin-top:28px">${insightsAsym}</div>
+<p style="margin-top:26px"><a href="/insights" style="font-weight:700">All insights &rarr;</a></p>
 </div></section>
 `,
 });
@@ -252,13 +265,13 @@ const employers = page({
     mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   },
   body: `
-<section class="hero" style="padding-bottom:28px"><div class="wrap">
+<section class="hero paper" style="min-height:0;padding:56px 0 44px"><div class="wrap">
 <span class="eyebrow">For employers</span>
 <h1>Help your people use the NHS, so they are back at work sooner and better supported.</h1>
 <p class="lead">Practical workshops, licensed toolkits and a pathway retainer for HR and people leaders. Non-clinical, structured and built around what employees and managers can actually do.</p>
 <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn primary" href="#book">Book a discovery call</a><a class="btn ghost" href="#syllabus">See the syllabus</a></div>
 </div></section>
-<hr class="rule">
+<div class="kint"></div>
 
 <section id="syllabus"><div class="wrap">
 <p class="kicker">60-minute corporate workshop</p><h2>The syllabus</h2>
@@ -276,6 +289,7 @@ const employers = page({
 <div><label for="roi-cost">Cost of one day of absence (&pound;)</label><input id="roi-cost" type="number" min="0" value="250" inputmode="numeric"></div>
 <p class="fine">The &pound;250 is an example. Replace it with your own figure.</p></form>
 <div class="card" style="align-self:start"><p class="kicker">Your illustration</p><p id="roi-out" style="font-family:var(--display);font-size:24px;color:var(--brand);line-height:1.3;margin-bottom:10px"></p>
+<p id="roi-note" class="mono" style="margin:0 0 12px;color:var(--terra-d)"></p>
 <p class="fine">Illustrative arithmetic using your own inputs. It is not a forecast, and Kaur Care cannot guarantee that any employee returns to work by a particular date.</p>
 <a class="btn primary sm" href="#book" data-book="workshop" style="margin-top:10px">Request a proposal</a></div>
 </div></div></section>
@@ -290,7 +304,7 @@ const employers = page({
 <tr><td><strong>Duration</strong></td><td>One session, plus 12 months of toolkit access</td><td>90 days or 6 months</td></tr>
 <tr><td><strong>Includes</strong></td><td>Staff toolkit, manager one-pager, access to Kaur Care's digital navigation tools for your people</td><td>Employee pathway mapping and follow-up, plus anonymised quarterly HR trend reports</td></tr>
 <tr><td><strong>Privacy</strong></td><td>No personal health information needed</td><td>Opt-in only. Individual details are never shared with the employer</td></tr>
-<tr><td><strong>Pricing</strong></td><td>Proposal-based</td><td>Proposal-based</td></tr>
+<tr><td><strong>Pricing</strong></td><td>Proposal-based, from &pound;1,500</td><td>Proposal-based</td></tr>
 <tr><td></td><td><a class="btn primary sm" href="#book" data-book="workshop">Request a workshop proposal</a></td><td><a class="btn primary sm" href="#book" data-book="retainer">Book a briefing</a></td></tr>
 </table></div>
 <p class="fine">Looking for patient pathway or health equity audits for a charity, ICB or health technology team? See <a href="/advisory">Advisory &amp; audits</a>.</p>
@@ -321,13 +335,13 @@ const advisory = page({
   title: "Advisory & Audits | Health Equity and Patient Pathway Reviews | Kaur Care",
   description: "Patient experience and access audits for UK charities, integrated care boards and digital health teams: pathway mapping, accessibility review and practical recommendations.",
   body: `
-<section class="hero" style="padding-bottom:28px"><div class="wrap">
+<section class="hero paper" style="min-height:0;padding:56px 0 44px"><div class="wrap">
 <span class="eyebrow">Advisory &amp; audits</span>
 <h1>Health equity and patient pathway audits.</h1>
 <p class="lead">For charities, integrated care boards and health technology teams that want to know where patients get lost, and what to change first. Includes a focus on South Asian and other underserved UK communities.</p>
 <div style="margin-top:22px"><a class="btn primary" href="/employers#book" data-book="audit">Enquire on audits</a></div>
 </div></section>
-<hr class="rule">
+<div class="kint"></div>
 <section><div class="wrap">
 <p class="kicker">Method</p><h2>Three phases</h2>
 <div class="grid3" style="margin-top:24px">
@@ -351,12 +365,12 @@ const about = page({
   title: "About Kaur Care | Founder, Method and Credentials",
   description: "Kaur Care was founded by Thanika Kaur-Scille, an NMC-registered nurse and LSE MSc Global Health Policy alumna, to turn NHS policy into practical pathways.",
   body: `
-<section class="hero"><div class="wrap" style="max-width:860px">
+<section class="hero paper" style="min-height:0;padding:56px 0 44px"><div class="wrap" style="max-width:860px">
 <span class="eyebrow">About</span>
 <h1>Clinical reality meets health policy rigour.</h1>
 <p class="lead">Kaur Care is a UK health navigation and policy consultancy. We help people and organisations understand how the NHS works, and how to use it.</p>
 </div></section>
-<hr class="rule">
+<div class="kint"></div>
 <section><div class="wrap split">
 <div><p class="kicker">Founder</p><h2>Thanika Kaur-Scille</h2>
 <ul class="creds"><li>Qualified NHS nurse, NMC-registered<small>2,300+ clinical placement hours</small></li><li>MSc Global Health Policy (2026)<small>The London School of Economics (LSE)</small></li></ul></div>
@@ -403,7 +417,7 @@ const insightsHub = page({
   path: "/insights",
   title: "Insights | NHS Navigation and Health Policy for Employers | Kaur Care",
   description: "Practical articles for HR teams and health organisations on NHS navigation, Right to Choose, fit notes, GP communication and health equity.",
-  body: `<section class="hero"><div class="wrap">
+  body: `<section class="hero paper" style="min-height:0;padding:56px 0 44px"><div class="wrap">
 <span class="eyebrow">Insights</span><h1>Practical reading for HR and health teams.</h1>
 <p class="lead">Plain-English articles on NHS pathways, workplace health and equity. England focus.</p>
 <div class="grid3" style="margin-top:30px">${insightsPreview}</div>
