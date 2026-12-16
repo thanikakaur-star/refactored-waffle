@@ -20,12 +20,13 @@ const DATA_LINE = ICO_REF
 const TRUST_DATA = ICO_REF ? "ICO registered, UK GDPR compliant" : "UK GDPR aligned data handling";
 
 const DISCLAIMER =
-  "Kaur Care provides health navigation, policy literacy and communication advocacy. We do not provide clinical diagnosis, medical treatment or prescribing, and nothing on this site is medical advice. In an emergency call 999. For urgent advice call NHS 111.";
+  "Kaur Care provides health navigation, policy literacy, and communication advocacy services. We do not provide clinical diagnosis, medical treatment, or prescribing. Always consult a qualified healthcare professional for medical emergencies or clinical advice. In an emergency call 999. For urgent advice call NHS 111.";
 
 const SERVICES = [
-  ["workshop", "Corporate workshop"],
+  ["workshop", "Corporate workshop and toolkit"],
   ["retainer", "90-day complex absence retainer"],
   ["audit", "Health equity and pathway audit"],
+  ["partner", "Benefits broker partnership"],
   ["other", "Something else"],
 ];
 
@@ -99,7 +100,8 @@ function modal() {
 <button class="x" type="button" aria-label="Close">&times;</button>
 <h2 id="bm-title" style="font-size:28px">Book a discovery call</h2>
 <p class="fine" style="font-size:14.5px">Tell us a little about your organisation. We reply within two working days to arrange a 20-minute call.</p>
-<form class="form" data-enquiry>${formFields("bm")}</form></div></div>`;
+<form class="form" data-enquiry>${formFields("bm")}</form>
+<p class="fine" style="margin-top:14px">${esc(DISCLAIMER)}</p></div></div>`;
 }
 
 function page({ path, title, description, body, schema, noBanner, type = "website" }) {
@@ -193,9 +195,9 @@ const home = page({
 <h2>Three ways to work together</h2>
 <p class="lead" style="margin-bottom:30px">Each service is non-clinical. We help people and teams understand and use the system. We do not diagnose or treat.</p>
 <div class="grid3">
-${pillar("For HR &amp; wellbeing leads", "Corporate lunch &amp; learns", "60-minute interactive workshops on Navigating the NHS, Neurodiversity and Right to Choose, and Managing Chronic Conditions at Work, with a digital toolkit for staff.", ["60 minutes", "Remote or in person", "Staff toolkit"], "Request syllabus", "workshop")}
+${pillar("For HR &amp; wellbeing leads", "Corporate lunch &amp; learns + licensed toolkits", "60-minute interactive workshops on Navigating the NHS, Neurodiversity and Right to Choose, and Managing Chronic Conditions at Work, bundled with 12 months of toolkit access for your staff.", ["60 minutes", "Remote or in person", "12-month toolkit"], "Request syllabus", "workshop")}
 ${pillar("For mid-sized employers (50 to 500 staff)", "Complex absence &amp; pathway retainer", "90 days of non-clinical, one-to-one pathway mapping for employees who opt in after sick leave or while stuck in a referral backlog, with anonymised quarterly trend insights for HR.", ["90 days", "Employee opt-in", "Anonymised insights"], "Book a briefing", "retainer")}
-${pillar("For charities, ICBs &amp; health tech", "Health equity &amp; pathway audits", "Patient experience and access reviews of triage flows, patient communications and outreach, including for South Asian and other underserved UK communities.", ["Pathway mapping", "Accessibility review", "Recommendations"], "Enquire on audits", "audit")}
+${pillar("For charities, ICBs &amp; health tech", "Health equity &amp; triage audits", "Patient experience and access reviews of triage flows, patient communications and outreach, including for South Asian and other underserved UK communities.", ["Pathway mapping", "Accessibility review", "Recommendations"], "Enquire on audits", "audit")}
 </div></div></section>
 
 <section id="tools-showcase" class="dark"><div class="wrap">
@@ -210,7 +212,7 @@ ${pillar("For charities, ICBs &amp; health tech", "Health equity &amp; pathway a
 
 <section><div class="wrap"><div class="split">
 <div><p class="kicker">Founder</p><h2>Clinical reality meets health policy rigour</h2>
-<ul class="creds"><li>Qualified NHS nurse, NMC-registered<small>2,300+ clinical placement hours</small></li><li>MSc Global Health Policy<small>The London School of Economics (LSE)</small></li></ul></div>
+<ul class="creds"><li>Qualified NHS nurse, NMC-registered<small>2,300+ clinical placement hours</small></li><li>MSc Global Health Policy<small>The London School of Economics (LSE), 2026</small></li></ul></div>
 <div><p>Kaur Care was founded by Thanika Kaur-Scille, a qualified NHS nurse with more than 2,300 hours of clinical placement experience and an MSc in Global Health Policy from the London School of Economics.</p>
 <p>That combination matters. Ward-level experience shows where patients lose time, confidence and information. Policy training shows why the system works the way it does, and which statutory routes are open. Kaur Care connects the two, so employers and health organisations get advice that is both practical and grounded.</p>
 <p><a class="btn ghost" href="/about">About Kaur Care</a></p></div>
@@ -237,7 +239,7 @@ const FAQS = [
   ["How does this fit with our EAP and occupational health?", "It complements them. An EAP supports wellbeing and occupational health advises on fitness for work. We help employees understand and use NHS routes, and help managers have clearer conversations."],
   ["How are workshops delivered?", "Remote, hybrid or in person anywhere in the UK. Content is adapted to England, and we note where Scotland, Wales and Northern Ireland differ."],
   ["Who is it for?", "HR and wellbeing leads, line managers and employees. Workshops suit teams of any size. The retainer is designed for employers of roughly 50 to 500 staff."],
-  ["How is it priced?", "Workshops are a fixed fee per session. The retainer is a fixed fee per 90-day period. We quote after a short discovery call, so the price matches the group size and format."],
+  ["How is it priced?", "Every engagement is proposal-based. After a short discovery call we scope the format, group size and duration, and send a fixed-fee proposal."],
 ];
 const employers = page({
   path: "/employers",
@@ -252,7 +254,7 @@ const employers = page({
 <section class="hero" style="padding-bottom:28px"><div class="wrap">
 <span class="eyebrow">For employers</span>
 <h1>Help your people use the NHS, so they are back at work sooner and better supported.</h1>
-<p class="lead">Practical workshops and a 90-day pathway retainer for HR and wellbeing leads. Non-clinical, structured and built around what employees and managers can actually do.</p>
+<p class="lead">Practical workshops, licensed toolkits and a pathway retainer for HR and people leaders. Non-clinical, structured and built around what employees and managers can actually do.</p>
 <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn primary" href="#book">Book a discovery call</a><a class="btn ghost" href="#syllabus">See the syllabus</a></div>
 </div></section>
 <hr class="rule">
@@ -264,16 +266,40 @@ const employers = page({
 </div></section>
 
 <section style="background:var(--surface)"><div class="wrap">
-<p class="kicker">Two ways to start</p><h2>Choose the level of support</h2>
-<div class="grid2" style="margin-top:24px">
-<article class="card"><span class="badge">Door-opener</span><h3>Workshop</h3>
-<ul><li>One 60-minute session, up to a team or all-hands</li><li>Interactive, with examples and Q&amp;A</li><li>Digital staff toolkit and a manager one-pager</li><li>Remote, hybrid or in person in the UK</li></ul>
-<a class="btn primary sm" href="#book" data-book="workshop">Request syllabus and a quote</a></article>
-<article class="card"><span class="badge">For 50 to 500 staff</span><h3>90-day complex absence retainer</h3>
-<ul><li>Non-clinical, one-to-one pathway mapping for employees who opt in</li><li>Support for people returning from sick leave or waiting on referrals</li><li>Employee details are not shared with the employer</li><li>Anonymised quarterly trend insights for HR</li></ul>
-<a class="btn primary sm" href="#book" data-book="retainer">Book a briefing</a></article>
-</div>
-<p class="fine" style="margin-top:16px">Fees are fixed per engagement and quoted after a short discovery call.</p>
+<p class="kicker">Workplace ROI</p><h2>What earlier returns are worth</h2>
+<p class="lead" style="margin-bottom:24px">Long-term absence has a daily cost. Use your own figures to see what returning even one person two weeks earlier would be worth to your organisation.</p>
+<div class="split even">
+<form class="card form" id="roi" onsubmit="return false">
+<div><label for="roi-people">People you could support</label><input id="roi-people" type="number" min="0" value="1" inputmode="numeric"></div>
+<div><label for="roi-weeks">Weeks earlier back at work, per person</label><input id="roi-weeks" type="number" min="0" value="2" inputmode="numeric"></div>
+<div><label for="roi-cost">Cost of one day of absence (&pound;)</label><input id="roi-cost" type="number" min="0" value="250" inputmode="numeric"></div>
+<p class="fine">The &pound;250 is an example. Replace it with your own figure.</p></form>
+<div class="card" style="align-self:start"><p class="kicker">Your illustration</p><p id="roi-out" style="font-family:var(--display);font-size:24px;color:var(--brand);line-height:1.3;margin-bottom:10px"></p>
+<p class="fine">Illustrative arithmetic using your own inputs. It is not a forecast, and Kaur Care cannot guarantee that any employee returns to work by a particular date.</p>
+<a class="btn primary sm" href="#book" data-book="workshop" style="margin-top:10px">Request a proposal</a></div>
+</div></div></section>
+
+<section><div class="wrap">
+<p class="kicker">Engagement tiers</p><h2>Choose the level of support</h2>
+<p class="lead" style="margin-bottom:24px">Every engagement is scoped and priced as a proposal after a short discovery call, so it matches your headcount, format and goals.</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>Corporate workshop + 12-month toolkit license</th><th>Complex absence &amp; pathway retainer</th></tr>
+<tr><td><strong>Best for</strong></td><td>HR and people teams who want every manager and employee to understand NHS routes</td><td>Mid-sized employers (50 to 500 staff) managing long-term waiting-list absence</td></tr>
+<tr><td><strong>Format</strong></td><td>60-minute interactive workshop for HR and employees</td><td>Non-clinical, one-to-one pathway navigation for employees who opt in</td></tr>
+<tr><td><strong>Duration</strong></td><td>One session, plus 12 months of toolkit access</td><td>90 days or 6 months</td></tr>
+<tr><td><strong>Includes</strong></td><td>Staff toolkit, manager one-pager, access to Kaur Care's digital navigation tools for your people</td><td>Employee pathway mapping and follow-up, plus anonymised quarterly HR trend reports</td></tr>
+<tr><td><strong>Privacy</strong></td><td>No personal health information needed</td><td>Opt-in only. Individual details are never shared with the employer</td></tr>
+<tr><td><strong>Pricing</strong></td><td>Proposal-based</td><td>Proposal-based</td></tr>
+<tr><td></td><td><a class="btn primary sm" href="#book" data-book="workshop">Request a workshop proposal</a></td><td><a class="btn primary sm" href="#book" data-book="retainer">Book a briefing</a></td></tr>
+</table></div>
+<p class="fine">Looking for patient pathway or health equity audits for a charity, ICB or health technology team? See <a href="/advisory">Advisory &amp; audits</a>.</p>
+</div></section>
+
+<section style="background:var(--surface)"><div class="wrap split">
+<div><p class="kicker">Benefits broker partnerships</p><h2>Add NHS navigation to your client offer</h2></div>
+<div><p>Employee benefits brokers can offer their clients NHS navigation in two ways: as a co-branded bolt-on delivered by Kaur Care, or as a referral partnership.</p>
+<ul><li><strong>15% referral commission</strong> on fees from clients you introduce, with terms agreed in writing before any introduction</li><li><strong>Co-branded rollout</strong> of workshops and toolkits under your client programme</li><li><strong>Clear scope</strong>: non-clinical navigation, policy literacy and communication support only</li></ul>
+<a class="btn primary" href="#book" data-book="partner">Discuss a partnership</a></div>
 </div></section>
 
 <section><div class="wrap" style="max-width:820px">
@@ -304,9 +330,9 @@ const advisory = page({
 <section><div class="wrap">
 <p class="kicker">Method</p><h2>Three phases</h2>
 <div class="grid3" style="margin-top:24px">
-<article class="card"><div class="num">Phase 1</div><h3>Pathway &amp; triage mapping</h3><p>We walk through the patient journey as a patient would: finding the service, booking, triage questions, referral, communications and follow-up. We map where people drop out or wait without information.</p></article>
-<article class="card"><div class="num">Phase 2</div><h3>Linguistic &amp; cultural accessibility review</h3><p>We review language, reading level, formats, interpreting, assumptions about digital access, family involvement and stigma, with input from the communities concerned.</p></article>
-<article class="card"><div class="num">Phase 3</div><h3>Actionable policy &amp; UX recommendations</h3><p>A short report with prioritised fixes, quick wins and longer-term changes, plus a readout with your team. We separate what you can change this month from what needs wider decisions.</p></article>
+<article class="card"><div class="num">Phase 1</div><h3>Pathway &amp; triage drop-off mapping</h3><p>We walk through the patient journey as a patient would: finding the service, booking, triage questions, referral, communications and follow-up. We map where people drop out or wait without information.</p></article>
+<article class="card"><div class="num">Phase 2</div><h3>Cultural &amp; linguistic accessibility review</h3><p>We review language, reading level, formats, interpreting, assumptions about digital access, family involvement and stigma, with input from South Asian and other underserved communities.</p></article>
+<article class="card"><div class="num">Phase 3</div><h3>Actionable policy &amp; UX implementation roadmap</h3><p>A short report with prioritised fixes, quick wins and longer-term changes, plus a readout with your team. We separate what you can change this month from what needs wider decisions.</p></article>
 </div></div></section>
 <section style="background:var(--surface)"><div class="wrap split">
 <div><p class="kicker">Who it is for</p><h2>Teams that design or run pathways</h2></div>
@@ -332,12 +358,14 @@ const about = page({
 <hr class="rule">
 <section><div class="wrap split">
 <div><p class="kicker">Founder</p><h2>Thanika Kaur-Scille</h2>
-<ul class="creds"><li>Qualified NHS nurse, NMC-registered<small>2,300+ clinical placement hours</small></li><li>MSc Global Health Policy<small>The London School of Economics (LSE)</small></li></ul></div>
+<ul class="creds"><li>Qualified NHS nurse, NMC-registered<small>2,300+ clinical placement hours</small></li><li>MSc Global Health Policy (2026)<small>The London School of Economics (LSE)</small></li></ul></div>
 <div>
 <p>Thanika is a qualified NHS nurse with more than 2,300 hours of clinical placement experience, and holds an MSc in Global Health Policy from the London School of Economics.</p>
 <p>Kaur Care was built from a simple observation: most patients are never told how the system is meant to work. Referral rights, choice of provider, same-day pharmacy care and structured communication exist, but people find out late, or not at all.</p>
+<h3>Mission</h3>
+<p>To close the gap between statutory NHS rights on paper and frontline clinical reality, for workplaces, organisations and individuals, with particular attention to communities the system serves least well.</p>
 <h3>Method</h3>
-<ul><li><strong>Start from the pathway.</strong> We lead with the exact route, not reassurance.</li><li><strong>Use practical frameworks.</strong> SBAR, Right to Choose and Pharmacy First turn policy into action.</li><li><strong>Stay in scope.</strong> We offer navigation, policy literacy and communication advocacy only.</li><li><strong>Test with real users.</strong> Our free tools show the thinking in practice.</li></ul>
+<ul><li><strong>Start from the pathway.</strong> We lead with the exact route, not reassurance.</li><li><strong>Use practical frameworks.</strong> SBAR, Right to Choose and Pharmacy First turn policy into action.</li><li><strong>Stay in scope.</strong> We offer navigation, policy literacy and communication advocacy only.</li><li><strong>Measure what matters.</strong> We tie our work to practical outcomes such as clearer appointments and earlier planning for return to work.</li><li><strong>Test with real users.</strong> Our free tools show the thinking in practice.</li></ul>
 <p><a class="btn primary" href="/employers#book" data-book="workshop">Book a discovery call</a></p>
 </div></div></section>
 `,
@@ -353,6 +381,10 @@ const legal = page({
 <h2>Clinical scope disclaimer</h2>
 <p>Kaur Care provides <strong>health navigation, policy literacy and communication advocacy</strong>. We do <strong>not</strong> provide clinical diagnosis, medical treatment or prescribing. Nothing on this website, in our tools, workshops or articles is medical advice. Always speak to your GP, pharmacist, midwife, health visitor, occupational health service or NHS 111 about your health. In an emergency, call 999.</p>
 <p>Kaur Care is an independent organisation. We are not the NHS, and we do not represent it. Information is general, focused on England, and may be out of date or different in Scotland, Wales and Northern Ireland.</p>
+<h2>Data controller notice</h2>
+<p>Kaur Care is the data controller for personal data you give us through this site. ${esc(ICO_REF ? `We are registered with the Information Commissioner's Office (ref ${ICO_REF}).` : "Contact us at admin@kaurcare.com with any data protection question.")}</p>
+<h2>Special category data</h2>
+<p>Information about a person's health is special category data under UK GDPR. We only handle it where an individual has given explicit, informed consent, for a stated purpose, and we keep it to the minimum needed. Employers are never given an individual's health information. Where an engagement involves it, we agree handling arrangements in writing first.</p>
 <h2>UK GDPR and data protection</h2>
 <p>${esc(DATA_LINE)}</p>
 <ul>

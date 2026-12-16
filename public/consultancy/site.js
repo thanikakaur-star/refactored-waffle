@@ -36,6 +36,21 @@
     });
   });
 
+  // Workplace ROI illustration (employers page)
+  var roi = document.getElementById("roi");
+  if (roi) {
+    var out = document.getElementById("roi-out");
+    var num = function (id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; };
+    var update = function () {
+      var people = num("roi-people"), weeks = num("roi-weeks"), cost = num("roi-cost");
+      var days = Math.round(people * weeks * 5);
+      var value = Math.round(days * cost);
+      out.textContent = "Bringing " + people + (people === 1 ? " person" : " people") + " back " + weeks + (weeks === 1 ? " week" : " weeks") + " earlier avoids about " + days + " working days of absence, worth about \u00a3" + value.toLocaleString("en-GB") + " at your daily cost.";
+    };
+    roi.addEventListener("input", update);
+    update();
+  }
+
   // Booking modal
   var modal = document.getElementById("booking-modal");
   var lastTrigger = null;

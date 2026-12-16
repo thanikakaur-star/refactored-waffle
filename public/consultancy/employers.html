@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/consultancy/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you handle employees' health information?","acceptedAnswer":{"@type":"Answer","text":"Workshops do not require any personal health information. For the retainer, employees opt in individually, and we do not share individual details with the employer. HR receives anonymised, aggregated themes only. We process data under UK GDPR and explain this in writing before any work starts."}},{"@type":"Question","name":"Is this clinical advice?","acceptedAnswer":{"@type":"Answer","text":"No. Kaur Care provides health navigation, policy literacy and communication support. We do not diagnose, treat or prescribe, and we do not replace a GP, occupational health or an employee assistance programme."}},{"@type":"Question","name":"How does this fit with our EAP and occupational health?","acceptedAnswer":{"@type":"Answer","text":"It complements them. An EAP supports wellbeing and occupational health advises on fitness for work. We help employees understand and use NHS routes, and help managers have clearer conversations."}},{"@type":"Question","name":"How are workshops delivered?","acceptedAnswer":{"@type":"Answer","text":"Remote, hybrid or in person anywhere in the UK. Content is adapted to England, and we note where Scotland, Wales and Northern Ireland differ."}},{"@type":"Question","name":"Who is it for?","acceptedAnswer":{"@type":"Answer","text":"HR and wellbeing leads, line managers and employees. Workshops suit teams of any size. The retainer is designed for employers of roughly 50 to 500 staff."}},{"@type":"Question","name":"How is it priced?","acceptedAnswer":{"@type":"Answer","text":"Workshops are a fixed fee per session. The retainer is a fixed fee per 90-day period. We quote after a short discovery call, so the price matches the group size and format."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you handle employees' health information?","acceptedAnswer":{"@type":"Answer","text":"Workshops do not require any personal health information. For the retainer, employees opt in individually, and we do not share individual details with the employer. HR receives anonymised, aggregated themes only. We process data under UK GDPR and explain this in writing before any work starts."}},{"@type":"Question","name":"Is this clinical advice?","acceptedAnswer":{"@type":"Answer","text":"No. Kaur Care provides health navigation, policy literacy and communication support. We do not diagnose, treat or prescribe, and we do not replace a GP, occupational health or an employee assistance programme."}},{"@type":"Question","name":"How does this fit with our EAP and occupational health?","acceptedAnswer":{"@type":"Answer","text":"It complements them. An EAP supports wellbeing and occupational health advises on fitness for work. We help employees understand and use NHS routes, and help managers have clearer conversations."}},{"@type":"Question","name":"How are workshops delivered?","acceptedAnswer":{"@type":"Answer","text":"Remote, hybrid or in person anywhere in the UK. Content is adapted to England, and we note where Scotland, Wales and Northern Ireland differ."}},{"@type":"Question","name":"Who is it for?","acceptedAnswer":{"@type":"Answer","text":"HR and wellbeing leads, line managers and employees. Workshops suit teams of any size. The retainer is designed for employers of roughly 50 to 500 staff."}},{"@type":"Question","name":"How is it priced?","acceptedAnswer":{"@type":"Answer","text":"Every engagement is proposal-based. After a short discovery call we scope the format, group size and duration, and send a fixed-fee proposal."}}]}</script>
 </head><body>
 <nav class="nav" aria-label="Main"><div class="wrap">
 <a class="logo" href="/">KAUR CARE</a>
@@ -46,7 +46,7 @@
 <section class="hero" style="padding-bottom:28px"><div class="wrap">
 <span class="eyebrow">For employers</span>
 <h1>Help your people use the NHS, so they are back at work sooner and better supported.</h1>
-<p class="lead">Practical workshops and a 90-day pathway retainer for HR and wellbeing leads. Non-clinical, structured and built around what employees and managers can actually do.</p>
+<p class="lead">Practical workshops, licensed toolkits and a pathway retainer for HR and people leaders. Non-clinical, structured and built around what employees and managers can actually do.</p>
 <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn primary" href="#book">Book a discovery call</a><a class="btn ghost" href="#syllabus">See the syllabus</a></div>
 </div></section>
 <hr class="rule">
@@ -58,21 +58,45 @@
 </div></section>
 
 <section style="background:var(--surface)"><div class="wrap">
-<p class="kicker">Two ways to start</p><h2>Choose the level of support</h2>
-<div class="grid2" style="margin-top:24px">
-<article class="card"><span class="badge">Door-opener</span><h3>Workshop</h3>
-<ul><li>One 60-minute session, up to a team or all-hands</li><li>Interactive, with examples and Q&amp;A</li><li>Digital staff toolkit and a manager one-pager</li><li>Remote, hybrid or in person in the UK</li></ul>
-<a class="btn primary sm" href="#book" data-book="workshop">Request syllabus and a quote</a></article>
-<article class="card"><span class="badge">For 50 to 500 staff</span><h3>90-day complex absence retainer</h3>
-<ul><li>Non-clinical, one-to-one pathway mapping for employees who opt in</li><li>Support for people returning from sick leave or waiting on referrals</li><li>Employee details are not shared with the employer</li><li>Anonymised quarterly trend insights for HR</li></ul>
-<a class="btn primary sm" href="#book" data-book="retainer">Book a briefing</a></article>
-</div>
-<p class="fine" style="margin-top:16px">Fees are fixed per engagement and quoted after a short discovery call.</p>
+<p class="kicker">Workplace ROI</p><h2>What earlier returns are worth</h2>
+<p class="lead" style="margin-bottom:24px">Long-term absence has a daily cost. Use your own figures to see what returning even one person two weeks earlier would be worth to your organisation.</p>
+<div class="split even">
+<form class="card form" id="roi" onsubmit="return false">
+<div><label for="roi-people">People you could support</label><input id="roi-people" type="number" min="0" value="1" inputmode="numeric"></div>
+<div><label for="roi-weeks">Weeks earlier back at work, per person</label><input id="roi-weeks" type="number" min="0" value="2" inputmode="numeric"></div>
+<div><label for="roi-cost">Cost of one day of absence (&pound;)</label><input id="roi-cost" type="number" min="0" value="250" inputmode="numeric"></div>
+<p class="fine">The &pound;250 is an example. Replace it with your own figure.</p></form>
+<div class="card" style="align-self:start"><p class="kicker">Your illustration</p><p id="roi-out" style="font-family:var(--display);font-size:24px;color:var(--brand);line-height:1.3;margin-bottom:10px"></p>
+<p class="fine">Illustrative arithmetic using your own inputs. It is not a forecast, and Kaur Care cannot guarantee that any employee returns to work by a particular date.</p>
+<a class="btn primary sm" href="#book" data-book="workshop" style="margin-top:10px">Request a proposal</a></div>
+</div></div></section>
+
+<section><div class="wrap">
+<p class="kicker">Engagement tiers</p><h2>Choose the level of support</h2>
+<p class="lead" style="margin-bottom:24px">Every engagement is scoped and priced as a proposal after a short discovery call, so it matches your headcount, format and goals.</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>Corporate workshop + 12-month toolkit license</th><th>Complex absence &amp; pathway retainer</th></tr>
+<tr><td><strong>Best for</strong></td><td>HR and people teams who want every manager and employee to understand NHS routes</td><td>Mid-sized employers (50 to 500 staff) managing long-term waiting-list absence</td></tr>
+<tr><td><strong>Format</strong></td><td>60-minute interactive workshop for HR and employees</td><td>Non-clinical, one-to-one pathway navigation for employees who opt in</td></tr>
+<tr><td><strong>Duration</strong></td><td>One session, plus 12 months of toolkit access</td><td>90 days or 6 months</td></tr>
+<tr><td><strong>Includes</strong></td><td>Staff toolkit, manager one-pager, access to Kaur Care's digital navigation tools for your people</td><td>Employee pathway mapping and follow-up, plus anonymised quarterly HR trend reports</td></tr>
+<tr><td><strong>Privacy</strong></td><td>No personal health information needed</td><td>Opt-in only. Individual details are never shared with the employer</td></tr>
+<tr><td><strong>Pricing</strong></td><td>Proposal-based</td><td>Proposal-based</td></tr>
+<tr><td></td><td><a class="btn primary sm" href="#book" data-book="workshop">Request a workshop proposal</a></td><td><a class="btn primary sm" href="#book" data-book="retainer">Book a briefing</a></td></tr>
+</table></div>
+<p class="fine">Looking for patient pathway or health equity audits for a charity, ICB or health technology team? See <a href="/advisory">Advisory &amp; audits</a>.</p>
+</div></section>
+
+<section style="background:var(--surface)"><div class="wrap split">
+<div><p class="kicker">Benefits broker partnerships</p><h2>Add NHS navigation to your client offer</h2></div>
+<div><p>Employee benefits brokers can offer their clients NHS navigation in two ways: as a co-branded bolt-on delivered by Kaur Care, or as a referral partnership.</p>
+<ul><li><strong>15% referral commission</strong> on fees from clients you introduce, with terms agreed in writing before any introduction</li><li><strong>Co-branded rollout</strong> of workshops and toolkits under your client programme</li><li><strong>Clear scope</strong>: non-clinical navigation, policy literacy and communication support only</li></ul>
+<a class="btn primary" href="#book" data-book="partner">Discuss a partnership</a></div>
 </div></section>
 
 <section><div class="wrap" style="max-width:820px">
 <p class="kicker">HR buyer FAQ</p><h2>Questions HR teams ask</h2>
-<details class="faq"><summary>Do you handle employees' health information?</summary><p>Workshops do not require any personal health information. For the retainer, employees opt in individually, and we do not share individual details with the employer. HR receives anonymised, aggregated themes only. We process data under UK GDPR and explain this in writing before any work starts.</p></details><details class="faq"><summary>Is this clinical advice?</summary><p>No. Kaur Care provides health navigation, policy literacy and communication support. We do not diagnose, treat or prescribe, and we do not replace a GP, occupational health or an employee assistance programme.</p></details><details class="faq"><summary>How does this fit with our EAP and occupational health?</summary><p>It complements them. An EAP supports wellbeing and occupational health advises on fitness for work. We help employees understand and use NHS routes, and help managers have clearer conversations.</p></details><details class="faq"><summary>How are workshops delivered?</summary><p>Remote, hybrid or in person anywhere in the UK. Content is adapted to England, and we note where Scotland, Wales and Northern Ireland differ.</p></details><details class="faq"><summary>Who is it for?</summary><p>HR and wellbeing leads, line managers and employees. Workshops suit teams of any size. The retainer is designed for employers of roughly 50 to 500 staff.</p></details><details class="faq"><summary>How is it priced?</summary><p>Workshops are a fixed fee per session. The retainer is a fixed fee per 90-day period. We quote after a short discovery call, so the price matches the group size and format.</p></details>
+<details class="faq"><summary>Do you handle employees' health information?</summary><p>Workshops do not require any personal health information. For the retainer, employees opt in individually, and we do not share individual details with the employer. HR receives anonymised, aggregated themes only. We process data under UK GDPR and explain this in writing before any work starts.</p></details><details class="faq"><summary>Is this clinical advice?</summary><p>No. Kaur Care provides health navigation, policy literacy and communication support. We do not diagnose, treat or prescribe, and we do not replace a GP, occupational health or an employee assistance programme.</p></details><details class="faq"><summary>How does this fit with our EAP and occupational health?</summary><p>It complements them. An EAP supports wellbeing and occupational health advises on fitness for work. We help employees understand and use NHS routes, and help managers have clearer conversations.</p></details><details class="faq"><summary>How are workshops delivered?</summary><p>Remote, hybrid or in person anywhere in the UK. Content is adapted to England, and we note where Scotland, Wales and Northern Ireland differ.</p></details><details class="faq"><summary>Who is it for?</summary><p>HR and wellbeing leads, line managers and employees. Workshops suit teams of any size. The retainer is designed for employers of roughly 50 to 500 staff.</p></details><details class="faq"><summary>How is it priced?</summary><p>Every engagement is proposal-based. After a short discovery call we scope the format, group size and duration, and send a fixed-fee proposal.</p></details>
 </div></section>
 
 <section id="book" style="background:var(--surface)"><div class="wrap" style="max-width:760px">
@@ -81,7 +105,7 @@
 <div><label for="emp-email">Work email</label><input id="emp-email" name="email" type="email" required autocomplete="email"></div></div>
 <div class="row"><div><label for="emp-company">Company name</label><input id="emp-company" name="company" required autocomplete="organization"></div>
 <div><label for="emp-size">Team size</label><select id="emp-size" name="teamSize"><option value="">Select</option><option>1 to 49</option><option>50 to 199</option><option>200 to 499</option><option>500 or more</option><option>Not an employer</option></select></div></div>
-<div><label for="emp-service">Service interest</label><select id="emp-service" name="service"><option value="workshop">Corporate workshop</option><option value="retainer">90-day complex absence retainer</option><option value="audit">Health equity and pathway audit</option><option value="other">Something else</option></select></div>
+<div><label for="emp-service">Service interest</label><select id="emp-service" name="service"><option value="workshop">Corporate workshop and toolkit</option><option value="retainer">90-day complex absence retainer</option><option value="audit">Health equity and pathway audit</option><option value="partner">Benefits broker partnership</option><option value="other">Something else</option></select></div>
 <div><label for="emp-msg">Message</label><textarea id="emp-msg" name="message" placeholder="What are you trying to solve?"></textarea></div>
 <div class="hp" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn primary" type="submit">Send enquiry</button>
@@ -98,7 +122,7 @@
 <div><h4>Free NHS tools</h4><ul><li><a href="/tools/right-to-choose">Right to Choose letters</a></li><li><a href="/tools/sbar">SBAR GP brief</a></li><li><a href="/tools/pharmacy-first">Pharmacy First checker</a></li><li><a href="/nhs-search">NHS search</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/insights">Insights</a></li><li><a href="/about">About</a></li><li><a href="/legal">Legal and data protection</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
 </div>
-<div class="legalbox"><p><strong>Scope of service.</strong> Kaur Care provides health navigation, policy literacy and communication advocacy. We do not provide clinical diagnosis, medical treatment or prescribing, and nothing on this site is medical advice. In an emergency call 999. For urgent advice call NHS 111.</p><p>Kaur Care handles personal data under UK GDPR. See our privacy policy for details.</p><p>&copy; 2026 Kaur Care. All rights reserved.</p></div>
+<div class="legalbox"><p><strong>Scope of service.</strong> Kaur Care provides health navigation, policy literacy, and communication advocacy services. We do not provide clinical diagnosis, medical treatment, or prescribing. Always consult a qualified healthcare professional for medical emergencies or clinical advice. In an emergency call 999. For urgent advice call NHS 111.</p><p>Kaur Care handles personal data under UK GDPR. See our privacy policy for details.</p><p>&copy; 2026 Kaur Care. All rights reserved.</p></div>
 </div></footer>
 <div class="modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bm-title" aria-hidden="true"><div class="box">
 <button class="x" type="button" aria-label="Close">&times;</button>
@@ -108,11 +132,12 @@
 <div><label for="bm-email">Work email</label><input id="bm-email" name="email" type="email" required autocomplete="email"></div></div>
 <div class="row"><div><label for="bm-company">Company name</label><input id="bm-company" name="company" required autocomplete="organization"></div>
 <div><label for="bm-size">Team size</label><select id="bm-size" name="teamSize"><option value="">Select</option><option>1 to 49</option><option>50 to 199</option><option>200 to 499</option><option>500 or more</option><option>Not an employer</option></select></div></div>
-<div><label for="bm-service">Service interest</label><select id="bm-service" name="service"><option value="workshop">Corporate workshop</option><option value="retainer">90-day complex absence retainer</option><option value="audit">Health equity and pathway audit</option><option value="other">Something else</option></select></div>
+<div><label for="bm-service">Service interest</label><select id="bm-service" name="service"><option value="workshop">Corporate workshop and toolkit</option><option value="retainer">90-day complex absence retainer</option><option value="audit">Health equity and pathway audit</option><option value="partner">Benefits broker partnership</option><option value="other">Something else</option></select></div>
 <div><label for="bm-msg">Message</label><textarea id="bm-msg" name="message" placeholder="What are you trying to solve?"></textarea></div>
 <div class="hp" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn primary" type="submit">Send enquiry</button>
 <div class="status" role="status" aria-live="polite"></div>
-<p class="fine">Please do not include any personal health information. We use these details only to reply to your enquiry.</p></form></div></div>
+<p class="fine">Please do not include any personal health information. We use these details only to reply to your enquiry.</p></form>
+<p class="fine" style="margin-top:14px">Kaur Care provides health navigation, policy literacy, and communication advocacy services. We do not provide clinical diagnosis, medical treatment, or prescribing. Always consult a qualified healthcare professional for medical emergencies or clinical advice. In an emergency call 999. For urgent advice call NHS 111.</p></div></div>
 <script src="/consultancy/site.js" defer></script>
 </body></html>

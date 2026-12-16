@@ -381,7 +381,7 @@ describe("Consultancy site", () => {
 
   it("states the clinical scope in every page footer", async () => {
     const res = await fetch(`${BASE}/employers`);
-    expect(await res.text()).toContain("do not provide clinical diagnosis, medical treatment or prescribing");
+    expect(await res.text()).toContain("do not provide clinical diagnosis, medical treatment, or prescribing");
   });
 });
 

@@ -104,7 +104,8 @@ section{padding:72px 0}
 
 /* Split */
 .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
-@media(max-width:900px){.split{grid-template-columns:1fr;gap:24px}}
+.split.even{grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:900px){.split,.split.even{grid-template-columns:1fr;gap:24px}}
 .creds{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
 .creds li{padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-weight:600;font-size:15px}
 .creds li small{display:block;font-weight:400;color:var(--muted)}
