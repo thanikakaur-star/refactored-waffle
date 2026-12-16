@@ -36,7 +36,7 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link 
 
 function nav() {
   return `<nav class="nav" aria-label="Main"><div class="wrap">
-<a class="logo" href="/">KAUR CARE</a>
+<a class="logo" href="/" aria-label="Kaur Care home"><img class="emblem" src="/logo-emblem.png" alt="" width="40" height="40"><img class="wm" src="/consultancy/logo-wordmark.png" alt="Kaur Care" width="125" height="28"></a>
 <div class="links">
 <a href="/employers">For Employers</a>
 <a href="/advisory">Advisory &amp; Audits</a>
@@ -71,7 +71,7 @@ function nav() {
 function footer() {
   return `<footer><div class="wrap">
 <div class="cols">
-<div><div class="logo" style="color:#fff;display:inline-block;margin-bottom:10px">KAUR CARE</div>
+<div><div class="logo" style="margin-bottom:12px"><img class="emblem" src="/logo-emblem.png" alt="" width="44" height="44"><img class="wm" src="/consultancy/logo-wordmark-white.png" alt="Kaur Care" width="138" height="31"></div>
 <p>UK health navigation and policy consultancy for employers, charities and health organisations.</p>
 <p><a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a></p></div>
 <div><h4>Work with us</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
@@ -115,6 +115,7 @@ function page({ path, title, description, body, schema, noBanner, type = "websit
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Kaur Care"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}">
 <meta name="theme-color" content="#2D5A47">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 ${FONTS}
 <link rel="stylesheet" href="/consultancy/site.css">
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ""}

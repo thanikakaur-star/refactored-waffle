@@ -38,7 +38,11 @@ section{padding:72px 0}
 /* Nav */
 .nav{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.logo{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.06em;text-decoration:none;color:var(--brand)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:22px;text-decoration:none;color:var(--brand)}
+.logo .emblem{width:42px;height:42px;object-fit:contain;flex:none}
+.logo .wm{height:34px;width:auto;display:block}
+footer .logo .emblem{width:44px;height:44px;background:rgba(255,255,255,.92);border-radius:12px;padding:5px}
+footer .logo .wm{height:36px}
 .links{display:flex;align-items:center;gap:22px}
 .links a,.links button.dd{font:inherit;font-size:14.5px;font-weight:600;color:var(--text);text-decoration:none;background:none;border:0;cursor:pointer;padding:8px 0}
 .links a:hover,.links button.dd:hover{color:var(--terra-d)}
