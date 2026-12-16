@@ -185,7 +185,6 @@ const home = page({
     description: "UK health navigation and policy consultancy for employers, charities, integrated care boards and health technology teams.",
     areaServed: "GB",
     email: "admin@kaurcare.com",
-    founder: { "@type": "Person", name: "Thanika Kaur-Scille" },
   },
   body: `
 <section class="hero paper"><div class="wrap"><div class="grid">
@@ -377,7 +376,7 @@ const advisory = page({
 const about = page({
   path: "/about",
   title: "About Kaur Care | Founder, Method and Credentials",
-  description: "Kaur Care was founded by Thanika Kaur-Scille, an NMC-registered nurse and LSE MSc Global Health Policy alumna, to turn NHS policy into practical pathways.",
+  description: "Kaur Care was founded by an NMC-registered nurse with an LSE MSc in Global Health Policy, to turn NHS policy into practical pathways.",
   body: `
 <section class="hero paper" style="min-height:0;padding:56px 0 44px"><div class="wrap" style="max-width:860px">
 <span class="eyebrow">About</span>
@@ -386,10 +385,10 @@ const about = page({
 </div></section>
 <div class="kint"></div>
 <section><div class="wrap split">
-<div><p class="kicker">Founder</p><h2>Thanika Kaur-Scille</h2>
+<div><p class="kicker">Founder</p><h2>Nursing and policy, together</h2>
 <ul class="creds"><li>Qualified NHS nurse, NMC-registered<small>2,300+ clinical placement hours</small></li><li>MSc Global Health Policy (2026)<small>The London School of Economics (LSE)</small></li></ul></div>
 <div>
-<p>Thanika is a qualified NHS nurse with more than 2,300 hours of clinical placement experience, and holds an MSc in Global Health Policy from the London School of Economics.</p>
+<p>The founder is a qualified NHS nurse with more than 2,300 hours of clinical placement experience, and holds an MSc in Global Health Policy from the London School of Economics.</p>
 <p>Kaur Care was built from a simple observation: most patients are never told how the system is meant to work. Referral rights, choice of provider, same-day pharmacy care and structured communication exist, but people find out late, or not at all.</p>
 <h3>Mission</h3>
 <p>To close the gap between statutory NHS rights on paper and frontline clinical reality, for workplaces, organisations and individuals, with particular attention to communities the system serves least well.</p>
@@ -481,14 +480,14 @@ function articlePage(a) {
       headline: a.title,
       description: a.description,
       datePublished: a.date,
-      author: { "@type": "Person", name: "Thanika Kaur-Scille" },
+      author: { "@type": "Organization", name: "Kaur Care" },
       publisher: { "@type": "Organization", name: "Kaur Care", url: SITE },
       mainEntityOfPage: `${SITE}/insights/${a.slug}`,
     },
     body: `<article class="prose">
 <p class="kicker"><a href="/insights" style="text-decoration:none;color:inherit">Insights</a> / ${esc(a.category)}</p>
 <h1 style="font-size:clamp(30px,4.6vw,44px)">${esc(a.title)}</h1>
-<p class="meta">By Thanika Kaur-Scille &middot; ${a.readMins} min read &middot; ${new Date(a.date).toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" })}</p>
+<p class="meta">By Kaur Care &middot; ${a.readMins} min read &middot; ${new Date(a.date).toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" })}</p>
 ${a.body}
 <div class="related"><strong>Related tools and services</strong><ul>${toolLinks}<li><a href="/employers#book" data-book="workshop">Book a discovery call</a></li></ul></div>
 <p class="fine">${esc(DISCLAIMER)}</p>

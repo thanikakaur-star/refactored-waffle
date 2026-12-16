@@ -297,7 +297,7 @@
         (K ? ' (congrats on the recent win on ' + K + ')' : '') + '.\n\n' +
         'I built HealthProcure Intel after watching suppliers miss tenders buried across a dozen portals. If it is useful, I will set you up with a free filtered feed and alerts, no card needed.\n\n' +
         'Worth a quick look?\n\n' +
-        'Thanika\nHealthProcure Intel, kaurcare.com';
+        'HealthProcure Intel, kaurcare.com';
       return { subject: subject, body: body };
     }
     function outreachEmail(l) {
@@ -339,10 +339,10 @@
       const subject = 'How are you finding HealthProcure Intel?';
       const body =
         "Hi,\n\n" +
-        "Thanks for signing up to HealthProcure Intel. I'm Thanika, I built it, so I check in with early users personally.\n\n" +
+        "Thanks for signing up to HealthProcure Intel. I built it, so I check in with early users personally.\n\n" +
         "Is it surfacing the right tenders for you? Tell me the categories and regions you care about and I'll make sure your feed and alerts catch them.\n\n" +
         "Anything I can help with?\n\n" +
-        "Best,\nThanika\nHealthProcure Intel";
+        "Best,\nHealthProcure Intel";
       return 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
 
