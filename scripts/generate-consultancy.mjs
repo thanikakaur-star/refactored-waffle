@@ -241,7 +241,7 @@ ${pillar("For charities, ICBs &amp; health tech", "Health equity &amp; triage au
 <section><div class="wrap"><div class="split">
 <div class="reveal"><span class="kicker">Founder</span><h2>Clinical reality meets <em>health policy</em> rigour</h2>
 <ul class="creds"><li>Qualified NHS nurse, NMC-registered<small>2,300+ clinical placement hours</small></li><li>MSc Global Health Policy (2026)<small>The London School of Economics (LSE)</small></li></ul></div>
-<div class="reveal editorial"><p>Kaur Care was founded by Thanika Kaur-Scille, a qualified NHS nurse with more than 2,300 hours of clinical placement experience and an MSc in Global Health Policy from the London School of Economics.</p>
+<div class="reveal editorial"><p>Kaur Care was founded by a qualified NHS nurse with more than 2,300 hours of clinical placement experience and an MSc in Global Health Policy from the London School of Economics.</p>
 <p>That combination matters. Ward-level experience shows where patients lose time, confidence and information. Policy training shows why the system works the way it does, and which statutory routes are open. Kaur Care connects the two, so employers and health organisations get advice that is both practical and grounded.</p>
 <p><a class="btn ghost" href="/about">About Kaur Care ${"&rarr;"}</a></p></div>
 </div></div></section>
