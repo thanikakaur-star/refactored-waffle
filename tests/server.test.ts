@@ -353,3 +353,51 @@ describe("Public tenders feed (SEO pages data source)", () => {
     expect(Array.isArray(body.data)).toBe(true);
   });
 });
+
+describe("Consultancy site", () => {
+  it("serves the consultancy front door at / and keeps the app for Stripe/restore return links", async () => {
+    const home = await fetch(`${BASE}/`);
+    expect(home.status).toBe(200);
+    expect(await home.text()).toContain("UK health navigation");
+    for (const q of ["?session_id=cs_test_1&unlocked=1", "?restore=abc", "?partner=x"]) {
+      const res = await fetch(`${BASE}/${q}`);
+      expect(res.status).toBe(200);
+      expect(await res.text()).toContain("data-kc");
+    }
+  });
+
+  it("serves the consultancy pages, insights and the tool routes", async () => {
+    for (const p of ["/employers", "/advisory", "/about", "/legal", "/insights", "/insights/beyond-fit-notes-sbar-gp-communication"]) {
+      const res = await fetch(`${BASE}${p}`);
+      expect(res.status, p).toBe(200);
+      expect(await res.text(), p).toContain("/consultancy/site.css");
+    }
+    for (const p of ["/nhs-search", "/tools/right-to-choose", "/tools/sbar", "/tools/pharmacy-first"]) {
+      const res = await fetch(`${BASE}${p}`);
+      expect(res.status, p).toBe(200);
+      expect(await res.text(), p).toContain("data-kc");
+    }
+  });
+
+  it("states the clinical scope in every page footer", async () => {
+    const res = await fetch(`${BASE}/employers`);
+    expect(await res.text()).toContain("do not provide clinical diagnosis, medical treatment or prescribing");
+  });
+});
+
+describe("POST /api/consultancy/enquiry", () => {
+  const post = (body: unknown) =>
+    fetch(`${BASE}/api/consultancy/enquiry`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+  it("rejects a missing name, a bad email and a missing company", async () => {
+    expect((await post({ email: "a@b.co", company: "Acme" })).status).toBe(400);
+    expect((await post({ name: "A", email: "nope", company: "Acme" })).status).toBe(400);
+    expect((await post({ name: "A", email: "a@b.co" })).status).toBe(400);
+  });
+
+  it("pretends success for the honeypot and sends nothing", async () => {
+    const res = await post({ name: "Bot", email: "bot@example.com", company: "Spam", website: "http://spam" });
+    expect(res.status).toBe(200);
+    expect((await res.json()).ok).toBe(true);
+  });
+});

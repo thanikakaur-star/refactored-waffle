@@ -334,6 +334,7 @@
 
     <!-- Gated prep tools -->
     <section class="mt-10 kc-prep" id="prep-tools-block">
+      <p class="text-xs text-slate-soft border border-sand rounded-xl px-3 py-2 mb-4 bg-white/60" id="kc-compliance">Kaur Care provides health navigation, policy literacy and communication advocacy. It does not provide clinical diagnosis, medical treatment or prescribing.</p>
       <h2 class="font-display text-2xl font-bold text-sage mb-1">Appointment prep tools</h2>
       <p class="text-slate-soft text-sm mb-4">Optional time-savers. The NHS information above is always free; these generators are a convenience. Your details stay in your browser and are never sent to us.</p>
       <div id="tools-locked" class="card p-6 text-center" data-unlock-scope>
@@ -1385,7 +1386,7 @@
     <div class="max-w-4xl mx-auto px-5 text-sm">
       <p class="mb-2"><strong>This is a navigation and directory tool, not medical advice.</strong> It does not diagnose, prescribe or replace a consultation. Always confirm eligibility with your pharmacy, GP or NHS 111, and seek urgent help for serious symptoms.</p>
       <p class="text-white/80 text-xs mb-1">Kaur Care is an independent NHS care-navigation tool, built on real NHS data to help people in England get seen faster and advocate for themselves.</p>
-      <p class="text-white/70 text-xs"><a href="/uk-nations" class="underline">Across the UK</a> &middot; <a href="/journal" class="underline">Journal</a> &middot; <a href="/privacy" class="underline">Privacy</a></p>
+      <p class="text-white/70 text-xs"><a href="/uk-nations" class="underline">Across the UK</a> &middot; <a href="/journal" class="underline">Journal</a> &middot; <a href="/employers" class="underline">For employers</a> &middot; <a href="/privacy" class="underline">Privacy</a></p>
     </div>
   </footer>
 
@@ -2545,7 +2546,7 @@
     function downloadText(name, id){ var blob=new Blob([$(id).dataset.text||''],{type:'text/plain'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name+'.txt'; a.click(); }
 
     // ---- Multi-page router: each nav item is its own page with a real URL ----
-    var KC_PATHS = { '/':'home', '/how-it-works':'home', '/whats-covered':'home', '/health-topics':'health-topics', '/babies-pregnancy-menopause':'health-topics', '/eczema-skin':'health-topics', '/uk-nations':'uk-nations', '/private-care':'private-care', '/prep-playbook':'prep-playbook', '/wellness':'wellness', '/prep-tools':'prep-tools', '/partners':'partners', '/faqs':'faqs' };
+    var KC_PATHS = { '/nhs-search':'home', '/':'home', '/how-it-works':'home', '/whats-covered':'home', '/health-topics':'health-topics', '/babies-pregnancy-menopause':'health-topics', '/eczema-skin':'health-topics', '/uk-nations':'uk-nations', '/private-care':'private-care', '/prep-playbook':'prep-playbook', '/wellness':'wellness', '/prep-tools':'prep-tools', '/partners':'partners', '/faqs':'faqs', '/tools/pharmacy-first':'home', '/tools/right-to-choose':'prep-tools', '/tools/sbar':'prep-tools' };
     var KC_TITLES = { 'home':'Kaur Care | Skip the Queue for NHS & Private Care', 'how-it-works':'How it works | Kaur Care', 'whats-covered':"What's covered | Kaur Care", 'health-topics':'Health topics | Kaur Care', 'uk-nations':'Care across the UK | Kaur Care', 'private-care':'Private care costs and second opinions | Kaur Care', 'prep-playbook':'Appointment prep playbook | Kaur Care', 'wellness':'Holistic wellness | Kaur Care', 'prep-tools':'Appointment prep tools | Kaur Care', 'partners':'For partners | Kaur Care', 'faqs':'FAQs | Kaur Care' };
     var KC_ANCHOR = { 'find':'home', 'how':'home', 'covered':'home', 'health-topics':'health-topics', 'uk-nations':'uk-nations', 'private-care':'private-care', 'prep-playbook':'prep-playbook', 'holistic':'wellness', 'pricing':'prep-tools', 'free':'prep-tools', 'faq':'faqs', 'white-label':'partners' };
     function kcPathFor(slug){ for (var k in KC_PATHS){ if (KC_PATHS[k] === slug) return k; } return '/'; }

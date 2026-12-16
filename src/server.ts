@@ -24,6 +24,7 @@ import { getSeoOverviewSafe, isSearchConsoleConfigured } from "./admin/searchCon
 import { unlockStateForSubscriptionStatus } from "./fast-track/subscription.js";
 import { signRestoreToken, verifyRestoreToken, escapeLike, looksLikeEmail, restoreEmailHtml } from "./fast-track/restore.js";
 import { sendEmail } from "./utils/email.js";
+import { parseEnquiry, enquirySubject, enquiryEmailHtml } from "./consultancy/enquiry.js";
 import type { ApiTier } from "./types/index.js";
 import type { Request, Response, NextFunction } from "express";
 import { z } from "zod";
@@ -984,7 +985,7 @@ app.post("/api/fast-track/checkout", async (req, res) => {
       line_items: [{ price: priceId, quantity: 1 }],
       metadata: { fast_track: "true", plan_type: planType, email: emailLooksValid ? trimmedEmail : "", postcode: postcode || "", condition: condition || "", partner_slug: payoutSlug },
       success_url: `${origin}/?session_id={CHECKOUT_SESSION_ID}&unlocked=1${payoutSlug ? `&partner=${encodeURIComponent(payoutSlug)}` : ""}#pricing`,
-      cancel_url: `${origin}/${payoutSlug ? `?partner=${encodeURIComponent(payoutSlug)}` : ""}#pricing`,
+      cancel_url: `${origin}/prep-tools${payoutSlug ? `?partner=${encodeURIComponent(payoutSlug)}` : ""}#pricing`,
     });
     res.json({ url: session.url });
   } catch (err) {
@@ -1068,6 +1069,36 @@ app.post("/api/fast-track/restore", restoreRequestLimiter, async (req, res) => {
   } catch (err) {
     logger.warn("Restore link failed", { error: String(err) });
   }
+});
+
+// ---- Consultancy enquiries (workshops, audits, discovery calls) ----
+// Emailed to the founder; nothing is stored and no details are logged.
+const enquiryLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false,
+  message: { error: "Too many enquiries from this connection. Please email admin@kaurcare.com." },
+});
+app.post("/api/consultancy/enquiry", enquiryLimiter, async (req, res) => {
+  const parsed = parseEnquiry(req.body);
+  if (!parsed.ok) {
+    res.status(400).json({ error: parsed.error });
+    return;
+  }
+  if (parsed.spam) {
+    res.json({ ok: true });
+    return;
+  }
+  const sent = await sendEmail({
+    to: process.env.CONSULTANCY_ENQUIRY_TO || "admin@kaurcare.com",
+    subject: enquirySubject(parsed.data),
+    html: enquiryEmailHtml(parsed.data),
+    from: process.env.FAST_TRACK_FROM_EMAIL || "Kaur Care <onboarding@resend.dev>",
+  });
+  logger.info("Consultancy enquiry received", { sent });
+  if (!sent) {
+    res.status(502).json({ error: "We could not send your enquiry. Please email admin@kaurcare.com." });
+    return;
+  }
+  res.json({ ok: true });
 });
 
 app.get("/api/fast-track/restore/redeem", restoreRedeemLimiter, async (req, res) => {
@@ -1610,12 +1641,41 @@ app.get("/robots.txt", (_req, res) => {
 });
 
 // Serve marketing site. index:false so the explicit "/" route below wins and the
-// consumer homepage (Kaur Care) is served at the root, not the B2B index.html.
+// Kaur Care consultancy front door is served at the root, not the B2B index.html.
 app.use(express.static(publicDir, { index: false, redirect: false }));
-// Kaur Care (by HealthProcure Intel) is the primary consumer homepage.
-app.get("/", (_req, res) => {
-  res.sendFile(path.join(publicDir, "fast-track.html"));
+// The consultancy front door lives at "/". Links that must land in the consumer app
+// (Stripe return ?session_id=, restore-by-email ?restore=, partner ?partner=) still get
+// the single-page app, so paid unlocks and emailed links keep working.
+const consultancyDir = path.join(publicDir, "consultancy");
+const APP_QUERY_KEYS = ["session_id", "unlocked", "restore", "partner"];
+app.get("/", (req, res) => {
+  const wantsApp = APP_QUERY_KEYS.some((k) => k in req.query);
+  res.sendFile(path.join(wantsApp ? publicDir : consultancyDir, wantsApp ? "fast-track.html" : "index.html"));
 });
+// Consultancy pages.
+for (const page of ["employers", "advisory", "about", "legal"]) {
+  app.get(`/${page}`, (_req, res) => {
+    res.sendFile(path.join(consultancyDir, `${page}.html`));
+  });
+}
+app.get("/insights", (_req, res) => {
+  res.sendFile(path.join(consultancyDir, "insights", "index.html"));
+});
+app.get("/insights/:slug", (req, res) => {
+  const slug = path.basename(req.params.slug, ".html");
+  const filePath = path.join(consultancyDir, "insights", `${slug}.html`);
+  if (fs.existsSync(filePath)) {
+    res.sendFile(filePath);
+  } else {
+    res.status(404).sendFile(path.join(consultancyDir, "insights", "index.html"));
+  }
+});
+// Free NHS tools: served by the consumer single-page app, which renders the matching section.
+for (const toolPath of ["/nhs-search", "/tools/right-to-choose", "/tools/sbar", "/tools/pharmacy-first"]) {
+  app.get(toolPath, (_req, res) => {
+    res.sendFile(path.join(publicDir, "fast-track.html"));
+  });
+}
 // Kaur Care consumer "pages": each nav item has its own URL, all served by the
 // single-page app, which renders the matching section from the path.
 const kaurPages = ["how-it-works", "whats-covered", "health-topics", "uk-nations", "private-care", "babies-pregnancy-menopause", "eczema-skin", "prep-playbook", "wellness", "prep-tools", "partners", "faqs"];
