@@ -258,7 +258,7 @@
   <!-- Trust strip -->
   <div data-page="home" class="kc-page site-section border-y border-sand bg-white/60">
     <div class="max-w-6xl mx-auto px-5 py-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-sm text-slate-soft">
-      <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> Built on real NHS commissioning data</span>
+      <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> Links to official NHS services</span>
       <span class="hidden sm:inline" style="color:#cdbfad">·</span>
       <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> Free NHS search</span>
       <span class="hidden sm:inline" style="color:#cdbfad">·</span>
@@ -1656,10 +1656,8 @@
         out += '<h4 class="font-semibold mt-4 mb-2">CQC-registered locations</h4>'
           + d.cqc.map(function(c){ return '<div class="text-sm py-1 border-b border-[#f0ebe3]">'+esc(c.name)+(c.postalCode?' <span class="text-slate-muted">'+esc(c.postalCode)+'</span>':'')+(c.cqcUrl?' &middot; <a class="text-sage underline" target="_blank" rel="noopener" href="'+esc(c.cqcUrl)+'">CQC record &amp; rating</a>':'')+'</div>'; }).join('');
       }
-      if (d.commissioned && d.commissioned.length){
-        out += '<h4 class="font-semibold mt-4 mb-2">Services commissioned in the NHS for this category</h4><p class="text-xs text-slate-muted mb-2">From public procurement records, for context. Not a bookable clinic directory.</p>'
-          + d.commissioned.slice(0,6).map(function(s){ return '<div class="text-sm py-1 border-b border-[#f0ebe3]">'+esc(s.supplier)+(s.title?' <span class="text-slate-muted">'+esc(s.title).slice(0,70)+'</span>':'')+'</div>'; }).join('');
-      }
+      // Procurement records (d.commissioned) are not shown to patients: they list suppliers
+      // such as recruitment agencies, not services a person can use.
       out += '<div class="mt-4 flex flex-wrap gap-2">'
         + '<a class="pill" target="_blank" rel="noopener" href="'+esc(d.links.findPharmacy)+'">Find a pharmacy</a>'
         + '<a class="pill" target="_blank" rel="noopener" href="'+esc(d.links.cqcSearch)+'">Search CQC services</a>'

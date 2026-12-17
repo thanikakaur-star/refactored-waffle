@@ -30,3 +30,11 @@ describe("Wabi-sabi geometry on the NHS tools and Journal", () => {
     }
   });
 });
+
+describe("Patient search results", () => {
+  it("never shows procurement supplier records to patients", () => {
+    const html = readFileSync(join(pub, "fast-track.html"), "utf8");
+    expect(html).not.toContain("Services commissioned in the NHS for this category");
+    expect(html).not.toContain("commissioning data");
+  });
+});
