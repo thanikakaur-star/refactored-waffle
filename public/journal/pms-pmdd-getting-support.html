@@ -31,10 +31,10 @@ img{max-width:100%}
 .nav{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand)}
 .nav .wrap{max-width:1100px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.mark{width:40px;height:40px;border-radius:14px;background:#FBEEE7;border:1px solid #f0ddd0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mark{width:40px;height:40px;border-radius:0 10px 0 10px;background:#FBEEE7;border:1px solid #f0ddd0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .mark img{width:32px;height:32px;object-fit:contain}
 .brand b{font-family:Fraunces,serif;color:var(--sage);font-size:20px;font-weight:600}
-.btn{display:inline-block;background:var(--sage);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:11px 20px;border-radius:12px;border:0;cursor:pointer}
+.btn{display:inline-block;background:var(--sage);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:0;border:0;cursor:pointer}
 .btn:hover{background:var(--sage-d)}
 .btn.alt{background:var(--terra)}
 main{max-width:720px;margin:0 auto;padding:40px 20px 10px}
@@ -48,26 +48,30 @@ article p,article li{font-size:17.5px}
 .lead{font-size:20px;color:var(--muted);line-height:1.55}
 .meta{color:var(--muted);font-size:14px;margin:0 0 26px}
 .badge{display:inline-block;color:var(--terra)}
-.cta{background:#EDF3EF;border:1px solid #d9e6de;border-radius:22px;padding:24px;margin:34px 0}
+.cta{background:#EDF3EF;border:1px solid #d9e6de;border-radius:0 12px 0 12px;box-shadow:0 2px 12px rgba(0,0,0,.06);padding:24px;margin:34px 0}
 .cta h2,.cta h3{margin-top:0}
 .cta .btn{margin:6px 8px 0 0}
-.softcta{background:#fff;border:1px solid var(--sand);border-left:4px solid var(--terra);border-radius:16px;padding:18px 20px;margin:28px 0}
+.softcta{background:#fff;border:1px solid var(--sand);border-left:4px solid var(--terra);border-radius:0 12px 0 12px;padding:18px 20px;margin:28px 0}
 .softcta p{margin:0 0 10px;font-size:16px}
-.tip{background:#fff;border:1px solid var(--sand);border-radius:14px;padding:16px 18px;margin:20px 0;font-size:16px}
+.tip{background:#fff;border:1px solid var(--sand);border-radius:0 12px 0 12px;padding:16px 18px;margin:20px 0;font-size:16px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
-.pill{border:1px solid var(--sand);background:#fff;border-radius:9999px;padding:8px 16px;font-size:14px;font-weight:600;color:#5c564c;cursor:pointer;transition:all .15s}
+.pill{border:1px solid var(--sand);background:#fff;border-radius:0;padding:9px 16px;font-size:14px;font-weight:600;color:#5c564c;cursor:pointer;transition:all .15s}
 .pill:hover{border-color:var(--sage)}
 .pill.active{background:var(--sage);color:#fff;border-color:var(--sage)}
 .grid{display:grid;gap:22px}
 @media(min-width:720px){.grid.three{grid-template-columns:repeat(3,1fr)}}
-.ccard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--sand);border-radius:20px;padding:22px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.ccard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--sand);border-radius:0 12px 0 12px;box-shadow:0 2px 12px rgba(0,0,0,.06);padding:22px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.grid .ccard:nth-child(even){border-radius:12px 0 12px 0}
 .ccard:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(45,90,71,.08)}
 .ccard .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .ccard .cat{color:var(--terra)}
-.ccard .rt{font-size:12px;color:var(--muted);background:var(--cream);border:1px solid var(--sand);border-radius:9999px;padding:3px 9px;white-space:nowrap}
+.ccard .rt{font-size:12px;color:var(--muted);background:var(--cream);border:1px solid var(--sand);border-radius:0;padding:3px 9px;white-space:nowrap}
 .ccard h3{color:var(--sage);font-family:Fraunces,serif;font-weight:600;font-size:19px;margin:2px 0 8px;line-height:1.2}
 .ccard p{font-size:14.5px;color:var(--muted);margin:0}
-footer{border-top:1px solid var(--sand);background:var(--sage);color:rgba(255,255,255,.85);margin-top:44px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+.kint{position:relative;height:1px;margin:44px auto 0;max-width:1060px;background:linear-gradient(90deg,transparent,rgba(200,122,90,.7) 8%,rgba(200,122,90,.7) 47%,transparent 47%,transparent 53%,rgba(200,122,90,.7) 53%,rgba(200,122,90,.7) 92%,transparent)}
+.kint::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:var(--cream);border:1px solid rgba(200,122,90,.7);transform:translateX(-50%) rotate(45deg)}
+footer{border-top:1px solid var(--sand);background:var(--sage);color:rgba(255,255,255,.85);margin-top:0}
 footer .wrap{max-width:720px;margin:0 auto;padding:26px 20px;font-size:13px}
 footer a{color:#fff;text-decoration:underline}</style>
 </head>
@@ -102,6 +106,7 @@ footer a{color:#fff;text-decoration:underline}</style>
 </div>
 </article>
 </main>
+<div class="kint"></div>
 <footer><div class="wrap">
 Kaur Care is an independent NHS care-navigation tool, not medical advice. <a href="/">Home</a> &middot; <a href="/journal">Journal</a> &middot; <a href="/privacy">Privacy</a>
 </div></footer>

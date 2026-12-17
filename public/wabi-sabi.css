@@ -1,0 +1,46 @@
+/* Ceramica Wabi-Sabi geometry for the consumer app (NHS tools) and any page that links it.
+   Same Kaur Care palette and fonts as before. Only shape and detail change, to match
+   the consultancy pages (see DESIGN.md, "Consultancy front door").
+   - Buttons, inputs, pills and chips: 0px radius.
+   - Cards and panels: 0 12px 0 12px, alternating 12px 0 12px 0 inside grids.
+   - 1px hairline borders, a soft shadow, terracotta focus ring.
+   !important is used because Tailwind's runtime stylesheet is injected after this file. */
+:root{--corner:0 12px 0 12px;--corner-alt:12px 0 12px 0;--wabi-shadow:0 2px 12px rgba(0,0,0,.06);--hair:rgba(200,122,90,.7)}
+
+/* Panels and cards */
+body .card,
+body [class*="rounded-"],
+body .feature-ico,
+body .seg{border-radius:var(--corner) !important}
+body .grid > .card:nth-child(even),
+body .grid > [class*="rounded-"]:not(input):not(select):not(textarea):not(button):not(a):not(span):not(label):nth-child(even){border-radius:var(--corner-alt) !important}
+body .card{box-shadow:var(--wabi-shadow)}
+
+/* Controls: sharp */
+body button,
+body a[class*="rounded-"],
+body button[class*="rounded-"],
+body span[class*="rounded-"],
+body label[class*="rounded-"],
+body input:not([type="radio"]):not([type="checkbox"]),
+body select,
+body textarea,
+body input[class*="rounded-"],
+body select[class*="rounded-"],
+body textarea[class*="rounded-"],
+body .pill,
+body .quick-pill,
+body .seg-btn,
+body .tab-btn{border-radius:0 !important}
+body input[type="checkbox"]{border-radius:0}
+
+/* Segmented control: hairline frame, no soft inner radius */
+body .seg{padding:3px}
+
+/* Focus: terracotta, visible */
+body :focus-visible{outline:2px solid #C87A5A;outline-offset:2px}
+
+/* Kintsugi hairline: a thin repair line with one mended break */
+.kint{position:relative;height:1px;margin:0 auto;max-width:1152px;background:linear-gradient(90deg,transparent,var(--hair) 8%,var(--hair) 47%,transparent 47%,transparent 53%,var(--hair) 53%,var(--hair) 92%,transparent)}
+.kint::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:#FAF7F2;border:1px solid var(--hair);transform:translateX(-50%) rotate(45deg)}
+body hr{border:0;height:1px;background:var(--hair);opacity:.6}
