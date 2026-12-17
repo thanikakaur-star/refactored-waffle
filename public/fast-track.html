@@ -61,7 +61,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme: { extend: {
@@ -133,9 +133,10 @@
     <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-6">
       <a href="/" class="flex items-center gap-2.5 shrink-0">
         <img id="brand-logo" alt="" class="h-9 hidden" />
-        <span id="brand-mark" class="w-10 h-10 rounded-2xl bg-[#FBEEE7] border border-[#f0ddd0] flex items-center justify-center overflow-hidden"><img src="/logo-emblem.png" alt="Kaur Care" class="w-8 h-8 object-contain" /></span>
+        <span id="brand-mark" class="kc-emblem flex items-center justify-center"><img src="/logo-emblem.png" alt="" class="w-10 h-10 object-contain" /></span>
+        <img id="brand-wm" class="kc-wm" src="/consultancy/logo-wordmark.png" alt="Kaur Care" width="125" height="28" />
         <span class="leading-tight">
-          <span id="brand-name" class="block font-display font-semibold text-xl text-sage">Kaur Care</span>
+          <span id="brand-name" class="hidden font-display font-semibold text-xl text-sage">Kaur Care</span>
           <span id="brand-sub" class="block text-[11px] text-slate-muted -mt-0.5 empty:hidden"></span>
         </span>
       </a>
@@ -146,6 +147,7 @@
         <a href="/prep-playbook" data-nav="prep-playbook" class="nav-link">Prep playbook</a>
         <a href="/wellness" data-nav="wellness" class="nav-link">Wellness</a>
         <a href="/journal" class="nav-link">Journal</a>
+        <a href="/employers" class="nav-link">For employers</a>
         <a href="/prep-tools" data-nav="prep-tools" class="nav-link" style="color:#C87A5A;font-weight:700">Prep tools</a>
         <details class="relative" id="more-menu">
           <summary class="nav-link cursor-pointer" style="list-style:none">More &#9662;</summary>
@@ -173,6 +175,7 @@
         <a href="/partners" data-nav="partners" class="py-3 border-b border-sand/60 nav-link">For partners</a>
         <a href="/faqs" data-nav="faqs" class="py-3 border-b border-sand/60 nav-link">FAQs</a>
         <a href="/journal" class="py-3 border-b border-sand/60 nav-link">Journal</a>
+        <a href="/employers" class="py-3 border-b border-sand/60 nav-link">For employers</a>
         <a href="/privacy" class="py-3 nav-link">Privacy</a>
       </div>
     </div>
@@ -1390,13 +1393,17 @@
   <script src="/fast-track-config.js"></script>
   <script src="/kc-pdf.js" defer></script>
 
-  <footer class="bg-sage text-white/90 py-8">
-    <div class="max-w-4xl mx-auto px-5 text-sm">
-      <p class="mb-2"><strong>This is a navigation and directory tool, not medical advice.</strong> It does not diagnose, prescribe or replace a consultation. Always confirm eligibility with your pharmacy, GP or NHS 111, and seek urgent help for serious symptoms.</p>
-      <p class="text-white/80 text-xs mb-1">Kaur Care is an independent NHS care-navigation tool, built on real NHS data to help people in England get seen faster and advocate for themselves.</p>
-      <p class="text-white/70 text-xs"><a href="/uk-nations" class="underline">Across the UK</a> &middot; <a href="/journal" class="underline">Journal</a> &middot; <a href="/employers" class="underline">For employers</a> &middot; <a href="/privacy" class="underline">Privacy</a></p>
+  <footer class="kc-foot"><div class="kc-wrap">
+    <div class="kc-cols">
+      <div><div class="kc-flogo"><img class="kc-femb" src="/logo-emblem.png" alt="" width="44" height="44"><img class="kc-fwm" src="/consultancy/logo-wordmark-white.png" alt="Kaur Care" width="138" height="31"></div>
+      <p>Helping people understand and use the NHS in England, and supporting the workplaces and organisations around them.</p>
+      <p><a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a></p></div>
+      <div><h4 class="eyebrow-label">For you</h4><ul><li><a href="/nhs-search">NHS search</a></li><li><a href="/tools/right-to-choose">Right to Choose letters</a></li><li><a href="/tools/sbar">SBAR GP brief</a></li><li><a href="/tools/pharmacy-first">Pharmacy First checker</a></li><li><a href="/journal">Journal</a></li></ul></div>
+      <div><h4 class="eyebrow-label">Work with us</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
+      <div><h4 class="eyebrow-label">Company</h4><ul><li><a href="/about">About</a></li><li><a href="/insights">Insights</a></li><li><a href="/uk-nations">Across the UK</a></li><li><a href="/legal">Legal and data protection</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
     </div>
-  </footer>
+    <div class="kc-legal"><p><strong>This is a navigation and directory tool, not medical advice.</strong> It does not diagnose, prescribe or replace a consultation. Always confirm eligibility with your pharmacy, GP or NHS 111, and seek urgent help for serious symptoms. In an emergency call 999.</p><p>&copy; 2026 Kaur Care. All rights reserved.</p></div>
+  </div></footer>
 
   <script>
     var PILLS = {
@@ -2234,6 +2241,8 @@
       }
       if (opts.brandName){
         $('brand-name').textContent = opts.brandName;
+        $('brand-name').classList.remove('hidden'); $('brand-name').classList.add('block');
+        $('brand-wm').classList.add('hidden');
         $('brand-sub').textContent = 'powered by Kaur Care';
         var bm = $('brand-mark');
         bm.textContent = (opts.brandName.trim()[0] || 'K').toUpperCase();

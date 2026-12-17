@@ -44,3 +44,27 @@ body :focus-visible{outline:2px solid #C87A5A;outline-offset:2px}
 .kint{position:relative;height:1px;margin:0 auto;max-width:1152px;background:linear-gradient(90deg,transparent,var(--hair) 8%,var(--hair) 47%,transparent 47%,transparent 53%,var(--hair) 53%,var(--hair) 92%,transparent)}
 .kint::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:#FAF7F2;border:1px solid var(--hair);transform:translateX(-50%) rotate(45deg)}
 body hr{border:0;height:1px;background:var(--hair);opacity:.6}
+
+/* ---------- One site: same type, header and footer as the consultancy pages ---------- */
+/* Display type: the site face (The Seasons, then Cormorant Garamond). font-size-adjust keeps
+   the visual size close to the old Fraunces headings, so layouts do not shrink. */
+body .font-display, body h1, body h2, body h3{font-family:'The Seasons','Cormorant Garamond',Georgia,'Times New Roman',serif !important;font-weight:700 !important;letter-spacing:-.02em;font-size-adjust:.46}
+/* Header: emblem plus wordmark, hairline, same link style */
+body .kc-emblem{width:42px;height:42px}
+body .kc-wm{height:30px;width:auto;display:block}
+body .nav-link{font-size:.9rem;font-weight:600;color:#1E2A26;border-bottom:1px solid transparent;padding-bottom:2px}
+body .nav-link:hover{color:#2D5A47;border-bottom-color:#C87A5A}
+/* Footer: identical to the consultancy footer */
+.kc-foot{background:#2D5A47;color:rgba(255,255,255,.86);padding:60px 0 30px;font-size:.9rem;line-height:1.65}
+.kc-foot a{color:#fff}
+.kc-foot .kc-wrap{max-width:1152px;margin:0 auto;padding:0 20px}
+.kc-foot .kc-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+@media(max-width:900px){.kc-foot .kc-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.kc-foot .kc-cols{grid-template-columns:1fr}}
+.kc-foot h4{color:#f0c9b6;margin:0 0 12px}
+.kc-foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.kc-foot p{margin:0 0 12px}
+.kc-foot .kc-flogo{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.kc-foot .kc-femb{width:44px;height:44px;background:rgba(255,255,255,.92);padding:5px;object-fit:contain}
+.kc-foot .kc-fwm{height:36px;width:auto}
+.kc-foot .kc-legal{border-top:1px solid rgba(255,255,255,.25);margin-top:34px;padding-top:22px;font-size:.8rem}

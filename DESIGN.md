@@ -17,7 +17,8 @@ The earlier HealthProcure Intel design (black and gold) is retired. Its pages ar
 | Ink | `#1E2A26` | Body text, dark bands |
 | Tint | `#EDF3EF` | Status tags, quiet panels |
 
-- **Display type:** Fraunces on the NHS tools, Journal and PDFs; `'The Seasons'` then Cormorant Garamond on the consultancy pages (no licensed file yet).
+- **Display type:** `'The Seasons'`, then Cormorant Garamond, weight 700, tracking -0.02em, on every web page (consultancy, NHS tools, Journal). Fraunces remains only in the PDF export and social assets.
+- **One shell:** every page uses the same header (emblem plus wordmark, hairline, terracotta link underline) and the same four-column sage footer.
 - **Body and UI type:** Plus Jakarta Sans.
 - **Labels:** `.eyebrow-label` (see below).
 

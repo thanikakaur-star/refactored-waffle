@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="Warm, practical guides to getting NHS care faster: Pharmacy First, Right to Choose, eConsults, women's health and preparing for your GP appointment." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/eyebrow-label.css" />
 <style>/* .eyebrow is an alias of the global .eyebrow-label (eyebrow-label.css). .badge and .cat use the same label typography. */
 .badge,.ccard .cat{font-family:var(--eyebrow-font,'Plus Jakarta Sans',system-ui,sans-serif);font-style:normal;font-weight:var(--eyebrow-weight,500);font-size:var(--eyebrow-size,.75rem);line-height:1.4;letter-spacing:var(--eyebrow-tracking,.16em);text-transform:uppercase}
@@ -31,17 +31,23 @@ img{max-width:100%}
 .nav{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand)}
 .nav .wrap{max-width:1100px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .emb{width:42px;height:42px;object-fit:contain}
+.brand .wm{height:30px;width:auto;display:block}
+.navr{display:flex;align-items:center;gap:20px}
+.nl{font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.nl:hover{border-bottom-color:var(--terra)}
+@media(max-width:640px){.nl{display:none}}
 .mark{width:40px;height:40px;border-radius:0 10px 0 10px;background:#FBEEE7;border:1px solid #f0ddd0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .mark img{width:32px;height:32px;object-fit:contain}
-.brand b{font-family:Fraunces,serif;color:var(--sage);font-size:20px;font-weight:600}
+.brand b{font-family:'The Seasons','Cormorant Garamond',Georgia,serif;color:var(--sage);font-size:20px;font-weight:600}
 .btn{display:inline-block;background:var(--sage);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:0;border:0;cursor:pointer}
 .btn:hover{background:var(--sage-d)}
 .btn.alt{background:var(--terra)}
 main{max-width:720px;margin:0 auto;padding:40px 20px 10px}
 .hub{max-width:1060px}
 .eyebrow{color:var(--terra);margin:0 0 10px}
-h1{font-family:Fraunces,serif;color:var(--sage);font-weight:600;font-size:clamp(30px,5vw,42px);line-height:1.08;margin:0 0 14px}
-h2{font-family:Fraunces,serif;color:var(--sage);font-weight:600;font-size:24px;margin:34px 0 10px}
+h1{font-family:'The Seasons','Cormorant Garamond',Georgia,serif;color:var(--sage);font-weight:700;letter-spacing:-.02em;font-size:clamp(34px,5.6vw,48px);line-height:1.08;margin:0 0 14px}
+h2{font-family:'The Seasons','Cormorant Garamond',Georgia,serif;color:var(--sage);font-weight:600;font-size:24px;margin:34px 0 10px}
 h3{font-weight:700;font-size:17px;margin:22px 0 4px}
 p,li{color:#3a4148;font-size:17px}
 article p,article li{font-size:17.5px}
@@ -66,25 +72,36 @@ article p,article li{font-size:17.5px}
 .ccard .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .ccard .cat{color:var(--terra)}
 .ccard .rt{font-size:12px;color:var(--muted);background:var(--cream);border:1px solid var(--sand);border-radius:0;padding:3px 9px;white-space:nowrap}
-.ccard h3{color:var(--sage);font-family:Fraunces,serif;font-weight:600;font-size:19px;margin:2px 0 8px;line-height:1.2}
+.ccard h3{color:var(--sage);font-family:'The Seasons','Cormorant Garamond',Georgia,serif;font-weight:600;font-size:19px;margin:2px 0 8px;line-height:1.2}
 .ccard p{font-size:14.5px;color:var(--muted);margin:0}
 a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
 .kint{position:relative;height:1px;margin:44px auto 0;max-width:1060px;background:linear-gradient(90deg,transparent,rgba(200,122,90,.7) 8%,rgba(200,122,90,.7) 47%,transparent 47%,transparent 53%,rgba(200,122,90,.7) 53%,rgba(200,122,90,.7) 92%,transparent)}
 .kint::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:var(--cream);border:1px solid rgba(200,122,90,.7);transform:translateX(-50%) rotate(45deg)}
-footer{border-top:1px solid var(--sand);background:var(--sage);color:rgba(255,255,255,.85);margin-top:0}
-footer .wrap{max-width:720px;margin:0 auto;padding:26px 20px;font-size:13px}
-footer a{color:#fff;text-decoration:underline}</style>
+footer{background:var(--sage);color:rgba(255,255,255,.86);padding:60px 0 30px;font-size:.9rem}
+footer .wrap{max-width:1152px;margin:0 auto;padding:0 20px}
+footer a{color:#fff}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+@media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .cols{grid-template-columns:1fr}}
+footer h4{color:#f0c9b6;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer p{color:rgba(255,255,255,.86);font-size:.9rem;margin:0 0 12px}
+footer .flogo{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+footer .femb{width:44px;height:44px;background:rgba(255,255,255,.92);padding:5px;object-fit:contain}
+footer .fwm{height:36px;width:auto}
+footer .legal{border-top:1px solid rgba(255,255,255,.25);margin-top:34px;padding-top:22px}
+footer .legal p{font-size:.8rem}</style>
 </head>
 <body>
 <div class="safety">&#9829; Your safety comes first. For a medical emergency or severe symptoms, call <strong>999</strong> or <strong>NHS 111</strong> straight away.</div>
 <nav class="nav"><div class="wrap">
-<a class="brand" href="/"><span class="mark"><img src="/logo-emblem.png" alt="Kaur Care" /></span><b>Kaur Care</b></a>
-<a class="btn" href="/#find">Find care</a>
+<a class="brand" href="/" aria-label="Kaur Care home"><img class="emb" src="/logo-emblem.png" alt="" width="42" height="42" /><img class="wm" src="/consultancy/logo-wordmark.png" alt="Kaur Care" width="125" height="28" /></a>
+<span class="navr"><a class="nl" href="/nhs-search">For individuals</a><a class="nl" href="/employers">For employers</a><a class="btn" href="/nhs-search">Find care</a></span>
 </div></nav>
 <main class="hub">
 <p class="eyebrow">The Kaur Care Journal</p>
 <h1>Everyday care, explained simply</h1>
-<p class="lead">Plain-English guides to getting the care you need faster, from same-day pharmacy help to using your NHS Right to Choose.</p>
+<p class="lead">Easy-to-read guides to getting the care you need faster, from same-day pharmacy help to using your NHS Right to Choose.</p>
 <div class="pills">
 <button class="pill active" data-cat="all" onclick="filterCat(this)">All</button>
 <button class="pill" data-cat="nhs-shortcuts" onclick="filterCat(this)">NHS Shortcuts</button>
@@ -265,7 +282,15 @@ footer a{color:#fff;text-decoration:underline}</style>
 </main>
 <div class="kint"></div>
 <footer><div class="wrap">
-Kaur Care is an independent NHS care-navigation tool, not medical advice. <a href="/">Home</a> &middot; <a href="/journal">Journal</a> &middot; <a href="/privacy">Privacy</a>
+<div class="cols">
+<div><div class="flogo"><img class="femb" src="/logo-emblem.png" alt="" width="44" height="44" /><img class="fwm" src="/consultancy/logo-wordmark-white.png" alt="Kaur Care" width="138" height="31" /></div>
+<p>Helping people understand and use the NHS in England, and supporting the workplaces and organisations around them.</p>
+<p><a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a></p></div>
+<div><h4 class="eyebrow-label">For you</h4><ul><li><a href="/nhs-search">NHS search</a></li><li><a href="/tools/right-to-choose">Right to Choose letters</a></li><li><a href="/tools/sbar">SBAR GP brief</a></li><li><a href="/tools/pharmacy-first">Pharmacy First checker</a></li><li><a href="/journal">Journal</a></li></ul></div>
+<div><h4 class="eyebrow-label">Work with us</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
+<div><h4 class="eyebrow-label">Company</h4><ul><li><a href="/about">About</a></li><li><a href="/insights">Insights</a></li><li><a href="/legal">Legal and data protection</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
+</div>
+<div class="legal"><p>Kaur Care is an independent NHS care-navigation tool, not medical advice. In an emergency call 999. For urgent advice call NHS 111.</p><p>&copy; 2026 Kaur Care. All rights reserved.</p></div>
 </div></footer>
 
 <script>
