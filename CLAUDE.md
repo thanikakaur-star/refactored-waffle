@@ -2,6 +2,8 @@
 
 ## Architecture
 
+Design: see `DESIGN.md` (Kaur Care, Wabi-Sabi layout, sage/terracotta/cream palette). The HealthProcure Intel web pages are closed; only its API remains.
+
 TypeScript/Node.js full-stack platform that aggregates global healthcare procurement data:
 - **Scraper pipeline**: Playwright scraper for TED Europa; API-based scrapers for SAM.gov (official Get Opportunities API), UK Contracts Finder and Find a Tender Service (OCDS APIs), World Bank, CanadaBuys, WHO Procurement (via UNGM) and NHS Supply Chain (SCCL notices via the UK Find a Tender OCDS feed)
 - **PostgreSQL via Supabase**: Normalized schema with currency standardization, regional benchmarks
@@ -69,7 +71,8 @@ Copy `.env.example` to `.env` and fill in all values. Required:
 - `src/utils/email.ts` — Resend email client for alert notifications
 - `src/alerts/notifier.ts` — Matches saved tender alerts and emails digests after each scrape
 - `src/types/index.ts` — TypeScript type definitions
-- `dashboard/index.html` — B2B analytics dashboard (Tailwind + Chart.js)
+- `design-archive/healthprocure/` — closed HealthProcure Intel pages (B2B landing, docs, products, blog, tender SEO pages, changelog, support, dashboard). Their URLs redirect to `/`. The API and Stripe webhooks still run.
+- `public/wabi-sabi.css` — shared geometry for the NHS tools (see `DESIGN.md`)
 - `tests/` — Vitest unit tests
 
 ## Conventions

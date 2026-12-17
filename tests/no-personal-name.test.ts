@@ -20,7 +20,7 @@ function files(dir: string): string[] {
 }
 
 describe("no personal name in served files", () => {
-  const served = [...files(join(root, "public")), ...files(join(root, "dashboard"))];
+  const served = files(join(root, "public"));
 
   it("scans a meaningful number of files", () => {
     expect(served.length).toBeGreaterThan(50);

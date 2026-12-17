@@ -1600,13 +1600,7 @@ const publicDir = [
   path.join(process.cwd(), "public"),
 ].find((d) => fs.existsSync(d)) ?? path.join(process.cwd(), "public");
 
-const dashboardDir = [
-  path.resolve(__dirname, "..", "dashboard"),
-  path.resolve(__dirname, "dashboard"),
-  path.join(process.cwd(), "dashboard"),
-].find((d) => fs.existsSync(d)) ?? path.join(process.cwd(), "dashboard");
-
-logger.info("Static dirs", { publicDir, dashboardDir });
+logger.info("Static dirs", { publicDir });
 
 // Canonical host is kaurcare.com. Everything else that reaches this app, the
 // Railway URL, the old healthprocureintel.com domain and any www variant, is
@@ -1684,24 +1678,22 @@ for (const page of kaurPages) {
     res.sendFile(path.join(publicDir, "fast-track.html"));
   });
 }
-// The B2B landing page now lives at /b2b (dashboard, tenders, api and B2B Stripe
-// routes are unchanged).
-app.get("/b2b", (_req, res) => {
-  res.sendFile(path.join(publicDir, "index.html"));
-});
+// HealthProcure Intel pages are closed (archived in design-archive/healthprocure).
+// Their URLs redirect to the Kaur Care home page. The API and Stripe webhooks are unchanged.
+const CLOSED_PAGES = ["/b2b", "/products", "/docs", "/changelog", "/support", "/carbon-reduction-policy", "/modern-slavery-statement", "/blog", "/blog/:slug", "/tenders", "/tenders/:slug", "/dashboard", "/dashboard/*"];
+for (const closed of CLOSED_PAGES) {
+  app.get(closed, (_req, res) => {
+    res.redirect(301, "/");
+  });
+}
 
 // Serve static pages
-const staticPages = ["terms", "privacy", "docs", "products", "support", "blog", "admin", "changelog", "carbon-reduction-policy", "modern-slavery-statement"];
+const staticPages = ["terms", "privacy", "admin"];
 for (const page of staticPages) {
   app.get(`/${page}`, (_req, res) => {
     res.sendFile(path.join(publicDir, `${page}.html`));
   });
 }
-
-// Programmatic SEO landing pages: /tenders (hub) and /tenders/<slug>
-app.get("/tenders", (_req, res) => {
-  res.sendFile(path.join(publicDir, "tenders", "index.html"));
-});
 
 // Kaur Care moved to the homepage: redirect the old /fast-track path to "/",
 // preserving query params (?session_id=, ?partner=, etc).
@@ -1709,27 +1701,6 @@ app.get("/fast-track", (req, res) => {
   const qs = req.originalUrl.includes("?") ? req.originalUrl.slice(req.originalUrl.indexOf("?")) : "";
   res.redirect(301, `/${qs}`);
 });
-app.get("/tenders/:slug", (req, res) => {
-  const slug = path.basename(req.params.slug, ".html");
-  const filePath = path.join(publicDir, "tenders", `${slug}.html`);
-  if (fs.existsSync(filePath)) {
-    res.sendFile(filePath);
-  } else {
-    res.status(404).sendFile(path.join(publicDir, "index.html"));
-  }
-});
-
-// Serve individual blog posts with clean URLs: /blog/<slug>
-app.get("/blog/:slug", (req, res) => {
-  const slug = path.basename(req.params.slug, ".html");
-  const filePath = path.join(publicDir, "blog", `${slug}.html`);
-  if (fs.existsSync(filePath)) {
-    res.sendFile(filePath);
-  } else {
-    res.status(404).sendFile(path.join(publicDir, "index.html"));
-  }
-});
-
 // The Kaur Care Journal: consumer hub + articles
 app.get("/journal", (_req, res) => {
   res.sendFile(path.join(publicDir, "journal", "index.html"));
@@ -1753,12 +1724,6 @@ app.get("/journal/:slug", (req, res) => {
   } else {
     res.status(404).sendFile(path.join(publicDir, "fast-track.html"));
   }
-});
-
-// Serve dashboard at /dashboard
-app.use("/dashboard", express.static(dashboardDir));
-app.get("/dashboard", (_req, res) => {
-  res.sendFile(path.join(dashboardDir, "index.html"));
 });
 
 app.use((_req, res) => {

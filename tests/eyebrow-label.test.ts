@@ -18,7 +18,7 @@ function htmlFiles(dir: string): string[] {
   return out;
 }
 
-const pages = [...htmlFiles(join(root, "public")), join(root, "dashboard", "index.html")];
+const pages = htmlFiles(join(root, "public"));
 
 describe("eyebrow-label utility", () => {
   const css = readFileSync(join(root, "public", "eyebrow-label.css"), "utf8");

@@ -292,11 +292,12 @@ describe("Static serving", () => {
     expect(body.status).toBe("ok");
   });
 
-  it("serves the dashboard at /dashboard", async () => {
-    const res = await fetch(`${BASE}/dashboard`);
-    expect(res.status).toBe(200);
-    const html = await res.text();
-    expect(html).toContain("HealthProcure Intel");
+  it("closes the HealthProcure pages: they redirect to the home page", async () => {
+    for (const path of ["/dashboard", "/b2b", "/products", "/docs", "/blog", "/blog/any-post", "/tenders", "/tenders/medical-devices-tenders-uk", "/changelog", "/support"]) {
+      const res = await fetch(`${BASE}${path}`, { redirect: "manual" });
+      expect(res.status, path).toBe(301);
+      expect(res.headers.get("location"), path).toBe("/");
+    }
   });
 
   it("serves sitemap.xml as XML, not HTML", async () => {
@@ -316,21 +317,6 @@ describe("Static serving", () => {
     expect(body).toContain("Sitemap:");
   });
 
-  it("serves the tenders hub at /tenders", async () => {
-    const res = await fetch(`${BASE}/tenders`);
-    expect(res.status).toBe(200);
-    const html = await res.text();
-    expect(html).toContain("Healthcare tenders by category");
-  });
-
-  it("serves a programmatic SEO tender page with a canonical URL", async () => {
-    const res = await fetch(`${BASE}/tenders/medical-devices-tenders-uk`);
-    expect(res.status).toBe(200);
-    const html = await res.text();
-    expect(html).toContain("Medical Device Tenders");
-    expect(html).toContain('rel="canonical"');
-    expect(html).toContain("/tenders/medical-devices-tenders-uk");
-  });
 });
 
 describe("Admin leads endpoint", () => {
