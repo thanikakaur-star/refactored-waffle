@@ -99,3 +99,5 @@ body .nav-link:hover{color:#2D5A47;border-bottom-color:#C87A5A}
 .kc-nav .hidden{display:none}
 .kc-nav a{text-decoration:none}
 .kc-subin .nav-link:hover{text-decoration:none}
+/* No sideways wobble on phones. clip (not hidden) keeps the sticky header working. */
+html,body{overflow-x:clip}
