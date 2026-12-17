@@ -83,7 +83,7 @@ function footer() {
 <div><div class="logo" style="margin-bottom:12px"><img class="emblem" src="/logo-emblem.png" alt="" width="44" height="44"><img class="wm" src="/consultancy/logo-wordmark-white.png" alt="Kaur Care" width="138" height="31"></div>
 <p>UK health navigation and policy consultancy for employers, charities and health organisations.</p>
 <p><a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a></p></div>
-<div><h4>Work with us</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
+<div><h4>Work with us</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/advisory#ekta">Ekta: faith and community</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
 <div><h4>NHS tools</h4><ul><li><a href="/tools/right-to-choose">Right to Choose letters</a></li><li><a href="/tools/sbar">SBAR GP brief</a></li><li><a href="/tools/pharmacy-first">Pharmacy First checker</a></li><li><a href="/nhs-search">NHS search</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/insights">Insights</a></li><li><a href="/about">About</a></li><li><a href="/glossary">Plain-English glossary</a></li><li><a href="/legal">Legal and data protection</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
 </div>
@@ -239,6 +239,8 @@ ${pillar("For charities, ICBs &amp; health tech", "Health equity &amp; triage au
 <div>${TOOLS.map(([n, t, d, h]) => `<div class="tool-row reveal"><span class="n">${n}</span><div><h3>${t}</h3><p>${d}</p></div><a class="go" href="${h}">Open the tool ${"&rarr;"}</a></div>`).join("")}</div>
 </div></section>
 
+${ektaSection()}
+
 <section><div class="wrap"><div class="split">
 <div class="reveal"><span class="kicker">Founder</span><h2>Clinical reality meets <em>health policy</em> rigour</h2>
 <ul class="creds"><li>Qualified NHS nurse, NMC-registered<small>2,300+ clinical placement hours</small></li><li>MSc Global Health Policy (2026)<small>The London School of Economics (LSE)</small></li></ul></div>
@@ -371,8 +373,25 @@ const advisory = page({
 <p class="fine">Audits are based on materials and walkthroughs you provide. We do not need patient records, and we do not give clinical or legal advice.</p>
 <p><a class="btn primary" href="/employers#book" data-book="audit">Enquire on audits</a></p></div>
 </div></section>
+${ektaSection()}
 `,
 });
+
+// ---------- Ekta: faith, belief and community (part of the consultancy, shown on home and advisory) ----------
+function ektaSection(withButton = true) {
+  return `<section id="ekta" class="paper"><div class="wrap"><div class="split">
+<div class="reveal"><span class="kicker">Ekta: unity in care</span><h2>Faith, belief and <em>community</em> in health care</h2>
+<p class="lead">Ekta means unity. Faith and belief shape the choices people make about their health, the questions they ask and whether they trust what they are told.</p></div>
+<div class="reveal">
+<div class="grid3" style="grid-template-columns:1fr;gap:14px">
+<article class="card"><h3>Inclusion workshops</h3><p>Help NHS teams, charities and employers understand how faith and culture can shape appointments, treatment conversations and trust.</p></article>
+<article class="card"><h3>Communication reviews</h3><p>Look at patient letters, pathways and outreach through a faith and community lens, part of our patient access audits.</p></article>
+<article class="card"><h3>Community conversations</h3><p>Sessions with faith and community groups on how to use the NHS, and what gets in the way.</p></article>
+</div>
+<p class="fine" style="margin-top:14px">Shaped by work with the LSE Faith Centre, the Beecken Faith and Leadership programme and the Cumberland Lodge Freedom of Religion or Belief programme. Welcoming to every faith and none. Non-clinical, and never religious advice.</p>
+${withButton ? `<p><a class="btn primary" href="/employers#book" data-book="audit">Talk to us about Ekta</a></p>` : ""}
+</div></div></div></section>`;
+}
 
 // ---------- About ----------
 const about = page({
