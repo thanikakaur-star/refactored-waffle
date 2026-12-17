@@ -426,6 +426,64 @@ const legal = page({
 });
 
 
+// ---------- Terms ----------
+const termsPage = page({
+  path: "/terms",
+  title: "Terms of Use | Kaur Care",
+  description: "The terms for using Kaur Care's website, NHS tools, paid passes and consulting services.",
+  body: `<div class="prose">
+<p class="kicker">Legal</p><h1 style="font-size:40px">Terms of use</h1>
+<p class="meta">Last updated 17 December 2026</p>
+<p>These terms explain how you can use Kaur Care. Please read them before you buy a pass or use our tools. If you have a question, email <a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a>.</p>
+
+<h2>1. Who we are</h2>
+<p>Kaur Care runs kaurcare.com. In these terms, "we" and "us" mean Kaur Care, and "you" means the person using the site. You can contact us at <a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a>.</p>
+
+<h2>2. What Kaur Care is, and what it is not</h2>
+<p>Kaur Care helps people understand and use the NHS in England. We offer health navigation, information and communication tools. We do <strong>not</strong> diagnose, treat or prescribe, and nothing on this site, in our tools, guides, workshops or letters is medical advice.</p>
+<p>Always speak to your GP, pharmacist or another healthcare professional about your health. In an emergency, call 999. If you need help and it is not an emergency, contact NHS 111.</p>
+<p>Kaur Care is independent. We are not the NHS and we do not represent it. Information is general, focused on England, and may be out of date or different in Scotland, Wales and Northern Ireland.</p>
+
+<h2>3. What you can use without paying</h2>
+<p>You can use the NHS search by postcode, the guides and Journal articles, and the Pharmacy First and Right to Choose information without paying.</p>
+
+<h2>4. Paid passes</h2>
+<ul>
+<li><strong>Fast-Track Pass: £4.99, paid once.</strong> It unlocks the one-page GP brief and the letter builders (Right to Choose, referral and second-opinion letters). It does not renew.</li>
+<li><strong>Family &amp; Women's Health Pass: £7.99 a month.</strong> It includes everything in the Fast-Track Pass, plus a saved profile for each family member, up to 6. It renews every month until you cancel.</li>
+</ul>
+<p>Prices include any taxes that apply. Payments are handled securely by Stripe. We do not see or store your card details.</p>
+<p>The letters and briefs are drafts to help you explain your situation. You are responsible for checking what they say before you use them. Using a letter does not guarantee that a GP, hospital or other service will do what it asks.</p>
+
+<h2>5. Cancelling the monthly pass</h2>
+<p>You can cancel the Family &amp; Women's Health Pass at any time by emailing <a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a> from the address you paid with. We will stop future payments. You keep access until the end of the month you have already paid for.</p>
+
+<h2>6. Changing your mind and refunds</h2>
+<p>If you change your mind within 14 days of buying a pass, email us and we will refund you. If a tool does not work as described, tell us and we will fix it or refund you. This does not affect your legal rights as a consumer.</p>
+
+<h2>7. Your information</h2>
+<p>The brief and letter builders run in your browser, so the health details you type into them are not sent to us. At checkout we keep your email, your plan and your search terms so that you can get back in. Our <a href="/privacy">privacy page</a> explains this in full.</p>
+
+<h2>8. Using the site fairly</h2>
+<p>Please do not misuse the site, try to break its security, copy it in bulk, or use it to harm anyone. We may suspend access if someone does.</p>
+
+<h2>9. Consulting and workshops</h2>
+<p>Workshops, pathway support and audits for organisations are agreed separately, in writing, before any work starts. That written agreement sets out the scope, price and data arrangements, and it takes priority over these terms for that work.</p>
+
+<h2>10. Our content</h2>
+<p>The text, design, tools and branding on this site belong to Kaur Care. You may use the letters and briefs you create for your own care, and share our guides by linking to them.</p>
+
+<h2>11. Our responsibility to you</h2>
+<p>We work hard to keep information accurate, but NHS services and rules change. We are not responsible for decisions made by the NHS or any other service, or for loss caused by relying on general information instead of professional advice. Nothing in these terms limits our responsibility where the law does not allow it to be limited, including for death or personal injury caused by negligence, or for fraud.</p>
+
+<h2>12. Changes to these terms</h2>
+<p>We may update these terms. The date at the top shows when they last changed. If a change affects a pass you are paying for monthly, we will tell you by email before it takes effect.</p>
+
+<h2>13. Law</h2>
+<p>These terms are governed by the law of England and Wales. If you live in Scotland or Northern Ireland, you can also bring a claim in your local courts.</p>
+</div>`,
+});
+
 // ---------- Glossary ----------
 const TERMS = [
   ["Health policy", "The rules and decisions about how healthcare is paid for, organised and used, including who can get care, where, and how quickly."],
@@ -501,6 +559,7 @@ const files = [
   ["advisory.html", advisory],
   ["about.html", about],
   ["legal.html", legal],
+  ["terms.html", termsPage],
   ["glossary.html", glossaryPage],
   ["insights/index.html", insightsHub],
   ...ARTICLES.map((a) => [`insights/${a.slug}.html`, articlePage(a)]),

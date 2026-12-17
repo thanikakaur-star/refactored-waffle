@@ -292,6 +292,15 @@ describe("Static serving", () => {
     expect(body.status).toBe("ok");
   });
 
+  it("serves the Kaur Care terms at /terms", async () => {
+    const res = await fetch(`${BASE}/terms`);
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain("Terms of use");
+    expect(html).toContain("Kaur Care");
+    expect(html).not.toContain("HealthProcure");
+  });
+
   it("closes the HealthProcure pages: they redirect to the home page", async () => {
     for (const path of ["/dashboard", "/b2b", "/products", "/docs", "/blog", "/blog/any-post", "/tenders", "/tenders/medical-devices-tenders-uk", "/changelog", "/support"]) {
       const res = await fetch(`${BASE}${path}`, { redirect: "manual" });
