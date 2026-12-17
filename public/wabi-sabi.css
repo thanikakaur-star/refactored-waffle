@@ -68,3 +68,34 @@ body .nav-link:hover{color:#2D5A47;border-bottom-color:#C87A5A}
 .kc-foot .kc-femb{width:44px;height:44px;background:rgba(255,255,255,.92);padding:5px;object-fit:contain}
 .kc-foot .kc-fwm{height:36px;width:auto}
 .kc-foot .kc-legal{border-top:1px solid rgba(255,255,255,.25);margin-top:34px;padding-top:22px;font-size:.8rem}
+
+/* ---------- One site: the consultancy main nav on every NHS tools page ---------- */
+.kc-nav{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(45,90,71,.2);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.kc-bar{max-width:1152px;margin:0 auto;padding:0 20px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kc-home{display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.kc-home .kc-emblem img{width:42px;height:42px;object-fit:contain;display:block}
+.kc-bsub{display:block;font-size:11px;color:#6b6256}
+.kc-main{display:flex;align-items:center;gap:24px}
+.kc-ml{font-size:.9rem;font-weight:600;color:#1E2A26;text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
+.kc-ml:hover,.kc-ml[aria-current=page]{border-bottom-color:#C87A5A}
+.kc-cta{font-size:.85rem;font-weight:700;color:#fff;background:#2D5A47;padding:10px 16px;text-decoration:none;border-radius:0}
+.kc-cta:hover{background:#234738}
+.kc-burger{display:none;width:42px;height:42px;border:1px solid rgba(45,90,71,.25);background:transparent;color:#2D5A47;font-size:20px;cursor:pointer;border-radius:0}
+.kc-sub{border-top:1px solid rgba(45,90,71,.12);background:#F4ECDE}
+.kc-subin{max-width:1152px;margin:0 auto;padding:0 20px;height:46px;display:flex;align-items:center;gap:20px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.kc-subin::-webkit-scrollbar{display:none}
+.kc-back{font-size:.85rem;font-weight:700;color:#2D5A47;text-decoration:none;flex:none}
+.kc-back:hover{text-decoration:underline}
+.kc-subl{color:#a9623f;flex:none;padding-left:16px;border-left:1px solid rgba(45,90,71,.25)}
+.kc-subin .nav-link{font-size:.85rem;flex:none}
+.kc-subin .kc-hl{color:#a9623f}
+.kc-find{margin-left:auto;flex:none;font-size:.82rem;font-weight:700;color:#fff;background:#C87A5A;padding:7px 14px;text-decoration:none;border-radius:0}
+.kc-mob{border-top:1px solid rgba(45,90,71,.15);background:#FAF7F2;padding:6px 20px 14px;display:flex;flex-direction:column}
+.kc-mob.hidden{display:none}
+.kc-mob a{padding:11px 0;border-bottom:1px solid rgba(45,90,71,.1);color:#1E2A26;font-weight:600;text-decoration:none;font-size:.95rem}
+.kc-mob .kc-mh{color:#2D5A47;font-weight:700}
+.kc-mlbl{color:#a9623f;margin:16px 0 4px}
+@media(max-width:1060px){.kc-main{display:none}.kc-burger{display:inline-flex;align-items:center;justify-content:center}}
+.kc-nav .hidden{display:none}
+.kc-nav a{text-decoration:none}
+.kc-subin .nav-link:hover{text-decoration:none}

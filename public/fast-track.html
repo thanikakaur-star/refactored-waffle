@@ -129,55 +129,62 @@
     <span class="inline-block mr-1">♥</span> Your safety comes first. For a medical emergency or severe symptoms (chest pain, trouble breathing, a stiff neck with high fever, or heavy bleeding), please call <strong>999</strong> or <strong>NHS 111</strong> straight away.
   </div>
 
-  <nav class="bg-cream/95 backdrop-blur border-b border-sand sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-6">
-      <a href="/" class="flex items-center gap-2.5 shrink-0">
+  <nav class="kc-nav" aria-label="Main">
+    <div class="kc-bar">
+      <a href="/" class="kc-home" aria-label="Kaur Care home">
         <img id="brand-logo" alt="" class="h-9 hidden" />
-        <span id="brand-mark" class="kc-emblem flex items-center justify-center"><img src="/logo-emblem.png" alt="" class="w-10 h-10 object-contain" /></span>
+        <span id="brand-mark" class="kc-emblem"><img src="/logo-emblem.png" alt="" /></span>
         <img id="brand-wm" class="kc-wm" src="/consultancy/logo-wordmark.png" alt="Kaur Care" width="125" height="28" />
-        <span class="leading-tight">
+        <span class="kc-bname">
           <span id="brand-name" class="hidden font-display font-semibold text-xl text-sage">Kaur Care</span>
-          <span id="brand-sub" class="block text-[11px] text-slate-muted -mt-0.5 empty:hidden"></span>
+          <span id="brand-sub" class="kc-bsub empty:hidden"></span>
         </span>
       </a>
-      <div class="hidden lg:flex items-center gap-6">
+      <div class="kc-main">
+        <a href="/nhs-search" class="kc-ml" aria-current="page">For Individuals</a>
+        <a href="/employers" class="kc-ml">For Employers</a>
+        <a href="/advisory" class="kc-ml">Advisory &amp; Audits</a>
+        <a href="/insights" class="kc-ml">Insights</a>
+        <a href="/about" class="kc-ml">About</a>
+        <a href="/employers#book" class="kc-cta">Book a Discovery Call</a>
+      </div>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()" class="kc-burger">&#9776;</button>
+    </div>
+    <div class="kc-sub" aria-label="NHS tools">
+      <div class="kc-subin">
+        <a href="/" class="kc-back">&larr; Kaur Care home</a>
+        <span class="kc-subl eyebrow-label">NHS tools</span>
         <a href="/how-it-works" class="nav-link">How it works</a>
         <a href="/health-topics" data-nav="health-topics" class="nav-link">Health topics</a>
-        <a href="/private-care" data-nav="private-care" class="nav-link">Private care</a>
+        <a href="/prep-tools" data-nav="prep-tools" class="nav-link kc-hl">Prep tools</a>
         <a href="/prep-playbook" data-nav="prep-playbook" class="nav-link">Prep playbook</a>
+        <a href="/private-care" data-nav="private-care" class="nav-link">Private care</a>
         <a href="/wellness" data-nav="wellness" class="nav-link">Wellness</a>
         <a href="/journal" class="nav-link">Journal</a>
-        <a href="/employers" class="nav-link">For employers</a>
-        <a href="/prep-tools" data-nav="prep-tools" class="nav-link" style="color:#C87A5A;font-weight:700">Prep tools</a>
-        <details class="relative" id="more-menu">
-          <summary class="nav-link cursor-pointer" style="list-style:none">More &#9662;</summary>
-          <div class="absolute right-0 mt-2 w-52 bg-white border border-sand rounded-xl shadow-lg p-2 flex flex-col z-50">
-            <a href="/uk-nations" data-nav="uk-nations" class="nav-link px-3 py-2 rounded-lg hover:bg-[#f6faf7]" onclick="document.getElementById('more-menu').removeAttribute('open')">Scotland, Wales &amp; NI</a>
-            <a href="/partners" data-nav="partners" class="nav-link px-3 py-2 rounded-lg hover:bg-[#f6faf7]" onclick="document.getElementById('more-menu').removeAttribute('open')">For partners</a>
-            <a href="/faqs" data-nav="faqs" class="nav-link px-3 py-2 rounded-lg hover:bg-[#f6faf7]" onclick="document.getElementById('more-menu').removeAttribute('open')">FAQs</a>
-          </div>
-        </details>
-      </div>
-      <div class="flex items-center gap-2">
-        <a href="#find" class="shrink-0 px-4 py-2 rounded-xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark">Find care</a>
-        <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()" class="lg:hidden w-10 h-10 rounded-xl border border-sand flex items-center justify-center text-sage text-xl leading-none">☰</button>
+        <a href="/uk-nations" data-nav="uk-nations" class="nav-link">Scotland, Wales &amp; NI</a>
+        <a href="/faqs" data-nav="faqs" class="nav-link">FAQs</a>
+        <a href="#find" class="kc-find">Find care</a>
       </div>
     </div>
-    <div id="mobile-menu" class="lg:hidden hidden border-t border-sand bg-cream">
-      <div class="max-w-6xl mx-auto px-5 py-2 flex flex-col">
-        <a href="/how-it-works" class="py-3 border-b border-sand/60 nav-link">How it works &amp; what's covered</a>
-        <a href="/health-topics" data-nav="health-topics" class="py-3 border-b border-sand/60 nav-link">Health topics</a>
-        <a href="/uk-nations" data-nav="uk-nations" class="py-3 border-b border-sand/60 nav-link">Scotland, Wales &amp; NI</a>
-        <a href="/private-care" data-nav="private-care" class="py-3 border-b border-sand/60 nav-link">Private care</a>
-        <a href="/prep-playbook" data-nav="prep-playbook" class="py-3 border-b border-sand/60 nav-link">Prep playbook</a>
-        <a href="/wellness" data-nav="wellness" class="py-3 border-b border-sand/60 nav-link">Wellness</a>
-        <a href="/prep-tools" data-nav="prep-tools" class="py-3 border-b border-sand/60 nav-link">Prep tools</a>
-        <a href="/partners" data-nav="partners" class="py-3 border-b border-sand/60 nav-link">For partners</a>
-        <a href="/faqs" data-nav="faqs" class="py-3 border-b border-sand/60 nav-link">FAQs</a>
-        <a href="/journal" class="py-3 border-b border-sand/60 nav-link">Journal</a>
-        <a href="/employers" class="py-3 border-b border-sand/60 nav-link">For employers</a>
-        <a href="/privacy" class="py-3 nav-link">Privacy</a>
-      </div>
+    <div id="mobile-menu" class="hidden kc-mob">
+      <a href="/" class="kc-mh">Kaur Care home</a>
+      <a href="/nhs-search">For Individuals</a>
+      <a href="/employers">For Employers</a>
+      <a href="/advisory">Advisory &amp; Audits</a>
+      <a href="/insights">Insights</a>
+      <a href="/about">About</a>
+      <a href="/employers#book">Book a Discovery Call</a>
+      <span class="kc-mlbl eyebrow-label">NHS tools</span>
+      <a href="/how-it-works" class="nav-link">How it works</a>
+      <a href="/health-topics" data-nav="health-topics" class="nav-link">Health topics</a>
+      <a href="/prep-tools" data-nav="prep-tools" class="nav-link">Prep tools</a>
+      <a href="/prep-playbook" data-nav="prep-playbook" class="nav-link">Prep playbook</a>
+      <a href="/private-care" data-nav="private-care" class="nav-link">Private care</a>
+      <a href="/wellness" data-nav="wellness" class="nav-link">Wellness</a>
+      <a href="/uk-nations" data-nav="uk-nations" class="nav-link">Scotland, Wales &amp; NI</a>
+      <a href="/partners" data-nav="partners" class="nav-link">For partners</a>
+      <a href="/faqs" data-nav="faqs" class="nav-link">FAQs</a>
+      <a href="/journal" class="nav-link">Journal</a>
     </div>
   </nav>
   <script>
