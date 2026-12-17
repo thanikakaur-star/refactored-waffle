@@ -2605,6 +2605,8 @@
       }
       // Internal page links (leave /journal, /privacy and external links alone).
       var norm = href.replace(/\/+$/,'') || '/';
+      // "/" is the Kaur Care home page (the main site), so let the browser load it.
+      if (norm === '/') return;
       if (href.charAt(0) === '/' && KC_PATHS[norm] !== undefined){ e.preventDefault(); showPage(KC_PATHS[norm], true); }
     }, false);
     window.addEventListener('popstate', function(){ showPage(kcCurrent(), false); });
