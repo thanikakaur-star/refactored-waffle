@@ -46,7 +46,7 @@ function nav() {
 <a href="/nhs-search">For Individuals</a>
 <a href="/employers">For Employers</a>
 <a href="/advisory">Advisory &amp; Audits</a>
-<div class="dropdown"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Free NHS Tools ${CHEV}</button>
+<div class="dropdown"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">NHS Tools ${CHEV}</button>
 <div class="menu" role="menu">
 <a role="menuitem" href="/tools/right-to-choose">Right to Choose letters<small>Draft a polite written request</small></a>
 <a role="menuitem" href="/tools/sbar">SBAR GP brief builder<small>A one-page appointment brief</small></a>
@@ -66,9 +66,9 @@ function nav() {
 <a href="/insights">Insights</a>
 <a href="/about">About</a>
 <div class="sub">
-<a href="/tools/right-to-choose">Free tool: Right to Choose letters</a>
-<a href="/tools/sbar">Free tool: SBAR GP brief builder</a>
-<a href="/tools/pharmacy-first">Free tool: Pharmacy First checker</a>
+<a href="/tools/right-to-choose">Tool: Right to Choose letters</a>
+<a href="/tools/sbar">Tool: SBAR GP brief builder</a>
+<a href="/tools/pharmacy-first">Tool: Pharmacy First checker</a>
 <a href="/nhs-search">NHS search for individuals</a>
 </div>
 <a class="btn primary" href="/employers#book" data-book="workshop">Book a Discovery Call</a>
@@ -82,7 +82,7 @@ function footer() {
 <p>UK health navigation and policy consultancy for employers, charities and health organisations.</p>
 <p><a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a></p></div>
 <div><h4>Work with us</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
-<div><h4>Free NHS tools</h4><ul><li><a href="/tools/right-to-choose">Right to Choose letters</a></li><li><a href="/tools/sbar">SBAR GP brief</a></li><li><a href="/tools/pharmacy-first">Pharmacy First checker</a></li><li><a href="/nhs-search">NHS search</a></li></ul></div>
+<div><h4>NHS tools</h4><ul><li><a href="/tools/right-to-choose">Right to Choose letters</a></li><li><a href="/tools/sbar">SBAR GP brief</a></li><li><a href="/tools/pharmacy-first">Pharmacy First checker</a></li><li><a href="/nhs-search">NHS search</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/insights">Insights</a></li><li><a href="/about">About</a></li><li><a href="/glossary">Plain-English glossary</a></li><li><a href="/legal">Legal and data protection</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
 </div>
 <div class="legalbox"><p><strong>Scope of service.</strong> ${esc(DISCLAIMER)}</p><p>${esc(DATA_LINE)}</p><p>&copy; ${new Date().getFullYear()} Kaur Care. All rights reserved.</p></div>
@@ -192,7 +192,7 @@ const home = page({
 <span class="eyebrow">UK health navigation &amp; policy consultancy</span>
 <h1>Policy, <em>Clarity</em> &amp; Care.</h1>
 <p class="lead">Translating NHS policy into practical pathways for UK workplaces and people. We help employers cut waiting-list absenteeism and equip teams to navigate NHS referrals, neurodiversity assessments and primary care.</p>
-<div class="btns"><a class="btn primary" href="/employers#book" data-book="workshop">Book a Corporate Workshop</a><a class="btn ghost" href="#tools-showcase">Explore Free NHS Tools ${"&rarr;"}</a></div>
+<div class="btns"><a class="btn primary" href="/employers#book" data-book="workshop">Book a Corporate Workshop</a><a class="btn ghost" href="#tools-showcase">Explore the NHS tools ${"&rarr;"}</a></div>
 <ul class="trust"><li>NMC-registered NHS nurse</li><li>LSE MSc Global Health Policy</li><li>${esc(TRUST_DATA)}</li></ul>
 </div>
 <div class="reveal"><div class="frame">${pathwayCard}<span class="annot">bridging NHS policy &amp; frontline reality</span></div></div>
@@ -231,9 +231,9 @@ ${pillar("For charities, ICBs &amp; health tech", "Health equity &amp; triage au
 </div></div></section>
 
 <section id="tools-showcase" class="dark"><div class="wrap">
-<div class="reveal"><span class="kicker">Free NHS tools</span>
+<div class="reveal"><span class="kicker">NHS tools</span>
 <h2>Built on practical frameworks, not vague advice</h2>
-<p class="lead" style="margin-bottom:34px">Three working tools sit behind our workshops. They are free to try, and they show how we think.</p></div>
+<p class="lead" style="margin-bottom:34px">Three working tools sit behind our workshops. They show how we think.</p></div>
 <div>${TOOLS.map(([n, t, d, h]) => `<div class="tool-row reveal"><span class="n">${n}</span><div><h3>${t}</h3><p>${d}</p></div><a class="go" href="${h}">Open the tool ${"&rarr;"}</a></div>`).join("")}</div>
 </div></section>
 
@@ -393,7 +393,7 @@ const about = page({
 <h3>Mission</h3>
 <p>To close the gap between statutory NHS rights on paper and frontline clinical reality, for workplaces, organisations and individuals, with particular attention to communities the system serves least well.</p>
 <h3>Method</h3>
-<ul><li><strong>Start from the pathway.</strong> We lead with the exact route, not reassurance.</li><li><strong>Use practical frameworks.</strong> SBAR, Right to Choose and Pharmacy First turn policy into action.</li><li><strong>Stay in scope.</strong> We offer navigation, policy literacy and communication advocacy only.</li><li><strong>Measure what matters.</strong> We tie our work to practical outcomes such as clearer appointments and earlier planning for return to work.</li><li><strong>Test with real users.</strong> Our free tools show the thinking in practice.</li></ul>
+<ul><li><strong>Start from the pathway.</strong> We lead with the exact route, not reassurance.</li><li><strong>Use practical frameworks.</strong> SBAR, Right to Choose and Pharmacy First turn policy into action.</li><li><strong>Stay in scope.</strong> We offer navigation, policy literacy and communication advocacy only.</li><li><strong>Measure what matters.</strong> We tie our work to practical outcomes such as clearer appointments and earlier planning for return to work.</li><li><strong>Test with real users.</strong> Our tools show the thinking in practice.</li></ul>
 <p><a class="btn primary" href="/employers#book" data-book="workshop">Book a discovery call</a></p>
 </div></div></section>
 `,
