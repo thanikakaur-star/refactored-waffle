@@ -44,3 +44,9 @@ Copy the technique, never the reference's words, footage or branding.
 ## Founder notes
 - Wants face-to-camera, not faceless.
 - Hook must start with "I built" or "I just graduated from LSE, and I built".
+- Typography (v2, approved direction): hook "I built / *this.*" in Cormorant Garamond Bold 210, cream, with "this." in Cormorant SemiBold italic terracotta (#C87A5A), top-left, fades out by 2.2s.
+- Captions: Plus Jakarta Sans Bold 100, white with a 5px dark sage (#234738) outline and soft shadow, 330px from the bottom so they sit on the chest. White alone disappears over light clothing.
+- Highlight key words in light terracotta (#F0C9B6): LSE, Health Policy, registered nurse, stuck, built, Kaur Care, postcode, employers, organisations, NHS, bio.
+- Fonts for libass: Cormorant TTFs converted from @fontsource/cormorant-garamond woff2 with fonttools; Plus Jakarta Sans Bold from public/fonts.
+- Always caption "Kaur Care" (speech recognition hears "CoreCare"), and "employers" not "employees".
+- Cut overclaims such as "it'll just sort it out for you".
