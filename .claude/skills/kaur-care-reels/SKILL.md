@@ -50,3 +50,6 @@ Copy the technique, never the reference's words, footage or branding.
 - Fonts for libass: Cormorant TTFs converted from @fontsource/cormorant-garamond woff2 with fonttools; Plus Jakarta Sans Bold from public/fonts.
 - Always caption "Kaur Care" (speech recognition hears "CoreCare"), and "employers" not "employees".
 - Cut overclaims such as "it'll just sort it out for you".
+
+## Length
+- TikToks and reels are 30 seconds or less. Write scripts of about 6 short lines (about 70 words).
