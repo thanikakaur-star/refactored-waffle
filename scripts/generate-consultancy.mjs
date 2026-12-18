@@ -83,7 +83,7 @@ function footer() {
 <div><div class="logo" style="margin-bottom:12px"><img class="emblem" src="/logo-emblem.png" alt="" width="44" height="44"><img class="wm" src="/consultancy/logo-wordmark-white.png" alt="Kaur Care" width="138" height="31"></div>
 <p>UK health navigation and policy consultancy for employers, charities and health organisations.</p>
 <p><a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a></p></div>
-<div><h4>Work with us</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/advisory#ekta">Ekta: faith advocacy</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
+<div><h4>Kaur Pathways</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/advisory#ekta">Ekta: faith advocacy</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
 <div><h4>NHS tools</h4><ul><li><a href="/tools/right-to-choose">Right to Choose letters</a></li><li><a href="/tools/sbar">SBAR GP brief</a></li><li><a href="/tools/pharmacy-first">Pharmacy First checker</a></li><li><a href="/nhs-search">NHS search</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/insights">Insights</a></li><li><a href="/about">About</a></li><li><a href="/glossary">Plain-English glossary</a></li><li><a href="/legal">Legal and data protection</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
 </div>
@@ -274,7 +274,7 @@ const FAQS = [
 ];
 const employers = page({
   path: "/employers",
-  title: "For Employers | NHS Navigation Workshops & Absence Support | Kaur Care",
+  title: "For Employers | NHS Navigation Workshops & Absence Support | Kaur Pathways by Kaur Care",
   description: "Corporate workshops and a 90-day complex absence retainer that help UK employees navigate NHS referrals, Right to Choose, Pharmacy First and GP communication.",
   schema: {
     "@context": "https://schema.org",
@@ -283,9 +283,10 @@ const employers = page({
   },
   body: `
 <section class="hero paper" style="min-height:0;padding:56px 0 44px"><div class="wrap">
-<span class="eyebrow">For employers</span>
+<span class="eyebrow">Kaur Pathways: for employers</span>
 <h1>Help your people use the NHS, so they are back at work sooner and better supported.</h1>
 <p class="lead">Practical workshops, licensed toolkits and a pathway retainer for HR and people leaders. Non-clinical, structured and built around what employees and managers can actually do.</p>
+<p class="fine" style="margin-top:14px">Kaur Pathways is the workplace and advisory side of Kaur Care. For every workplace, every faith and none.</p>
 <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn primary" href="#book">Book a discovery call</a><a class="btn ghost" href="#syllabus">See the syllabus</a></div>
 </div></section>
 <div class="kint"></div>
@@ -349,13 +350,14 @@ ${FAQS.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${es
 // ---------- Advisory ----------
 const advisory = page({
   path: "/advisory",
-  title: "Advisory & Audits | Health Equity and Patient Pathway Reviews | Kaur Care",
+  title: "Advisory & Audits | Health Equity and Patient Pathway Reviews | Kaur Pathways by Kaur Care",
   description: "Patient experience and access audits for UK charities, integrated care boards and digital health teams: pathway mapping, accessibility review and practical recommendations.",
   body: `
 <section class="hero paper" style="min-height:0;padding:56px 0 44px"><div class="wrap">
-<span class="eyebrow">Advisory &amp; audits</span>
+<span class="eyebrow">Kaur Pathways: advisory &amp; audits</span>
 <h1>Health equity and patient pathway audits.</h1>
 <p class="lead">For charities, integrated care boards and health technology teams that want to know where patients get lost, and what to change first. Includes a focus on South Asian and other underserved UK communities.</p>
+<p class="fine" style="margin-top:14px">Kaur Pathways is the workplace and advisory side of Kaur Care. For every workplace, every faith and none.</p>
 <div style="margin-top:22px"><a class="btn primary" href="/employers#book" data-book="audit">Enquire on audits</a></div>
 </div></section>
 <div class="kint"></div>
