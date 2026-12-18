@@ -53,3 +53,8 @@ Copy the technique, never the reference's words, footage or branding.
 
 ## Length
 - TikToks and reels are 30 seconds or less. Write scripts of about 6 short lines (about 70 words).
+
+## Hooks and storytelling
+- Formula: hook in 0-2s (said and on screen), tension, payoff, then a question or loop. No "Hi guys".
+- Hook types: personal story, insider secret ("Nurses know this. Patients don't."), relatable pain, bold opinion, curiosity or list.
+- Arcs: the moment, before/after, building in public, myth vs truth, comment reply. Use "Part 1" series to grow followers.
