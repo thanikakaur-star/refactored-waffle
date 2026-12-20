@@ -887,6 +887,47 @@ ${MIDCTA}
 <p>Ask the booking team whether they keep a cancellation list and whether you can be added, and make sure they have an up-to-date phone number and your preferred times.</p>
 <p>This is general information, not medical advice. Rules differ in Scotland, Wales and Northern Ireland, see <a href="/uk-nations">care across the UK</a>.</p>` + cta,
   },
+  {
+    slug: "gp-closed-christmas-new-year-where-to-get-help-uk",
+    category: "NHS Shortcuts",
+    title: "GP Closed Over Christmas and New Year? Where to Get Help (UK)",
+    desc: "Your GP surgery may be shut for several days over the holidays. A calm UK guide to repeat prescriptions, pharmacy hours, NHS 111 and when to call 999.",
+    read: 5,
+    body: `<p class="lead">Over Christmas and New Year, most GP surgeries close on the bank holidays and some run shorter hours in between. That can leave a long gap if you or someone in your family gets unwell, or runs out of medicine. A little planning now makes the holidays much calmer. This guide covers England, and most of it applies across the UK.</p>
+<h2>Which days are affected?</h2>
+<p>In England and Wales the bank holidays this year are Friday 25 December, Monday 28 December (in place of Boxing Day, which falls on a Saturday) and Friday 1 January. Scotland and Northern Ireland have some different dates, so check your nation's guidance on <a href="/uk-nations">care across the UK</a>. Many surgeries also close early on Christmas Eve and New Year's Eve, so check your own practice's website or phone message.</p>
+<h2>1. Order repeat prescriptions now</h2>
+<p>This is the most useful thing you can do. Surgeries and pharmacies get very busy before the holidays, and a prescription that normally takes a couple of days can take longer.</p>
+<ul>
+<li>Order through the NHS App, your surgery's online system or your pharmacy, as early as you can.</li>
+<li>Check you have enough of everything to last until the second week of January, including inhalers, contraception and any medicines for children.</li>
+<li>If you care for a parent or grandparent, check their medicines too.</li>
+</ul>
+<h2>2. Check your pharmacy's holiday hours</h2>
+<p>Many pharmacies open shorter hours over the holidays, and some close on bank holidays. A few are usually open in each area on bank holidays. You can find pharmacies and their opening times through the NHS website or our <a href="/nhs-search">free NHS search</a>. It is worth knowing your nearest open pharmacy before you need it.</p>
+${MIDCTA}
+<h2>3. A pharmacist can help with a lot</h2>
+<p>Through Pharmacy First, pharmacists in England can assess and, where appropriate, treat seven common conditions without a GP appointment: sinusitis, sore throat, earache, infected insect bites, impetigo, shingles and uncomplicated urinary tract infections in women. Age limits apply to some conditions. Our <a href="/journal/pharmacy-first-12-conditions-uk">Pharmacy First guide</a> explains who can use it, and the <a href="/tools/pharmacy-first">Pharmacy First checker</a> helps you see if it might fit. Pharmacists can also advise on many minor illnesses, such as colds, coughs and mild stomach upsets.</p>
+<h2>4. If you run out of medicine</h2>
+<p>If you run out of a regular medicine while your surgery is closed, speak to a pharmacist. In some situations they can give an emergency supply of a medicine you are already prescribed. Take your repeat slip or packaging with you if you can. If they cannot help, NHS 111 can advise you on what to do next.</p>
+<h2>5. NHS 111 is open every day</h2>
+<p>If you are unwell and not sure where to go, use NHS 111 online or call 111. It is available 24 hours a day, including bank holidays. They can tell you whether you need a pharmacy, an urgent treatment centre, an out-of-hours GP, or emergency care, and can sometimes book you in.</p>
+<h2>6. Know when to call 999</h2>
+<p>Call 999 or go to A&amp;E for a medical emergency, such as:</p>
+<ul>
+<li>chest pain, or difficulty breathing</li>
+<li>signs of a stroke, such as a drooping face, weakness in an arm, or slurred speech</li>
+<li>heavy bleeding that will not stop</li>
+<li>a seizure, or someone who is unconscious or very hard to wake</li>
+<li>a stiff neck with a high temperature, or a rash that does not fade under a glass</li>
+</ul>
+<p>For babies and young children, our guide to <a href="/journal/baby-red-flags-when-to-call-999-111-uk">baby red flags</a> explains when to call 111 and when to call 999.</p>
+<h2>7. Make a simple family plan</h2>
+<p>Before the holidays, write a short list on your phone: your nearest open pharmacy, the NHS 111 number, any regular medicines and doses for each family member, and allergies. If you are the person everyone calls when someone feels unwell, this saves a lot of stress. Kaur Care's <a href="/prep-tools">prep tools</a> can keep a one-page summary for each family member, saved on your device only.</p>
+<h2>After the holidays</h2>
+<p>If something started over the break and has not settled, book a GP appointment once the surgery reopens. Write down when it started, what you tried and what changed, so you can explain it clearly in a short appointment. Our guide to <a href="/journal/how-to-prepare-10-minute-gp-appointment">preparing for a 10-minute GP appointment</a> shows you how.</p>
+<p>This is general information, not medical advice. Opening times change over the holidays, so always check locally. If you are worried about your safety or symptoms are getting worse quickly, call NHS 111 or 999.</p>` + cta,
+  },
 ];
 
 for (const a of articles) {
