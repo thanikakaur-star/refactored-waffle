@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/consultancy/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kaur Care","url":"https://kaurcare.com","description":"UK health navigation and policy consultancy for employers, charities, integrated care boards and health technology teams.","areaServed":"GB","email":"admin@kaurcare.com"}</script>
 </head><body>
+<div class="kc-ind-bar"><span>Here for yourself?</span> <a href="/nhs-search">Free NHS search <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> <a href="/prep-tools">GP brief from £4.99</a></div>
 <nav class="nav" aria-label="Main"><div class="wrap">
 <a class="logo" href="/" aria-label="Kaur Care home"><img class="emblem" src="/logo-emblem.png" alt="" width="40" height="40"><img class="wm" src="/consultancy/logo-wordmark.png" alt="Kaur Care" width="125" height="28"></a>
 <div class="links">
@@ -171,5 +172,39 @@
 <div class="status" role="status" aria-live="polite"></div>
 <p class="fine">Please do not include any personal health information. We use these details only to reply to your enquiry.</p></form>
 <p class="fine" style="margin-top:14px">Kaur Care provides health navigation, policy literacy, and communication advocacy services. We do not provide clinical diagnosis, medical treatment, or prescribing. Always consult a qualified healthcare professional for medical emergencies or clinical advice. In an emergency call 999. For urgent advice call NHS 111.</p></div></div>
+<aside class="kc-ind-pop" id="kc-ind-pop" aria-label="For individuals" hidden>
+<button type="button" class="kc-ind-x" aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<p class="kc-ind-k">For individuals</p>
+<p class="kc-ind-h">Got a GP appointment <em>coming up?</em></p>
+<p class="kc-ind-t">Search the NHS free, then get a one-page GP brief and letters so you are heard the first time.</p>
+<p class="kc-ind-p">£4.99 once, or £7.99 a month for the family</p>
+<a class="btn primary" href="/nhs-search">Start the free search</a>
+<a class="kc-ind-l" href="/prep-tools">See what you get <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</aside>
+<style>
+.kc-ind-bar{background:#2D5A47;color:#FAF7F2;text-align:center;font-size:14.5px;padding:9px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center}
+.kc-ind-bar a{color:#F0C9B6;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.kc-ind-pop{position:fixed;right:20px;bottom:20px;z-index:60;width:min(360px,calc(100vw - 32px));background:#FFFDF8;border:1px solid #E8E0D5;border-radius:0 22px 0 22px;box-shadow:0 18px 40px rgba(30,42,38,.18);padding:22px 22px 18px;transform:translateY(20px);opacity:0;transition:opacity .35s,transform .35s}
+.kc-ind-pop.on{transform:none;opacity:1}
+.kc-ind-x{position:absolute;top:10px;right:10px;background:none;border:0;width:36px;height:36px;cursor:pointer;color:#5d6b65}
+.kc-ind-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C87A5A;margin:0 0 6px}
+.kc-ind-h{font-family:var(--display,"Cormorant Garamond",serif);font-size:28px;line-height:1.05;color:#2D5A47;margin:0 0 8px}
+.kc-ind-h em{color:#C87A5A}
+.kc-ind-t{font-size:15px;line-height:1.45;margin:0 0 8px;color:#33433d}
+.kc-ind-p{font-size:14px;font-weight:700;color:#2D5A47;margin:0 0 14px}
+.kc-ind-pop .btn{display:block;text-align:center;width:100%}
+.kc-ind-l{display:block;text-align:center;margin-top:10px;font-size:14px;color:#2D5A47}
+@media (max-width:600px){.kc-ind-pop{right:16px;left:16px;bottom:16px;width:auto}}
+@media (prefers-reduced-motion:reduce){.kc-ind-pop{transition:none}}
+</style>
+<script>
+(function(){var p=document.getElementById("kc-ind-pop");if(!p)return;var k="kc-ind-pop-closed";
+try{if(sessionStorage.getItem(k))return}catch(e){}
+var shown=false;function show(){if(shown)return;shown=true;p.hidden=false;requestAnimationFrame(function(){p.classList.add("on")})}
+setTimeout(show,6000);
+window.addEventListener("scroll",function(){if(window.scrollY>window.innerHeight*0.6)show()},{passive:true});
+p.querySelector(".kc-ind-x").addEventListener("click",function(){p.classList.remove("on");setTimeout(function(){p.hidden=true},350);try{sessionStorage.setItem(k,"1")}catch(e){}});
+})();
+</script>
 <script src="/consultancy/site.js" defer></script>
 </body></html>

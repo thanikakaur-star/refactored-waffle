@@ -980,7 +980,8 @@ app.post("/api/fast-track/checkout", async (req, res) => {
     const origin = req.headers.origin || `${req.protocol}://${req.get("host")}`;
     const session = await stripe.checkout.sessions.create({
       mode,
-      payment_method_types: ["card"],
+      // No payment_method_types: Stripe then offers every method enabled in the
+      // dashboard (Apple Pay, Google Pay, Link) as well as cards.
       customer_email: emailLooksValid ? trimmedEmail : undefined,
       line_items: [{ price: priceId, quantity: 1 }],
       metadata: { fast_track: "true", plan_type: planType, email: emailLooksValid ? trimmedEmail : "", postcode: postcode || "", condition: condition || "", partner_slug: payoutSlug },
