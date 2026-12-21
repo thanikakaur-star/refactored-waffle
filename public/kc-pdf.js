@@ -132,9 +132,14 @@
       value = clean(value).trim(); if (!value) return;
       setFont(doc, 'sans', body);
       var lines = wrap(doc, value, CW - labelW - 2);
-      var h = Math.max(lines.length * lh, 4) + pad * 2;
+      // Long labels (such as "What I'm hoping for (open to your advice)") wrap inside the label column.
+      setFont(doc, 'bold', 7 * sc); doc.setCharSpace(0.35);
+      var lab = wrap(doc, clean(label).toUpperCase(), labelW - 4);
+      doc.setCharSpace(0);
+      var labH = 7 * sc * PT * 1.35;
+      var h = Math.max(lines.length * lh, (lab.length - 1) * labH + 3.2 * sc, 4) + pad * 2;
       room(h);
-      eyebrow(label, M, y + pad + 2.4 * sc);
+      lab.forEach(function (t, i) { eyebrow(t, M, y + pad + 2.4 * sc + i * labH); });
       setFont(doc, 'sans', body, C.ink);
       doc.text(lines, M + labelW, y + pad + body * PT * 0.95);
       y += h;
@@ -149,7 +154,7 @@
     var oh = oLines.length * lh * 1.04 + 10.5 * sc;
     room(oh);
     doc.setFillColor.apply(doc, C.mint); doc.roundedRect(M, y, CW, oh, 2.2, 2.2, 'F');
-    eyebrow('My 30-second opener', M + 6, y + 5.6 * sc, C.sage);
+    eyebrow('My first 2 minutes', M + 6, y + 5.6 * sc, C.sage);
     setFont(doc, 'sans', body * 1.04, C.ink);
     doc.text(oLines, M + 6, y + 11 * sc + 0.6);
     y += oh + 4;
@@ -161,9 +166,11 @@
     row('Severity at worst', m.sev + ' out of 10');
     row('It affects', (m.chips || []).join(', '));
     row('In my words', m.impact);
-    row('Biggest worry', m.worry);
     if (m.log && m.log.length) row('Recent symptom log', m.log.map(function (e) { return clean(e.date) + ': ' + clean(e.note); }).join('\n'));
-    row('Hoping for', m.ask);
+    // ICE: ideas, concerns and expectations
+    row('My ideas', m.ideas);
+    row('My concerns', m.worry);
+    row('What I\u2019m hoping for (open to your advice)', m.ask);
 
     // Questions
     var qs = (m.questions || []).map(clean).filter(Boolean);
@@ -180,6 +187,21 @@
         y += ql.length * lh + 0.8;
       });
     }
+
+    // BRAN questions (Choosing Wisely UK)
+    var bran = [['B', 'What are the benefits?'], ['R', 'What are the risks?'], ['A', 'What are the alternatives?'], ['N', 'What if I do nothing?']];
+    var rh = (bran.length * lh) + 12 * sc + 3.4 * sc;
+    y += 4 * sc; room(rh);
+    doc.setFillColor.apply(doc, C.mint); doc.roundedRect(M, y, CW, rh, 2.2, 2.2, 'F');
+    eyebrow('If a test, treatment or referral is suggested, I may ask', M + 6, y + 5.6 * sc, C.sage);
+    var ry = y + 11 * sc;
+    bran.forEach(function (b) {
+      setFont(doc, 'bold', body, C.sage); doc.text(b[0] + ':', M + 6, ry);
+      setFont(doc, 'sans', body, C.ink); doc.text(b[1], M + 12, ry);
+      ry += lh;
+    });
+    setFont(doc, 'sans', 7 * sc, C.muted); doc.text('The BRAN questions, from Choosing Wisely UK.', M + 6, ry + 0.6 * sc);
+    y += rh;
 
     // Before I leave
     var asks = ['What is the plan, and who is doing what?', 'When is my follow-up?',

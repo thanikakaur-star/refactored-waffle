@@ -188,7 +188,7 @@ const pathwayCard = `<div class="pcard" aria-label="Illustrative pathway compari
 <li>Do not know that a choice of provider may be available.</li>
 <li>Chase only when something has already gone wrong.</li></ol></div>
 <div data-panel="nav" hidden><ol>
-<li><span><span class="tag">SBAR</span>Arrive with a one-page brief (SBAR is a simple four-step way to say what matters) and what you are asking for.</span></li>
+<li><span><span class="tag">SBAR</span>Arrive with a one-page brief for your first 2 minutes: your story in SBAR order (a simple way to say what matters), what you think and what worries you, and what you are hoping for.</span></li>
 <li><span><span class="tag">Right to Choose</span>Ask in writing whether you can be seen at a different NHS clinic, where it applies.</span></li>
 <li><span><span class="tag">Ref</span>Note the referral date and reference, and diarise a polite chase.</span></li>
 <li><span><span class="tag">Work</span>Start the adjustments conversation early, not after a long absence.</span></li></ol></div>
@@ -302,7 +302,7 @@ ${ektaSection()}
 const MODULES = [
   ["Primary care and Pharmacy First", "How primary care is organised in England, what a pharmacist can help with the same day, and when to use NHS 111 or 999."],
   ["Statutory referral rights and Right to Choose", "What patients can ask for when referred, how to make a written request, and what to do when nothing happens."],
-  ["SBAR GP communication", "A practical framework for a clear, short, structured conversation with a clinician."],
+  ["SBAR GP communication", "A practical framework for the first 2 minutes with a clinician: a clear story, the patient's own ideas, concerns and expectations, and the BRAN questions for shared decisions."],
   ["Workplace adjustments and fit notes", "How fit notes work, what 'may be fit for work' means in practice, and how managers can agree adjustments."],
 ];
 const FAQS = [
@@ -555,7 +555,9 @@ const TERMS = [
   ["Referral", "When your GP asks another NHS service, such as a hospital clinic, to see you."],
   ["Right to Choose", "In England, for a first outpatient appointment, you can often ask your GP to refer you to a different NHS-funded hospital or clinic, where it is clinically appropriate. You have to ask your GP, and it is not a promise of a faster date."],
   ["Pharmacy First", "An NHS England service where pharmacists can advise on, and sometimes treat, a set of common conditions without a GP appointment. Age limits and exclusions apply."],
-  ["SBAR", "Situation, Background, Assessment, Recommendation. A four-step way to explain something clearly in a short time. Clinicians use it, and we adapt it so you can say what matters in a GP appointment."],
+  ["SBAR", "Situation, Background, Assessment, Recommendation. A four-step way to explain something clearly in a short time. Clinicians use it, and we adapt it for your first 2 minutes with a GP: your story in SBAR order, then your ideas, concerns and expectations (ICE), ending with what you are hoping for while staying open to your GP's advice."],
+  ["ICE (ideas, concerns, expectations)", "Three things GPs often ask about: what you think might be going on, what worries you most, and what you are hoping will happen. Sharing them early helps you both focus on what matters to you."],
+  ["BRAN", "Four questions from Choosing Wisely UK to ask if a test, treatment or referral is suggested: What are the benefits? What are the risks? What are the alternatives? What if I do nothing?"],
   ["Fit note", "A note from a healthcare professional about whether someone can work. It can say \"not fit for work\" or \"may be fit for work\" with changes, such as a phased return or different duties."],
   ["Self-certification", "In England, an employee can say they were ill for the first seven calendar days without a fit note. After that, employers usually ask for one."],
   ["Reasonable adjustments", "Changes an employer may need to make so that someone with a disability can do their job, under the Equality Act 2010. A formal diagnosis is not always needed first."],

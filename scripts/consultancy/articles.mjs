@@ -59,7 +59,7 @@ export const ARTICLES = [
     category: "Employers",
     readMins: 6,
     date: "2026-12-16",
-    description: "How a simple communication framework (SBAR) helps employees get more from short GP appointments, and what HR teams can do to support clearer conversations and earlier return-to-work planning.",
+    description: "How a simple communication framework (SBAR, with ICE and BRAN) helps employees get more from short GP appointments, and what HR teams can do to support clearer conversations and earlier return-to-work planning.",
     tools: [["SBAR GP brief builder", "/tools/sbar"], ["Pharmacy First checker", "/tools/pharmacy-first"]],
     body: `
 <p class="lead">A fit note is the end of a process, not the start of one. The conversation that comes before it decides whether an employee leaves the appointment with a clear plan or with more uncertainty.</p>
@@ -70,15 +70,16 @@ export const ARTICLES = [
 <p>A standard GP appointment is short. An employee who is unwell, anxious or worried about work may find that the main concern comes out late, or not at all. When that happens, the appointment can end without a clear next step, and the employee returns to the same problem a few weeks later.</p>
 
 <h2>What SBAR is</h2>
-<p>SBAR stands for Situation, Background, Assessment and Recommendation. Clinicians use it to hand over information quickly and clearly. The same structure can be adapted so that a patient says what they need in under a minute:</p>
+<p>SBAR stands for Situation, Background, Assessment and Recommendation. Clinicians use it to hand over information quickly and clearly. The same order can be adapted for a patient's first 2 minutes with the GP, with the patient's own ideas, concerns and expectations (often called ICE) added before the last step:</p>
 <div class="tablewrap"><table>
 <tr><th>Step</th><th>What the patient says</th></tr>
 <tr><td><strong>Situation</strong></td><td>The main problem today, in one or two sentences.</td></tr>
 <tr><td><strong>Background</strong></td><td>How long it has gone on, what has been tried, relevant medicines.</td></tr>
-<tr><td><strong>Assessment</strong></td><td>What it is doing to sleep, work, mood or daily life, and what worries them most.</td></tr>
-<tr><td><strong>Recommendation</strong></td><td>What they would like: tests, a referral, a plan, or advice on work.</td></tr>
+<tr><td><strong>Assessment</strong></td><td>What it is doing to sleep, work, mood or daily life.</td></tr>
+<tr><td><strong>Ideas and concerns</strong></td><td>What they think it might be, and what worries them most.</td></tr>
+<tr><td><strong>What they are hoping for</strong></td><td>Said as an opening, not a demand: for example a test, a plan, or advice on work, while staying open to the clinician's advice.</td></tr>
 </table></div>
-<p>The final step is the one people most often skip. Asking for something specific gives the clinician something to respond to.</p>
+<p>Saying what they are hoping for, and inviting the clinician's view, gives the conversation a clear place to go. If a test or treatment is suggested, the four BRAN questions from Choosing Wisely UK help the employee and clinician decide together: what are the benefits, what are the risks, what are the alternatives, and what if I do nothing?</p>
 
 <h2>Where fit notes fit</h2>
 <ul>

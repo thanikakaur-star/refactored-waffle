@@ -222,7 +222,7 @@ ${MIDCTA}
 <p>Specifics help. Note your cycle length and how regular it is. For pain, where it is, a 0 to 10 score at its worst, and how it tracks with your cycle. For bleeding, how heavy (flooding, clots, products used per hour) and the effect on your energy. List what you have already tried, and what you want to discuss, including options like hormonal treatment, a scan or a gynaecology referral. Tiredness with heavy periods is worth flagging, as it can prompt an iron check.</p>
 ${MIDCTA}
 <h2>During the appointment</h2>
-<p>Lead with your main concern in the first sentence. Ask your questions while you are there. Before you leave, confirm the plan: what happens next, what to watch for, and when to come back or seek urgent help.</p>
+<p>Use your first 2 minutes well. Lead with your main concern in the first sentence. Then say what you think it might be, what worries you most and what you are hoping for, and invite your GP's view: "I was hoping we could talk about a scan, but I am open to your advice." Our <a href="/journal/sbar-for-patients-explain-symptoms-gp">SBAR and ICE guide</a> shows how. If a test or treatment is suggested, ask the BRAN questions from Choosing Wisely UK: what are the benefits, what are the risks, what are the alternatives, and what if I do nothing? Ask your questions while you are there. Before you leave, confirm the plan: what happens next, what to watch for, and when to come back or seek urgent help.</p>
 <h2>After</h2>
 <p>Jot down what was agreed, any medicine names and the follow-up date while it is fresh. If a first appointment does not get you answers, it is reasonable to go back; persistent pain deserves follow-up.</p>` + cta,
   },
@@ -526,27 +526,41 @@ ${MIDCTA}
     slug: "sbar-for-patients-explain-symptoms-gp",
     category: "NHS Shortcuts",
     title: "SBAR for Patients: How to Explain Your Symptoms Clearly in a 10-Minute GP Appointment",
-    desc: "Clinicians use a four-step structure called SBAR to hand over information quickly. Here is a plain-English version patients can use to say what matters, with an example.",
-    read: 5,
-    body: `<p class="lead">If you have ever left a GP appointment realising you forgot the one thing that mattered, you are not alone. Clinicians use a simple structure to communicate quickly and clearly, and you can borrow it. It is called SBAR.</p>
+    desc: "Use your first 2 minutes with the GP well. A plain-English version of SBAR, plus your ideas, concerns and expectations (ICE) and the BRAN questions, with an example.",
+    read: 6,
+    body: `<p class="lead">If you have ever left a GP appointment realising you forgot the one thing that mattered, you are not alone. Clinicians use a simple structure to share information clearly, and you can borrow it for your first 2 minutes with the GP. It is called SBAR, and it works best alongside three things about your own view, known as ICE.</p>
 <h2>What is SBAR?</h2>
-<p>SBAR stands for Situation, Background, Assessment and Recommendation. It is widely used in healthcare to hand over information safely and quickly, for example when a nurse updates a doctor. Patients are rarely taught it, but the same shape works well when you are the one explaining. In this patient version we swap the last step for a Request, because you are saying what you are hoping for.</p>
-<h2>The four steps in plain English</h2>
+<p>SBAR stands for Situation, Background, Assessment and Recommendation. It is widely used in healthcare to hand over information safely and quickly, for example when a nurse updates a doctor. Patients are rarely taught it, but the same order works well when you are the one explaining. In this patient version we keep the first three steps, then add your ideas, concerns and expectations. The last step becomes what you are hoping for, said as the start of a conversation rather than a demand.</p>
+<h2>Your first 2 minutes, step by step</h2>
 <h3>S: Situation (why I am here today)</h3>
-<p>One or two sentences, stated first. For example: "I have had headaches most days for two months and I would like to understand why."</p>
+<p>One or two sentences, stated first. For example: "I have had headaches most days for two months."</p>
 <h3>B: Background (what led up to it)</h3>
 <p>When it started, what changed around then, anything that makes it better or worse, and what you have already tried, including medicines and supplements.</p>
 <h3>A: Assessment (how it affects me)</h3>
-<p>How it affects your sleep, work, energy and daily life, any pattern you have noticed, and anything that worries you. Specific details such as "I have missed three days of work this month" are easier to act on than "it is really bad".</p>
+<p>How it affects your sleep, work, energy and daily life, and any pattern you have noticed. Specific details such as "I have missed three days of work this month" are easier to act on than "it is really bad".</p>
 ${MIDCTA}
-<h3>R: Request (what I am hoping for)</h3>
-<p>Be specific about what would help: an examination, a test, a treatment discussion, a referral, a plan with a follow-up date, or a question about using your <a href="/journal/nhs-right-to-choose-adhd-autism-guide">Right to Choose</a>.</p>
+<h2>Then share your view: ideas, concerns and expectations (ICE)</h2>
+<p>GPs often ask about these three things, sometimes called ICE. Saying them early helps you both focus on what matters to you.</p>
+<h3>I: My ideas (what I think it might be)</h3>
+<p>You may already have a theory, such as stress, your hormones or a new medicine. Saying it means it can be talked through, even if it turns out to be something else. It is fine not to know.</p>
+<h3>C: My concerns (what worries me)</h3>
+<p>Name the worry behind the visit, for example: "What worries me most is that it could be something serious." A worry that has been said out loud is easier to talk about.</p>
+<h3>E: What I am hoping for (open to your advice)</h3>
+<p>Say what would help, then invite your GP's view. This replaces the old "Request" step, so it opens a conversation rather than setting a demand. For example: "I was hoping to understand what is causing this and whether any tests would help, but I am open to your advice." You might be hoping for an examination, a test, a talk about treatment options, a referral, a plan with a follow-up date, or a question about your <a href="/journal/nhs-right-to-choose-adhd-autism-guide">Right to Choose</a>.</p>
+<h2>If a test or treatment is suggested, ask BRAN</h2>
+<p>Choosing Wisely UK encourages patients to ask four questions, so that you and your clinician can decide together:</p>
+<ul>
+<li><strong>B: Benefits.</strong> What are the benefits?</li>
+<li><strong>R: Risks.</strong> What are the risks?</li>
+<li><strong>A: Alternatives.</strong> What are the alternatives?</li>
+<li><strong>N: Nothing.</strong> What if I do nothing?</li>
+</ul>
 <h2>A worked example</h2>
-<p><strong>S:</strong> "I have had headaches most days for two months." <strong>B:</strong> "They started after a very stressful period at work. Paracetamol barely helps and they are worst in the afternoon." <strong>A:</strong> "I am missing work and cannot concentrate after lunch, and it is affecting my sleep." <strong>R:</strong> "I would like to understand what is causing them and whether I need any tests or a referral."</p>
+<p><strong>S:</strong> "I have had headaches most days for two months." <strong>B:</strong> "They started after a very stressful period at work. Paracetamol barely helps and they are worst in the afternoon." <strong>A:</strong> "I am missing work and cannot concentrate after lunch, and it is affecting my sleep." <strong>I:</strong> "I have wondered whether it is stress, or my eyes." <strong>C:</strong> "What worries me most is that it could be something serious." <strong>E:</strong> "I was hoping to understand what is causing them and whether any tests would help, but I am open to your advice."</p>
 <h2>Make it even easier</h2>
-<p>Write your four answers down before you go, and bring them as a single page. Handing over a brief means nothing gets lost if the appointment is short. Our guide to <a href="/journal/how-to-prepare-10-minute-gp-appointment">preparing for a 10-minute GP appointment</a> goes further, and Kaur Care can turn your SBAR notes into a clean one-page brief for free.</p>
+<p>Write your answers down before you go, and bring them as a single page. Handing over a brief means nothing gets lost if the appointment is short. Our guide to <a href="/journal/how-to-prepare-10-minute-gp-appointment">preparing for a 10-minute GP appointment</a> goes further, and the <a href="/prep-tools">Kaur Care brief builder</a> can turn your notes into a clean one-page brief, with your first 2 minutes written out and the BRAN questions included.</p>
 <h2>A note on safety</h2>
-<p>SBAR is about being heard in routine appointments. If symptoms are severe or sudden, such as chest pain, difficulty breathing, signs of a stroke or heavy bleeding, call 999. For urgent advice that is not an emergency, use NHS 111.</p>` + cta,
+<p>This approach is about being heard in routine appointments. If symptoms are severe or sudden, such as chest pain, difficulty breathing, signs of a stroke or heavy bleeding, call 999. For urgent advice that is not an emergency, use NHS 111.</p>` + cta,
   },
   {
     slug: "eczema-on-darker-skin-what-it-looks-like",
@@ -639,7 +653,7 @@ ${MIDCTA}
 <h2>Speaking up and feeling heard</h2>
 <p>Maternity care should be safe and respectful for everyone. UK data from MBRRACE-UK shows that outcomes are not equal: in recent reports Black women have been around two to three times more likely to die during or soon after pregnancy than white women, and risks are also higher in more deprived areas, although the gap has narrowed in the latest figures. Knowing this is not meant to frighten you. It is a reminder that you are entitled to be listened to, to ask questions and to escalate if you do not feel heard.</p>
 <p>Practical steps: write down your questions, bring someone with you if you can, ask for things to be explained again, and ask for your concerns to be recorded in your notes. Organisations such as Five X More, Birthrights and Tommy's offer information and support.</p>
-<p>Our <a href="/journal/how-to-prepare-10-minute-gp-appointment">appointment preparation guide</a> and Kaur Care's free brief builder can help you walk in prepared. This is general information, not medical advice. Always follow the advice of your midwife or doctor.</p>` + cta,
+<p>Our <a href="/journal/how-to-prepare-10-minute-gp-appointment">appointment preparation guide</a> and the <a href="/prep-tools">Kaur Care brief builder</a> can help you walk in prepared. This is general information, not medical advice. Always follow the advice of your midwife or doctor.</p>` + cta,
   },
   {
     slug: "baby-red-flags-when-to-call-999-111-uk",
