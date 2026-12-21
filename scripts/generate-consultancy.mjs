@@ -28,7 +28,7 @@ const SERVICES = [
   ["audit", "Health equity and pathway audit"],
   ["partner", "Partnership: community, charity, university or broker"],
   ["licence", "Staff licence for the prep tools"],
-  ["prep-call", "One-to-one appointment prep call (£35)"],
+  ["prep-call", "One-to-one appointment prep call (£19)"],
   ["other", "Something else"],
 ];
 
@@ -650,10 +650,10 @@ const partners = page({
 
 <section class="paper" id="prep-call"><div class="wrap split">
 <div><span class="kicker">For individuals</span><h2>One-to-one appointment prep call</h2>
-<p class="lead">A 30-minute video call with a registered nurse (UK) to help you get ready for an appointment.</p></div>
+<p class="lead">A 20-minute video call with a registered nurse (UK) to help you get ready for an appointment.</p></div>
 <div>
 <ul><li>Work out what to say first, and what you are hoping for</li><li>Build your one-page GP brief together</li><li>Understand your options, such as a second opinion or Right to Choose</li><li>Leave with clear next steps and questions to ask</li></ul>
-<p><strong>£35 for 30 minutes.</strong> Non-clinical: we do not diagnose, prescribe or give medical advice, and we never replace your GP. In an emergency call 999.</p>
+<p><strong>£19 for 20 minutes.</strong> Non-clinical: we do not diagnose, prescribe or give medical advice, and we never replace your GP. In an emergency call 999.</p>
 <p><a class="btn primary" href="/employers#book" data-book="prep-call">Request a prep call</a></p>
 </div></div></section>
 
