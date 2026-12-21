@@ -928,6 +928,149 @@ ${MIDCTA}
 <p>If something started over the break and has not settled, book a GP appointment once the surgery reopens. Write down when it started, what you tried and what changed, so you can explain it clearly in a short appointment. Our guide to <a href="/journal/how-to-prepare-10-minute-gp-appointment">preparing for a 10-minute GP appointment</a> shows you how.</p>
 <p>This is general information, not medical advice. Opening times change over the holidays, so always check locally. If you are worried about your safety or symptoms are getting worse quickly, call NHS 111 or 999.</p>` + cta,
   },
+  {
+    slug: "nhs-111-or-a-and-e-where-to-go-uk",
+    category: "NHS Shortcuts",
+    title: "NHS 111, Urgent Treatment Centre or A&E? Where to Go (UK)",
+    desc: "Not sure whether you need a pharmacy, your GP, NHS 111, an urgent treatment centre or A&E? A simple UK guide to choosing the right place, fast.",
+    read: 5,
+    body: `<p class="lead">When you or someone you care for feels unwell, it is not always obvious where to go. Choosing the right place first usually means you are seen sooner, and it keeps A&amp;E free for people who need it most. Here is a simple way to decide.</p>
+<h2>Call 999 or go to A&amp;E for emergencies</h2>
+<p>Call 999 if someone is seriously ill or injured and their life may be at risk, for example:</p>
+<ul>
+<li>chest pain, or difficulty breathing</li>
+<li>signs of a stroke: a drooping face, weakness in an arm, or slurred speech</li>
+<li>heavy bleeding that will not stop</li>
+<li>a seizure, or someone who is unconscious or very hard to wake</li>
+<li>a severe allergic reaction</li>
+</ul>
+<h2>NHS 111 when you are not sure</h2>
+<p>NHS 111 is available online and by phone, 24 hours a day. Answer a few questions and it tells you where to go, from a pharmacy to an urgent treatment centre or out-of-hours GP. It can sometimes book you in or arrange a call back from a clinician. It is a good first step when your GP is closed or you are unsure how urgent something is.</p>
+<h2>Urgent treatment centres for urgent but not life-threatening problems</h2>
+<p>Urgent treatment centres, sometimes called walk-in centres or minor injury units, can help with things like sprains, suspected broken bones, minor burns, cuts that need stitches and minor eye injuries. Opening hours and what each one treats vary, so check locally or ask NHS 111.</p>
+${MIDCTA}
+<h2>Your pharmacy for common illnesses</h2>
+<p>Pharmacists can advise on many minor illnesses without an appointment. Through Pharmacy First in England, they can also assess and, where appropriate, treat seven common conditions, including sore throat, earache and uncomplicated urinary tract infections in women. Our <a href="/journal/pharmacy-first-12-conditions-uk">Pharmacy First guide</a> explains who can use it.</p>
+<h2>Your GP for ongoing or non-urgent problems</h2>
+<p>Use your GP practice for symptoms that are not urgent, long-term conditions, medication reviews and referrals. If you are struggling to get an appointment, our guide on <a href="/journal/cant-get-a-gp-appointment-what-to-do-uk">what to do when you can't get a GP appointment</a> can help.</p>
+<h2>A quick way to decide</h2>
+<ul>
+<li><strong>Life at risk?</strong> Call 999.</li>
+<li><strong>Urgent, or not sure?</strong> NHS 111.</li>
+<li><strong>Minor injury?</strong> Urgent treatment centre.</li>
+<li><strong>Common illness?</strong> Pharmacy.</li>
+<li><strong>Ongoing or non-urgent?</strong> Your GP.</li>
+</ul>
+<p>Our <a href="/nhs-search">NHS search</a> shows the options near your postcode.</p>
+<p>This is general information, not medical advice. If you are worried, call NHS 111, and in an emergency call 999.</p>` + cta,
+  },
+  {
+    slug: "how-to-register-with-a-gp-uk",
+    category: "NHS Shortcuts",
+    title: "How to Register With a GP in England (Even Without Proof of Address)",
+    desc: "A simple guide to registering with a GP surgery in England: how to apply online, what to do if you have no ID or proof of address, and what happens next.",
+    read: 4,
+    body: `<p class="lead">Registering with a GP practice is the first step to most NHS care. It is free, and in England anyone can register with a GP, whatever their immigration status. This guide covers England.</p>
+<h2>How to register</h2>
+<ol>
+<li><strong>Find practices near you</strong> using the NHS website or our <a href="/nhs-search">NHS search</a>. Practices cover a set area, so check yours is inside it.</li>
+<li><strong>Apply online</strong> through the practice website, the NHS App or the NHS register with a GP surgery service, or ask at reception for a registration form.</li>
+<li><strong>Fill in your details</strong>, including any previous GP and your NHS number if you know it. You do not need your NHS number to register.</li>
+<li><strong>Wait for confirmation.</strong> The practice will let you know when you are registered. You may be invited for a new patient check.</li>
+</ol>
+<h2>No proof of address or ID?</h2>
+<p>NHS guidance says you should not be refused registration because you cannot show proof of address, ID or immigration status. Practices may ask for these, but they are not required. If you are refused, ask the practice for the reason in writing.</p>
+${MIDCTA}
+<h2>Can a practice say no?</h2>
+<p>A practice can refuse if you live outside its area, or if its list is officially closed to new patients. It should explain why. You can try another practice, or contact your local Integrated Care Board (ICB) for help finding one.</p>
+<h2>Once you are registered</h2>
+<ul>
+<li>Set up the <strong>NHS App</strong> to book appointments, order repeat prescriptions and see parts of your record.</li>
+<li>Tell the practice if you are a carer, so they can support you too.</li>
+<li>Read our guide on <a href="/journal/how-to-prepare-10-minute-gp-appointment">preparing for a 10-minute appointment</a>.</li>
+</ul>
+<p>This is general information. Rules in Scotland, Wales and Northern Ireland are different, see <a href="/uk-nations">care across the UK</a>.</p>` + cta,
+  },
+  {
+    slug: "international-students-nhs-guide-uk",
+    category: "NHS Shortcuts",
+    title: "NHS Guide for International Students: GP, Pharmacy and Emergencies",
+    desc: "New to the UK? How international students can register with a GP, use a pharmacy, get help out of hours and know when to call 999.",
+    read: 5,
+    body: `<p class="lead">Arriving in the UK to study is exciting, and the NHS can feel confusing at first. Most international students on a visa of more than six months pay the Immigration Health Surcharge, which gives access to NHS care in a similar way to UK residents. Here is how to get set up.</p>
+<h2>1. Register with a GP straight away</h2>
+<p>Do not wait until you are ill. Register with a GP practice near where you live, and there is often one linked to your university. See our guide on <a href="/journal/how-to-register-with-a-gp-uk">how to register with a GP</a>. You do not need an NHS number to register.</p>
+<h2>2. Get the NHS App</h2>
+<p>Once registered, the NHS App lets you book appointments, order repeat prescriptions and see test results.</p>
+<h2>3. Know where to go</h2>
+<ul>
+<li><strong>Pharmacy:</strong> advice on minor illnesses, and in England, Pharmacy First for seven common conditions.</li>
+<li><strong>Your GP:</strong> non-urgent and ongoing problems, and referrals to specialists.</li>
+<li><strong>NHS 111:</strong> online or by phone, 24 hours, when you are not sure where to go.</li>
+<li><strong>999 or A&amp;E:</strong> emergencies only.</li>
+</ul>
+<p>Our guide to <a href="/journal/nhs-111-or-a-and-e-where-to-go-uk">choosing between 111, an urgent treatment centre and A&amp;E</a> explains more.</p>
+${MIDCTA}
+<h2>4. Prescriptions and other costs</h2>
+<p>In England most adults pay a set charge for each prescription item, although some people are exempt. Dental and eye care usually have separate charges. Check the current costs on the NHS website, and ask your university wellbeing team if you are worried about money.</p>
+<h2>5. Mental health support</h2>
+<p>Your university will usually have a wellbeing or counselling service. In England you can also often refer yourself to NHS Talking Therapies.</p>
+<h2>6. Getting the most from appointments</h2>
+<p>Appointments are short, often about 10 minutes. Write down your main worry, when it started and what you have tried. You can ask for an interpreter if English is not your first language. Our <a href="/journal/sbar-for-patients-explain-symptoms-gp">SBAR guide</a> helps you explain things clearly.</p>
+<p>This is general information, not medical or immigration advice. Check your own visa conditions, and in an emergency call 999.</p>` + cta,
+  },
+  {
+    slug: "caring-for-a-parent-nhs-help-for-carers-uk",
+    category: "NHS Shortcuts",
+    title: "Caring for a Parent or Grandparent? NHS and Council Help for Carers (UK)",
+    desc: "If you help a parent or grandparent with their health, you may be a carer. How to tell their GP, get a carer's assessment and make appointments easier.",
+    read: 5,
+    body: `<p class="lead">Lots of us help a parent, grandparent or partner with appointments, medicines and phone calls, without ever calling ourselves a carer. If you regularly help someone who could not manage without you, you are a carer, and there is support you can ask for. This guide covers England.</p>
+<h2>1. Tell the GP practice you are a carer</h2>
+<p>Ask your own GP practice to record that you are a carer. Many practices offer carers extra flexibility, health checks or information. Ask the practice of the person you care for to note you as their carer too.</p>
+<h2>2. Get permission to speak for them</h2>
+<p>Practices cannot usually share someone's health information with you without their consent. Ask the person you care for whether they are happy to give the practice consent for you to discuss their care. If they cannot make decisions for themselves, a Lasting Power of Attorney for health and welfare may be relevant, so ask for advice early.</p>
+<h2>3. Ask for a carer's assessment</h2>
+<p>In England, you can ask your local council for a carer's assessment. It looks at how caring affects you and what support could help, such as breaks, equipment or practical help. The person you care for can also ask for a needs assessment.</p>
+${MIDCTA}
+<h2>4. Make appointments easier</h2>
+<ul>
+<li>Keep one up-to-date list of their medicines, doses, allergies and conditions.</li>
+<li>Write down what has changed since the last appointment, and the one main question.</li>
+<li>Ask for an interpreter if English is not their first language, so family do not have to interpret medical conversations.</li>
+<li>Before you leave, ask "what happens next, and when?"</li>
+</ul>
+<p>Kaur Care's <a href="/prep-tools">prep tools</a> can hold a profile for each family member, saved on your device only, so every brief starts filled in.</p>
+<h2>5. Look after yourself too</h2>
+<p>Caring can be tiring and lonely. Carers' charities and local carers' centres offer advice, support groups and helplines. Talk to your own GP if it is affecting your health.</p>
+<p>This is general information, not legal or medical advice. Rules differ in Scotland, Wales and Northern Ireland, see <a href="/uk-nations">care across the UK</a>.</p>` + cta,
+  },
+  {
+    slug: "how-to-order-repeat-prescription-nhs-app",
+    category: "NHS Shortcuts",
+    title: "How to Order a Repeat Prescription (NHS App, Online or Pharmacy)",
+    desc: "A quick guide to ordering repeat prescriptions in England: using the NHS App, choosing a pharmacy, how long it takes and what to do if you run out.",
+    read: 4,
+    body: `<p class="lead">If you take a regular medicine, ordering it on time saves a lot of stress. Here is how repeat prescriptions work in England, and what to do if you run short.</p>
+<h2>Ways to order</h2>
+<ul>
+<li><strong>The NHS App:</strong> choose your medicines from your repeat list and send the request to your practice.</li>
+<li><strong>Your GP practice's online system,</strong> or a paper request slip handed in at the practice.</li>
+<li><strong>Your pharmacy:</strong> many pharmacies can order on your behalf, so ask yours.</li>
+</ul>
+<h2>Nominate a pharmacy</h2>
+<p>You can choose a nominated pharmacy, so your prescription is sent there electronically. You can change it at any time through the NHS App or by asking a pharmacy.</p>
+<h2>How long does it take?</h2>
+<p>Allow a few working days for the practice to approve the request and for the pharmacy to prepare it. Order well before you run out, especially before bank holidays, when practices and pharmacies are busier.</p>
+${MIDCTA}
+<h2>If you run out</h2>
+<p>Speak to a pharmacist. In some situations they can give an emergency supply of a medicine you are already prescribed. If not, NHS 111 can tell you what to do next.</p>
+<h2>Saving money</h2>
+<p>In England most adults pay a charge for each item, but many people are exempt. If you need a lot of prescriptions, a prescription prepayment certificate may save you money. Check the current prices and exemptions on the NHS website.</p>
+<h2>Medication reviews</h2>
+<p>Your practice may ask you to have a medication review before reissuing some medicines. It is a good chance to raise side effects or questions. Our <a href="/journal/how-to-prepare-10-minute-gp-appointment">appointment guide</a> helps you prepare.</p>
+<p>This is general information, not medical advice. If you are unwell and unsure what to do, call NHS 111, and in an emergency call 999.</p>` + cta,
+  },
 ];
 
 for (const a of articles) {
