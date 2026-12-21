@@ -26,7 +26,9 @@ const SERVICES = [
   ["workshop", "Corporate workshop and toolkit"],
   ["retainer", "90-day complex absence retainer"],
   ["audit", "Health equity and pathway audit"],
-  ["partner", "Benefits broker partnership"],
+  ["partner", "Partnership: community, charity, university or broker"],
+  ["licence", "Staff licence for the prep tools"],
+  ["prep-call", "One-to-one appointment prep call (£35)"],
   ["other", "Something else"],
 ];
 
@@ -83,7 +85,7 @@ function footer() {
 <div><div class="logo" style="margin-bottom:12px"><img class="emblem" src="/logo-emblem.png" alt="" width="44" height="44"><img class="wm" src="/consultancy/logo-wordmark-white.png" alt="Kaur Care" width="138" height="31"></div>
 <p>UK health navigation and policy consultancy for employers, charities and health organisations.</p>
 <p><a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a></p></div>
-<div><h4>Kaur Pathways</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/advisory#ekta">Ekta: uniting faith and care</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
+<div><h4>Kaur Pathways</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/advisory#ekta">Ekta: uniting faith and care</a></li><li><a href="/work-with-us">Partner with us</a></li><li><a href="/work-with-us#prep-call">One-to-one prep call</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
 <div><h4>NHS tools</h4><ul><li><a href="/tools/right-to-choose">Right to Choose letters</a></li><li><a href="/tools/sbar">SBAR GP brief</a></li><li><a href="/tools/pharmacy-first">Pharmacy First checker</a></li><li><a href="/nhs-search">NHS search</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/insights">Insights</a></li><li><a href="/about">About</a></li><li><a href="/glossary">Plain-English glossary</a></li><li><a href="/legal">Legal and data protection</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
 </div>
@@ -619,8 +621,58 @@ ${a.body}
   });
 }
 
+// ---------- Partner with us ----------
+const partners = page({
+  path: "/work-with-us",
+  title: "Partner with Kaur Care | Communities, Charities, Universities and Employers",
+  description: "Bring Kaur Care to your community, charity, university or workplace, or book a one-to-one appointment prep call.",
+  body: `
+<section class="hero paper" style="min-height:0;padding:56px 0 44px"><div class="wrap" style="max-width:860px">
+<span class="eyebrow">Work with Kaur Care</span>
+<h1>Bring easy-to-understand NHS help to <em>your people.</em></h1>
+<p class="lead">Kaur Care helps people understand and use the NHS. Organisations can give their members, students or staff access, and individuals can book one-to-one help.</p>
+<p><a class="btn primary" href="/employers#book" data-book="partner">Talk to us about a partnership</a></p>
+</div></section>
+<div class="kint"></div>
+
+<section><div class="wrap">
+<div class="reveal"><span class="kicker">For organisations</span>
+<h2>Sponsored access for the people you serve</h2>
+<p class="lead" style="margin-bottom:34px">You cover the cost, and your members get the Kaur Care prep tools through a private link: the one-page GP brief, referral letters and family profiles. Everything they type stays on their own device.</p></div>
+<div class="asym">
+<article class="card a7"><div class="num">01</div><h3>Faith and community organisations</h3><p>Places of worship, community centres and cultural associations can offer Kaur Care to their congregation or members, with an optional community session on using the NHS. Welcoming to every faith and none, and delivered through our <a href="/advisory#ekta">Ekta</a> work.</p></article>
+<article class="card alt a5"><div class="num">02</div><h3>Charities and support groups</h3><p>For carers, women's health, long-term conditions and South Asian community groups. Give the people you support a clear way to prepare for appointments and ask for the right care.</p></article>
+<article class="card a5"><div class="num">03</div><h3>Universities</h3><p>International and first-year students often arrive with no idea how the NHS works. Offer them NHS help that is easy to understand from day one, with an optional welcome-week session.</p></article>
+<article class="card alt a7"><div class="num">04</div><h3>Employers: a staff licence</h3><p>Alongside our <a href="/employers">Kaur Pathways workshops</a>, give every employee year-round access to the prep tools. Priced per organisation, with anonymised usage reporting and no individual health information shared with you.</p></article>
+</div>
+<p style="margin-top:28px"><a class="btn primary" href="/employers#book" data-book="partner">Request a partnership proposal</a></p>
+</div></section>
+
+<section class="paper" id="prep-call"><div class="wrap split">
+<div><span class="kicker">For individuals</span><h2>One-to-one appointment prep call</h2>
+<p class="lead">A 30-minute video call with a registered nurse (UK) to help you get ready for an appointment.</p></div>
+<div>
+<ul><li>Work out what to say first, and what you are hoping for</li><li>Build your one-page GP brief together</li><li>Understand your options, such as a second opinion or Right to Choose</li><li>Leave with clear next steps and questions to ask</li></ul>
+<p><strong>£35 for 30 minutes.</strong> Non-clinical: we do not diagnose, prescribe or give medical advice, and we never replace your GP. In an emergency call 999.</p>
+<p><a class="btn primary" href="/employers#book" data-book="prep-call">Request a prep call</a></p>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="reveal"><span class="kicker">Coming in 2027</span>
+<h2>More ways to feel ready</h2></div>
+<div class="asym">
+<article class="card a5"><h3>The Kaur Care appointment notebook</h3><p>An A5 notebook with pages for your medicines, symptom log, SBAR brief and questions to ask. Printed and posted to you, with a printable version too.</p></article>
+<article class="card alt a5"><h3>The carer's pack</h3><p>For anyone helping a parent, grandparent or partner through the NHS: checklists, a shared log and the questions to ask on their behalf.</p></article>
+<article class="card a5"><h3>How to navigate the NHS: a short course</h3><p>Short videos that explain the routes, your rights and how to prepare, in easy-to-understand language.</p></article>
+</div>
+<p style="margin-top:24px">Want to hear when these are ready? Email <a href="mailto:admin@kaurcare.com?subject=Tell%20me%20when%20it%27s%20ready">admin@kaurcare.com</a>.</p>
+</div></section>
+`,
+});
+
 const files = [
   ["index.html", home],
+  ["work-with-us.html", partners],
   ["employers.html", employers],
   ["advisory.html", advisory],
   ["about.html", about],
