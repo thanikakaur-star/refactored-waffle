@@ -80,7 +80,7 @@ svg.i{width:1em;height:1em;vertical-align:-.12em;flex:none}
 .hero{position:relative;padding:72px 0 64px;min-height:min(88dvh,820px);display:flex;align-items:center}
 .hero .wrap{width:100%}
 .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 28px}
 .trust{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);padding:0;margin:0;list-style:none}
 .trust li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--terra);margin-right:8px;vertical-align:middle;transform:rotate(45deg)}
 .frame{position:relative;padding:34px 28px 54px;background:var(--tint);border:1px solid var(--line);border-radius:58% 42% 46% 54% / 44% 52% 48% 56%}

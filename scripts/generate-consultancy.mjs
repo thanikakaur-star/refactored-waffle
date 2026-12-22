@@ -259,7 +259,7 @@ const home = page({
 </div>
 </div></div></section>
 
-<section class="paper" id="organisations"><div class="wrap"><div class="grid">
+<section class="hero paper" id="organisations" style="min-height:0"><div class="wrap"><div class="grid">
 <div class="reveal">
 <span class="eyebrow">Kaur Pathways: for employers and organisations</span>
 <h2 style="font-size:clamp(2.2rem,4.5vw,3.6rem)">Policy, <em>Clarity</em> &amp; Care.</h2>
