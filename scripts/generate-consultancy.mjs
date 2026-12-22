@@ -237,8 +237,8 @@ const home = page({
 <span class="eyebrow">For you and your family</span>
 <h1>Get heard at your <em>next appointment.</em></h1>
 <p class="lead">Kaur Care makes the NHS easy to understand. Find the right care near you, prepare what to say in your first 2 minutes, and talk it through with a registered nurse (UK).</p>
-<div class="btns"><a class="btn primary" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener">Book a prep call, £19</a><a class="btn ghost" href="mailto:admin@kaurcare.com?subject=Kaur%20Care%20question">Not sure? Email us first</a></div>
-<p style="margin:-10px 0 22px;font-size:15px"><a href="mailto:admin@kaurcare.com?subject=Kaur%20Care%20question" style="font-weight:700">admin@kaurcare.com</a>, we reply within two working days. Or <a href="/nhs-search" style="font-weight:700">start the free NHS search ${"&rarr;"}</a></p>
+<div class="btns"><a class="btn primary" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener">Book a prep call, £19</a><a class="btn ghost" href="/nhs-search">Start the free NHS search ${"&rarr;"}</a></div>
+<p style="margin:-10px 0 22px;font-size:15px">Not sure? Email <a href="mailto:admin@kaurcare.com?subject=Kaur%20Care%20question" style="font-weight:700">admin@kaurcare.com</a>, we reply within two working days.</p>
 <ul class="trust"><li>Registered nurse (UK)</li><li>LSE MSc Global Health Policy</li><li>Navigation help, not medical advice</li></ul>
 </div>
 <div class="reveal" style="display:grid;gap:14px">
