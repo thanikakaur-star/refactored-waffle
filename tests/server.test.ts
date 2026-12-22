@@ -374,10 +374,12 @@ describe("Consultancy site", () => {
     }
   });
 
-  it("gives individuals a visible door from the consultancy homepage", async () => {
+  it("opens the homepage with two doors: individuals first, then organisations", async () => {
     const home = await (await fetch(`${BASE}/`)).text();
     expect(home).toContain('href="/nhs-search"');
-    expect(home).toContain("Looking for help with your own appointment?");
+    expect(home).toContain("Get heard at your");
+    expect(home).toContain("Here for your <em>organisation?</em>");
+    expect(home.indexOf("Get heard at your")).toBeLessThan(home.indexOf("Here for your <em>organisation?</em>"));
   });
 
   it("states the clinical scope in every page footer", async () => {

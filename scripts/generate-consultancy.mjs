@@ -172,12 +172,12 @@ ${FONTS}
 <link rel="stylesheet" href="/consultancy/site.css">
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ""}
 </head><body>
-${isHome ? INDIVIDUAL_BAR : ""}
+
 ${nav()}
 <main id="main">${body}</main>
 ${footer()}
 ${modal()}
-${isHome ? INDIVIDUAL_POP : ""}
+
 <script src="/consultancy/site.js" defer></script>
 </body></html>`.replaceAll("&rarr;", ARROW);
 }
@@ -219,9 +219,9 @@ const TOOLS = [
 
 const home = page({
   path: "/",
-  title: "Kaur Care | UK Health Navigation & Policy Consultancy",
+  title: "Kaur Care | Get Heard at Your Next NHS Appointment",
   description:
-    "Policy, clarity and care. Kaur Care helps employers and health organisations turn NHS policy into practical pathways: workplace workshops, complex absence support and patient pathway audits. Led by an NMC-registered nurse and LSE Global Health Policy alumna.",
+    "Kaur Care makes the NHS easy to understand: a free NHS search, appointment prep tools and £19 prep calls with a registered nurse (UK). For employers and organisations, Kaur Pathways workshops, staff access and audits.",
   schema: {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -234,25 +234,40 @@ const home = page({
   body: `
 <section class="hero paper"><div class="wrap"><div class="grid">
 <div class="reveal">
-<span class="eyebrow">UK health navigation &amp; policy consultancy</span>
-<h1>Policy, <em>Clarity</em> &amp; Care.</h1>
+<span class="eyebrow">For you and your family</span>
+<h1>Get heard at your <em>next appointment.</em></h1>
+<p class="lead">Kaur Care makes the NHS easy to understand. Find the right care near you, prepare what to say in your first 2 minutes, and talk it through with a registered nurse (UK).</p>
+<div class="btns"><a class="btn primary" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener">Book a prep call, £19</a><a class="btn ghost" href="/nhs-search">Start the free NHS search ${"&rarr;"}</a></div>
+<ul class="trust"><li>Registered nurse (UK)</li><li>LSE MSc Global Health Policy</li><li>Navigation help, not medical advice</li></ul>
+</div>
+<div class="reveal" style="display:grid;gap:14px">
+<a class="card" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="kicker">£19 · 20 minutes</span><h3 style="margin:6px 0">Appointment prep call</h3><p style="margin:0">A video call with a registered nurse (UK). Plan what to say first, what you are hoping for and what to ask. Pay, then pick a time.</p></a>
+<a class="card alt" href="/nhs-search" style="display:block;text-decoration:none;color:inherit"><span class="kicker">Free</span><h3 style="margin:6px 0">NHS search</h3><p style="margin:0">Type what is wrong and your postcode to see your NHS options nearby, including same-day pharmacy help.</p></a>
+<a class="card" href="/prep-tools" style="display:block;text-decoration:none;color:inherit"><span class="kicker">From £4.99</span><h3 style="margin:6px 0">GP brief and letters</h3><p style="margin:0">A one-page brief for your appointment, plus Right to Choose and second opinion letters. Family &amp; Women's Health Pass £7.99 a month.</p></a>
+</div>
+</div></div></section>
+<div class="kint"></div>
+
+<section style="padding:44px 0"><div class="wrap"><div class="card alt duo">
+<div class="reveal"><span class="kicker">The second door</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">Here for your <em>organisation?</em></h2>
+<p style="font-size:1rem;max-width:46ch">Kaur Pathways helps employers, charities, universities and health teams support people through the NHS: workshops, staff access, audits and Ekta faith and care sessions.</p></div>
+<div class="reveal" style="display:grid;gap:10px">
+<a class="btn primary" href="/employers">For employers ${"&rarr;"}</a>
+<a class="btn ghost" href="/advisory">Advisory and audits</a>
+<a class="btn ghost" href="/work-with-us">Partner with us</a>
+<a class="btn ghost" href="/employers#book" data-book="workshop">Book a discovery call</a>
+</div>
+</div></div></section>
+
+<section class="paper" id="organisations"><div class="wrap"><div class="grid">
+<div class="reveal">
+<span class="eyebrow">Kaur Pathways: for employers and organisations</span>
+<h2 style="font-size:clamp(2.2rem,4.5vw,3.6rem)">Policy, <em>Clarity</em> &amp; Care.</h2>
 <p class="lead">Translating NHS policy into practical pathways for UK workplaces and people. We help employers cut waiting-list absenteeism and equip teams to navigate NHS referrals, neurodiversity assessments and primary care.</p>
 <div class="btns"><a class="btn primary" href="/employers#book" data-book="workshop">Book a Corporate Workshop</a><a class="btn ghost" href="#tools-showcase">Explore the NHS tools ${"&rarr;"}</a></div>
 <ul class="trust"><li>NMC-registered NHS nurse</li><li>LSE MSc Global Health Policy</li><li>${esc(TRUST_DATA)}</li></ul>
 </div>
 <div class="reveal"><div class="frame">${pathwayCard}<span class="annot">bridging NHS policy &amp; frontline reality</span></div></div>
-</div></div></section>
-<div class="kint"></div>
-
-<section style="padding:48px 0"><div class="wrap"><div class="card alt duo">
-<div class="reveal"><span class="kicker">For individuals</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">Looking for help with your own appointment?</h2>
-<p style="font-size:1rem;max-width:46ch">Start with the NHS search, then use the tools to know what you can ask for and what to say. In plain English, for England.</p></div>
-<div class="reveal" style="display:grid;gap:10px">
-<a class="btn primary" href="/nhs-search">Search NHS care near you ${"&rarr;"}</a>
-<a class="btn ghost" href="/tools/right-to-choose">Write a letter to ask for a different clinic</a>
-<a class="btn ghost" href="/tools/pharmacy-first">See what a pharmacist can help with</a>
-<a class="btn ghost" href="/tools/sbar">Prepare a one-page note for your GP</a>
-<p class="fine" style="margin:4px 0 0">Navigation and communication help. Not medical advice.</p></div>
 </div></div></section>
 
 <section><div class="wrap">
