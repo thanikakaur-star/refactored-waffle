@@ -4,6 +4,8 @@
 
 Design: see `DESIGN.md` (Kaur Care, Wabi-Sabi layout, sage/terracotta/cream palette). The HealthProcure Intel web pages are closed; only its API remains.
 
+Before making any Kaur Care content or copy (reels, covers, stories, carousels, captions, comments or website copy), read `.claude/skills/kaur-care-style/SKILL.md`. The website itself follows `DESIGN.md`.
+
 TypeScript/Node.js full-stack platform that aggregates global healthcare procurement data:
 - **Scraper pipeline**: Playwright scraper for TED Europa; API-based scrapers for SAM.gov (official Get Opportunities API), UK Contracts Finder and Find a Tender Service (OCDS APIs), World Bank, CanadaBuys, WHO Procurement (via UNGM) and NHS Supply Chain (SCCL notices via the UK Find a Tender OCDS feed)
 - **PostgreSQL via Supabase**: Normalized schema with currency standardization, regional benchmarks

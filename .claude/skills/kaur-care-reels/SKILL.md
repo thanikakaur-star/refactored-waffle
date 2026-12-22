@@ -3,6 +3,8 @@ name: kaur-care-reels
 description: Edit Kaur Care talking-head TikToks and Reels from the founder's raw phone footage, in the house style learned from a reference founder-launch reel. Use when a raw video is uploaded for editing, or when writing a reel script or storyboard.
 ---
 
+> **Note:** the Kaur Care style guide (`.claude/skills/kaur-care-style/SKILL.md`) replaces this skill wherever the two disagree.
+
 # Kaur Care reels: house style
 
 Learned from a founder-launch reference reel (51s, talking head plus app screen recordings).
