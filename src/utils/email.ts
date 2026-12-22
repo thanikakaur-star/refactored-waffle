@@ -14,7 +14,7 @@ export function isEmailConfigured(): boolean {
 export async function sendEmail(params: { to: string; subject: string; html: string; from?: string }): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    logger.warn("RESEND_API_KEY not set — skipping email send", { to: params.to, subject: params.subject });
+    logger.warn("RESEND_API_KEY not set — skipping email send", { subject: params.subject });
     return false;
   }
 

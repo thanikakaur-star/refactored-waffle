@@ -1102,6 +1102,51 @@ app.post("/api/consultancy/enquiry", enquiryLimiter, async (req, res) => {
   res.json({ ok: true });
 });
 
+// ---- Free appointment checklist sign-up (email list) ----
+// Stores the email with consent, emails the download link, and returns it so the
+// page can show it straight away. The email address is never logged.
+const CHECKLIST_URL = "/downloads/kaur-care-appointment-checklist.pdf";
+const checklistLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false,
+  message: { error: "Too many requests. Please try again later." },
+});
+app.post("/api/checklist/signup", checklistLimiter, async (req, res) => {
+  if (typeof req.body?.website === "string" && req.body.website.trim()) {
+    res.json({ ok: true, download: CHECKLIST_URL });
+    return;
+  }
+  const email = ftStr(req.body?.email, 254)?.toLowerCase() ?? null;
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    res.status(400).json({ error: "Please enter a valid email address." });
+    return;
+  }
+  if (req.body?.consent !== true && req.body?.consent !== "on" && req.body?.consent !== "true") {
+    res.status(400).json({ error: "Please tick the box to agree to receive emails." });
+    return;
+  }
+  try {
+    if (USE_SUPABASE && supabase) {
+      const { error } = await supabase
+        .from("email_signups")
+        .upsert({ email, source: "checklist", consent_at: new Date().toISOString(), unsubscribed_at: null }, { onConflict: "email" });
+      if (error) throw new Error(error.message);
+    }
+  } catch (err) {
+    logger.error("Checklist sign-up insert failed", { error: String(err) });
+    res.status(500).json({ error: "Something went wrong. Please try again." });
+    return;
+  }
+  const origin = `${req.protocol}://${req.get("host")}`;
+  const sent = await sendEmail({
+    to: email,
+    subject: "Your free Kaur Care appointment checklist",
+    html: `<p>Hi,</p><p>Thank you for signing up. Here is your free appointment checklist: <a href="${origin}${CHECKLIST_URL}">download the checklist (PDF)</a>.</p><p>Fill it in the night before and take it with you. If you would like help preparing, you can book a 20-minute prep call with a registered nurse (UK) at <a href="${origin}/">kaurcare.com</a>.</p><p>We will send occasional NHS tips and updates. To unsubscribe at any time, just reply to this email.</p><p>Kaur Care</p><p style="font-size:12px;color:#666">General information, not medical advice. In an emergency, call 999.</p>`,
+    from: process.env.FAST_TRACK_FROM_EMAIL || "Kaur Care <onboarding@resend.dev>",
+  });
+  logger.info("Checklist sign-up", { sent });
+  res.json({ ok: true, download: CHECKLIST_URL });
+});
+
 app.get("/api/fast-track/restore/redeem", restoreRedeemLimiter, async (req, res) => {
   const token = typeof req.query.token === "string" ? req.query.token : "";
   const secret = RESTORE_SECRET();

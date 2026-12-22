@@ -404,3 +404,30 @@ describe("POST /api/consultancy/enquiry", () => {
     expect((await res.json()).ok).toBe(true);
   });
 });
+
+describe("POST /api/checklist/signup", () => {
+  const post = (body: unknown) =>
+    fetch(`${BASE}/api/checklist/signup`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+  it("rejects an invalid email", async () => {
+    const res = await post({ email: "not-an-email", consent: true });
+    expect(res.status).toBe(400);
+  });
+
+  it("requires consent", async () => {
+    const res = await post({ email: "someone@example.com" });
+    expect(res.status).toBe(400);
+  });
+
+  it("returns the checklist link when the email and consent are valid", async () => {
+    const res = await post({ email: "someone@example.com", consent: true });
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.download).toBe("/downloads/kaur-care-appointment-checklist.pdf");
+  });
+
+  it("serves the checklist PDF", async () => {
+    const res = await fetch(`${BASE}/downloads/kaur-care-appointment-checklist.pdf`);
+    expect(res.status).toBe(200);
+  });
+});

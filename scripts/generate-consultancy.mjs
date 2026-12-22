@@ -249,6 +249,31 @@ const home = page({
 </div></div></section>
 <div class="kint"></div>
 
+<section style="padding:44px 0 0"><div class="wrap"><div class="card duo" id="checklist">
+<div class="reveal"><span class="kicker">Free download</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">The appointment <em>checklist</em></h2>
+<p style="font-size:1rem;max-width:46ch">A one-page plan for before, during and after your appointment: what to write down, what to say in your first 2 minutes, and the questions to ask. Free, by email.</p></div>
+<form class="reveal" id="checklist-form" style="display:grid;gap:10px" novalidate>
+<label for="cl-email" style="font-weight:700">Your email</label>
+<input id="cl-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" style="font:inherit;font-size:16px;padding:14px 16px;border:1px solid #E8E0D5;background:#fff">
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><input type="checkbox" name="consent" id="cl-consent" required style="margin-top:3px"> <span>Send me the checklist and occasional NHS tips from Kaur Care. I can unsubscribe at any time. See our <a href="/privacy">privacy policy</a>.</span></label>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn primary" type="submit">Send me the checklist</button>
+<p id="cl-status" role="status" aria-live="polite" style="font-size:15px;margin:0"></p>
+</form>
+</div></div></section>
+<script>
+(function(){var f=document.getElementById("checklist-form");if(!f)return;var st=document.getElementById("cl-status");
+f.addEventListener("submit",function(e){e.preventDefault();st.textContent="";
+var email=f.email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){st.textContent="Please enter a valid email address.";return}
+if(!f.consent.checked){st.textContent="Please tick the box so we can email you.";return}
+var btn=f.querySelector("button");btn.disabled=true;btn.textContent="Sending...";
+fetch("/api/checklist/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,consent:true,website:f.website.value})})
+.then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
+.then(function(x){if(x.ok){st.innerHTML='Thank you! Check your inbox, or <a href="'+x.d.download+'" style="font-weight:700">download it now</a>.';f.email.value="";}else{st.textContent=x.d.error||"Something went wrong. Please try again."}})
+.catch(function(){st.textContent="Something went wrong. Please try again."})
+.finally(function(){btn.disabled=false;btn.textContent="Send me the checklist"})});})();
+</script>
+
 <section style="padding:44px 0"><div class="wrap"><div class="card alt duo">
 <div class="reveal"><span class="kicker">The second door</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">Here for your <em>organisation?</em></h2>
 <p style="font-size:1rem;max-width:46ch">Kaur Pathways helps employers, charities, universities and health teams support people through the NHS: workshops, staff access, audits and Ekta faith and care sessions.</p></div>
