@@ -117,15 +117,15 @@ function modal() {
 
 // Home page only: most Instagram visitors land on "/" (the employer page). Give
 // individuals a clear route to the free search and the paid tools.
-const INDIVIDUAL_BAR = `<div class="kc-ind-bar"><span>Here for yourself?</span> <a href="/nhs-search">Free NHS search &rarr;</a> <a href="/prep-tools">GP brief from £4.99</a></div>`;
+const INDIVIDUAL_BAR = `<div class="kc-ind-bar"><span>Here for yourself?</span> <a href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener">Book a 20-minute prep call with a nurse, £19 &rarr;</a> <a href="/nhs-search">Free NHS search</a> <a href="/prep-tools">GP brief from £4.99</a></div>`;
 const INDIVIDUAL_POP = `<aside class="kc-ind-pop" id="kc-ind-pop" aria-label="For individuals" hidden>
 <button type="button" class="kc-ind-x" aria-label="Close">${CLOSE}</button>
 <p class="kc-ind-k">For individuals</p>
 <p class="kc-ind-h">Got a GP appointment <em>coming up?</em></p>
-<p class="kc-ind-t">Search the NHS free, then get a one-page GP brief and letters so you are heard the first time.</p>
-<p class="kc-ind-p">£4.99 once, or £7.99 a month for the family</p>
-<a class="btn primary" href="/nhs-search">Start the free search</a>
-<a class="kc-ind-l" href="/prep-tools">See what you get &rarr;</a>
+<p class="kc-ind-t">Talk it through with a registered nurse (UK) in a 20-minute video call, and leave knowing what to say first and what to ask. Non-clinical, not medical advice.</p>
+<p class="kc-ind-p">£19 for 20 minutes. Pay securely, then pick a time.</p>
+<a class="btn primary" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener">Book a prep call</a>
+<a class="kc-ind-l" href="/nhs-search">Or start the free NHS search &rarr;</a>
 </aside>
 <style>
 .kc-ind-bar{background:#2D5A47;color:#FAF7F2;text-align:center;font-size:14.5px;padding:9px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center}
