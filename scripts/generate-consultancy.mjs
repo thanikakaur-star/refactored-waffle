@@ -24,7 +24,8 @@ const DISCLAIMER =
 
 const SERVICES = [
   ["workshop", "Corporate workshop and toolkit"],
-  ["retainer", "90-day complex absence retainer"],
+  ["start-small", "Start small: lunch and learn, pilot, call bundle or toolkit"],
+  ["retainer", "Ongoing staff support"],
   ["audit", "Health equity and pathway audit"],
   ["partner", "Partnership: community, charity or university"],
   ["licence", "Staff licence for the prep tools"],
@@ -313,7 +314,7 @@ fetch("/api/checklist/signup",{method:"POST",headers:{"Content-Type":"applicatio
 <p class="lead" style="margin-bottom:34px">Each service is non-clinical. We help people and teams understand and use the system. We do not diagnose or treat.</p></div>
 <div class="asym stagger">
 ${pillar("For HR &amp; people leads", "Corporate workshops &amp; workshop toolkit", "60-minute interactive workshops on Navigating the NHS, Neurodiversity and Right to Choose, and Managing Chronic Conditions at Work, with a workshop toolkit every attendee keeps: handouts and a manager one-pager.", ["60 minutes", "Remote or in person", "Workshop toolkit"], "Request syllabus", "workshop")}
-${pillar("For 50 to 500 staff", "Complex absence &amp; pathway retainer", "90 days or 6 months of non-clinical, one-to-one pathway navigation for employees who opt in after sick leave or while stuck in a referral backlog, with anonymised quarterly HR trend reports.", ["Employee opt-in", "Anonymised insights"], "Book a briefing", "retainer", true)}
+${pillar("For teams of any size", "Start small", "An online lunch and learn from &pound;395, a 3-month prep tools pilot for up to 25 staff for &pound;295, or a bundle of 10 confidential nurse prep calls for &pound;250. Easy to approve, quick to run.", ["From &pound;250", "Remote", "No health data needed"], "Ask about start small", "start-small", true)}
 ${pillar("For charities, ICBs &amp; health tech", "Health equity &amp; triage audits", "Patient experience and access reviews of triage flows, patient communications and outreach, including for South Asian and other underserved UK communities.", ["Pathway mapping", "Accessibility review", "Roadmap"], "Enquire on audits", "audit")}
 </div></div></section>
 
@@ -350,17 +351,17 @@ const MODULES = [
   ["Workplace adjustments and fit notes", "How fit notes work, what 'may be fit for work' means in practice, and how managers can agree adjustments."],
 ];
 const FAQS = [
-  ["Do you handle employees' health information?", "Workshops do not require any personal health information. For the retainer, employees opt in individually, and we do not share individual details with the employer. HR receives anonymised, aggregated themes only. We process data under UK GDPR and explain this in writing before any work starts."],
+  ["Do you handle employees' health information?", "Workshops do not require any personal health information. For one-to-one support and prep calls, employees opt in individually, and we never share individual details with the employer. We process data under UK GDPR and explain this in writing before any work starts."],
   ["Is this clinical advice?", "No. Kaur Care provides health navigation, policy literacy and communication support. We do not diagnose, treat or prescribe, and we do not replace a GP, occupational health or an employee assistance programme."],
   ["How does this fit with our EAP and occupational health?", "It complements them. An EAP supports wellbeing and occupational health advises on fitness for work. We help employees understand and use NHS routes, and help managers have clearer conversations."],
   ["How are workshops delivered?", "Remote, hybrid or in person anywhere in the UK. Content is adapted to England, and we note where Scotland, Wales and Northern Ireland differ."],
-  ["Who is it for?", "HR and wellbeing leads, line managers and employees. Workshops suit teams of any size. The retainer is designed for employers of roughly 50 to 500 staff."],
-  ["How is it priced?", "Every engagement is proposal-based. After a short discovery call we scope the format, group size and duration, and send a fixed-fee proposal."],
+  ["Who is it for?", "HR and wellbeing leads, line managers and employees. Workshops and the start small options suit teams of any size. Ongoing staff support suits employers with several people on long NHS waits."],
+  ["How is it priced?", "The start small options have fixed prices. Workshops start from &pound;1,500, and ongoing support is scoped as a fixed-fee proposal after a short discovery call."],
 ];
 const employers = page({
   path: "/employers",
   title: "For Employers | NHS Navigation Workshops & Absence Support | Kaur Pathways by Kaur Care",
-  description: "Corporate workshops and a 90-day complex absence retainer that help UK employees navigate NHS referrals, Right to Choose, Pharmacy First and GP communication.",
+  description: "Workshops, start small options from £250 and ongoing staff support that help UK employees navigate NHS referrals, Right to Choose, Pharmacy First and GP communication.",
   schema: {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -370,7 +371,7 @@ const employers = page({
 <section class="hero paper" style="min-height:0;padding:56px 0 44px"><div class="wrap">
 <span class="eyebrow">Kaur Pathways: for employers</span>
 <h1>Help your people use the NHS, so they are back at work sooner and better supported.</h1>
-<p class="lead">Practical workshops, a workshop toolkit and a pathway retainer for HR and people leaders. Non-clinical, structured and built around what employees and managers can actually do.</p>
+<p class="lead">Practical workshops, easy start small options and ongoing staff support for HR and people leaders. Non-clinical, structured and built around what employees and managers can actually do.</p>
 <p class="fine" style="margin-top:14px">Kaur Pathways is the workplace and advisory side of Kaur Care. For every workplace, every faith and none.</p>
 <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn primary" href="#book">Book a discovery call</a><a class="btn ghost" href="#syllabus">See the syllabus</a></div>
 </div></section>
@@ -397,15 +398,23 @@ const employers = page({
 <a class="btn primary sm" href="#book" data-book="workshop" style="margin-top:10px">Request a proposal</a></div>
 </div></div></section>
 
+<section class="paper" id="start-small"><div class="wrap">
+<p class="kicker">Start small</p><h2>Easy ways to <em>try it first</em></h2>
+<p class="lead" style="margin-bottom:24px">Fixed prices, quick to approve and no personal health information needed from you.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px"><article class="card"><span class="kicker">From &pound;395</span><h3 style="margin:6px 0 8px">Lunch and learn</h3><p style="margin:0">A 30 to 45 minute online session on using the NHS well: Pharmacy First, referral rights and talking clearly to a GP.</p></article><article class="card alt"><span class="kicker">From &pound;495</span><h3 style="margin:6px 0 8px">Awareness-day session</h3><p style="margin:0">A themed talk for Women's Health, Menopause Month, Men's Health Week or Carers Week.</p></article><article class="card"><span class="kicker">10 calls for &pound;250</span><h3 style="margin:6px 0 8px">Staff prep call bundle</h3><p style="margin:0">Confidential 20-minute calls with a registered nurse (UK) for staff who want help preparing for an appointment.</p></article><article class="card alt"><span class="kicker">&pound;295 for 3 months</span><h3 style="margin:6px 0 8px">Prep tools pilot</h3><p style="margin:0">Access to the Kaur Care prep tools for up to 25 staff. Larger teams on request, or &pound;500 for up to 50.</p></article><article class="card"><span class="kicker">&pound;195</span><h3 style="margin:6px 0 8px">Manager toolkit</h3><p style="margin:0">A digital pack for line managers: how fit notes work, what to say, NHS routes and a one-page guide.</p></article><article class="card alt"><span class="kicker">From &pound;750</span><h3 style="margin:6px 0 8px">Recorded workshop</h3><p style="margin:0">Our workshop on video for your intranet, for a year, so new starters and shift workers can watch any time.</p></article></div>
+<p style="margin-top:26px"><a class="btn primary" href="#book" data-book="start-small">Book a start small option</a></p>
+<p class="fine">Prices exclude VAT where it applies. Non-clinical navigation and communication support only.</p>
+</div></section>
+
 <section><div class="wrap">
 <p class="kicker">Engagement tiers</p><h2>Choose the level of support</h2>
 <p class="lead" style="margin-bottom:24px">Every engagement is scoped and priced as a proposal after a short discovery call, so it matches your headcount, format and goals.</p>
 <div class="tablewrap"><table>
-<tr><th></th><th>Corporate workshop + workshop toolkit</th><th>Complex absence &amp; pathway retainer</th></tr>
-<tr><td><strong>Best for</strong></td><td>HR and people teams who want every manager and employee to understand NHS routes</td><td>Mid-sized employers (50 to 500 staff) managing long-term waiting-list absence</td></tr>
-<tr><td><strong>Format</strong></td><td>60-minute interactive workshop for HR and employees</td><td>Non-clinical, one-to-one pathway navigation for employees who opt in</td></tr>
-<tr><td><strong>Duration</strong></td><td>One session</td><td>90 days or 6 months</td></tr>
-<tr><td><strong>Includes</strong></td><td>Workshop toolkit every attendee keeps: handouts and a manager one-pager, plus links to Kaur Care's NHS search and guides</td><td>Employee pathway mapping and follow-up, plus anonymised quarterly HR trend reports</td></tr>
+<tr><th></th><th>Corporate workshop + workshop toolkit</th><th>Ongoing staff support</th></tr>
+<tr><td><strong>Best for</strong></td><td>HR and people teams who want every manager and employee to understand NHS routes</td><td>Employers with staff on long NHS waits or long-term absence</td></tr>
+<tr><td><strong>Format</strong></td><td>60-minute interactive workshop for HR and employees</td><td>Non-clinical, one-to-one pathway support for employees who opt in</td></tr>
+<tr><td><strong>Duration</strong></td><td>One session</td><td>Flexible, agreed with you</td></tr>
+<tr><td><strong>Includes</strong></td><td>Workshop toolkit every attendee keeps: handouts and a manager one-pager, plus links to Kaur Care's NHS search and guides</td><td>Pathway mapping and follow-up for each employee who opts in</td></tr>
 <tr><td><strong>Privacy</strong></td><td>No personal health information needed</td><td>Opt-in only. Individual details are never shared with the employer</td></tr>
 <tr><td><strong>Pricing</strong></td><td>Proposal-based, from &pound;1,500</td><td>Proposal-based</td></tr>
 <tr><td></td><td><a class="btn primary sm" href="#book" data-book="workshop">Request a workshop proposal</a></td><td><a class="btn primary sm" href="#book" data-book="retainer">Book a briefing</a></td></tr>

@@ -1,7 +1,7 @@
 // Validation and email rendering for consultancy enquiries (workshops, audits, discovery calls).
 // Pure functions so they are easy to test. Never logs or stores the enquirer's details.
 
-export const ENQUIRY_SERVICES = ["workshop", "retainer", "audit", "partner", "other"] as const;
+export const ENQUIRY_SERVICES = ["workshop", "start-small", "retainer", "audit", "partner", "other"] as const;
 export type EnquiryService = (typeof ENQUIRY_SERVICES)[number];
 
 export interface Enquiry {
@@ -64,7 +64,8 @@ export function parseEnquiry(body: unknown): ParsedEnquiry {
 
 const SERVICE_LABEL: Record<EnquiryService, string> = {
   workshop: "Corporate workshop and toolkit",
-  retainer: "90-day complex absence retainer",
+  "start-small": "Start small (lunch and learn, pilot, call bundle or toolkit)",
+  retainer: "Ongoing staff support",
   audit: "Health equity and pathway audit",
   partner: "Partnership (community, charity or university)",
   other: "Something else",
