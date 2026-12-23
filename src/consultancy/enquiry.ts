@@ -66,7 +66,7 @@ const SERVICE_LABEL: Record<EnquiryService, string> = {
   workshop: "Corporate workshop and toolkit",
   retainer: "90-day complex absence retainer",
   audit: "Health equity and pathway audit",
-  partner: "Benefits broker partnership",
+  partner: "Partnership (community, charity or university)",
   other: "Something else",
 };
 

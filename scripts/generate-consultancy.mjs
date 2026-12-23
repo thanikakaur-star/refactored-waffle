@@ -26,7 +26,7 @@ const SERVICES = [
   ["workshop", "Corporate workshop and toolkit"],
   ["retainer", "90-day complex absence retainer"],
   ["audit", "Health equity and pathway audit"],
-  ["partner", "Partnership: community, charity, university or broker"],
+  ["partner", "Partnership: community, charity or university"],
   ["licence", "Staff licence for the prep tools"],
   ["prep-call", "One-to-one appointment prep call (£19)"],
   ["other", "Something else"],
@@ -411,13 +411,6 @@ const employers = page({
 <tr><td></td><td><a class="btn primary sm" href="#book" data-book="workshop">Request a workshop proposal</a></td><td><a class="btn primary sm" href="#book" data-book="retainer">Book a briefing</a></td></tr>
 </table></div>
 <p class="fine">Looking for patient pathway or health equity audits for a charity, ICB or health technology team? See <a href="/advisory">Advisory &amp; audits</a>.</p>
-</div></section>
-
-<section style="background:var(--surface)"><div class="wrap split">
-<div><p class="kicker">Benefits broker partnerships</p><h2>Add NHS navigation to your client offer</h2></div>
-<div><p>Employee benefits brokers can offer their clients NHS navigation in two ways: as a co-branded bolt-on delivered by Kaur Care, or as a referral partnership.</p>
-<ul><li><strong>15% referral commission</strong> on fees from clients you introduce, with terms agreed in writing before any introduction</li><li><strong>Co-branded rollout</strong> of workshops and toolkits under your client programme</li><li><strong>Clear scope</strong>: non-clinical navigation, policy literacy and communication support only</li></ul>
-<a class="btn primary" href="#book" data-book="partner">Discuss a partnership</a></div>
 </div></section>
 
 <section><div class="wrap" style="max-width:820px">
