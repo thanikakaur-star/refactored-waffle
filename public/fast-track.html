@@ -13,13 +13,13 @@
   <meta name="apple-mobile-web-app-title" content="Kaur Care" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-  <title>Kaur Care | Skip the Queue for NHS &amp; Private Care</title>
+  <title>Free NHS Search: Find the Right Care Near You | Kaur Care</title>
   <meta name="description" content="Kaur Care matches your condition and postcode to same-day NHS Pharmacy First, NHS Right to Choose options, women's health pathways and local wellness support. Appointment navigation, not medical advice." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://kaurcare.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kaur Care" />
-  <meta property="og:title" content="Kaur Care | Skip the Queue for NHS &amp; Private Care" />
+  <meta property="og:title" content="Free NHS Search: Find the Right Care Near You | Kaur Care" />
   <meta property="og:description" content="Find your fastest route to care: same-day NHS Pharmacy First, Right to Choose options and women's health pathways, matched to your postcode. Navigation, not medical advice." />
   <meta property="og:url" content="https://kaurcare.com/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -35,7 +35,7 @@
         "name": "Kaur Care",
         "url": "https://kaurcare.com/",
         "logo": "https://kaurcare.com/icons/icon-512.png",
-        "description": "Kaur Care helps people in England navigate NHS care faster: same-day Pharmacy First, Right to Choose options and a 1-page GP brief. A navigation tool, not medical advice."
+        "description": "Kaur Care helps people in England find their way around NHS care: same-day Pharmacy First, Right to Choose options and a 1-page GP brief. A navigation tool, not medical advice."
       },
       {
         "@type": "WebSite",
@@ -200,7 +200,7 @@
       <!-- Left: copy -->
       <div>
         <p class="eyebrow mb-3">Your health, your voice</p>
-        <h1 class="font-display text-4xl md:text-5xl font-semibold text-sage leading-[1.05] mb-5">Skip the 8 AM GP phone queue and long waiting lists.</h1>
+        <h1 class="font-display text-4xl md:text-5xl font-semibold text-sage leading-[1.05] mb-5">Not sure where to go? Find the right NHS door.</h1>
         <p class="text-slate-soft text-lg mb-6 max-w-xl">Check same-day NHS pharmacy care, clinic and screening options, and build a clear 1-page GP brief in seconds. Made simple for parents, women, men and every adult.</p>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-muted mb-7">
           <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> Free NHS guidance</span>
@@ -387,6 +387,7 @@
             <div class="absolute bottom-3 inset-x-0 text-center text-xs font-semibold text-sage">&#128274; Unlocks with a pass</div>
           </div>
         </div>
+        <p class="mb-5"><button type="button" onclick="openPreview()" class="px-5 py-3 rounded-xl border border-sage text-sage font-semibold text-sm hover:bg-sage/5">Try the free preview first</button></p>
         <input id="unlock-email" type="email" placeholder="Your email (for your receipt)" class="u-email w-full max-w-xs mx-auto block px-4 py-2.5 rounded-xl border border-[#d8d0c4] text-sm mb-3 focus:outline-none focus:border-sage" />
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
           <button type="button" data-plan="one_off" class="unlock-btn px-5 py-3 rounded-xl bg-sage text-white font-semibold text-sm hover:bg-sage-dark">Unlock both tools for £4.99, once</button>
@@ -438,7 +439,7 @@
         </div>
         <div class="card p-6">
           <h3 class="font-display text-xl font-semibold mb-1">Tool A: Referral letters</h3>
-          <p class="text-sm text-slate-soft mb-3">Choose a letter type. Each one is written to be clear, polite and hard to brush off, with a deadline and a request to record any refusal in your notes.</p>
+          <p class="text-sm text-slate-soft mb-3">Choose a letter type. Each one is written to be clear, polite and easy to act on, with a deadline and a request to record any refusal in your notes.</p>
           <div id="l-mode" class="seg mb-4" style="grid-template-columns:repeat(2,1fr)">
             <button type="button" class="seg-btn active" data-mode="rtc" onclick="setLetterMode('rtc')">Right to Choose</button>
             <button type="button" class="seg-btn" data-mode="ref" onclick="setLetterMode('ref')">Referral or second opinion</button>
@@ -483,7 +484,7 @@
           <div id="l-out" class="hidden mt-4"></div>
         </div>
 
-        <div class="card p-6">
+        <div class="card p-6" id="brief-tool" style="scroll-margin-top:140px">
           <h3 class="font-display text-xl font-semibold mb-1">Tool B: 1-page GP / appointment brief</h3>
           <p class="text-sm text-slate-soft mb-4">Answer what you can. The brief builds what to say in your first 2 minutes with the GP, a clear one-page summary in SBAR order with your ideas, concerns and expectations, questions to ask and a "before you leave" checklist. Works for you, a child or someone you care for.</p>
           <div class="grid sm:grid-cols-3 gap-3 mb-3">
@@ -592,7 +593,7 @@
         </div>
         <div class="card p-6">
           <h3 class="font-display text-lg font-semibold text-sage mb-2">Right to Choose &amp; scans</h3>
-          <p class="text-sm text-slate-soft mb-3">Your legal right to a shorter NHS wait with a provider of your choice.</p>
+          <p class="text-sm text-slate-soft mb-3">In England, you can usually choose the hospital or service your GP refers you to.</p>
           <p class="text-xs text-slate-muted">Dermatology, ENT, physio and MSK, MRI and ultrasound, ADHD and autism assessment.</p>
         </div>
         <div class="card p-6">
@@ -1200,9 +1201,40 @@
       <div class="restore-slot mb-8"></div>
       <p class="eyebrow mb-2">Prep tools</p>
       <h2 class="font-display text-3xl md:text-4xl font-semibold text-sage mb-3">Be heard in a 10-minute appointment</h2>
-      <p class="text-slate-soft mb-6 max-w-2xl mx-auto">Answer a few questions and get a one-page brief that makes your first 2 minutes with the GP count, plus referral letters that are clear, polite and hard to brush off. From <strong>£4.99, once</strong>.</p>
+      <p class="text-slate-soft mb-6 max-w-2xl mx-auto">Answer a few questions and see what to say in your first 2 minutes with the GP. The preview is free. The full one-page brief and referral letters are <strong>£4.99, once</strong>.</p>
       <p class="review-slot hidden text-xs font-semibold text-sage mb-4" role="note"></p>
-      <p class="mb-8"><a href="#plans" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'});return false;" class="inline-block px-6 py-3.5 rounded-2xl bg-sage text-white font-semibold hover:bg-sage-dark">See the plans</a></p>
+      <!-- Free preview: shows "My first 2 minutes" from the visitor's own answers before any payment -->
+      <div id="preview" class="card p-5 md:p-7 text-left mb-10" style="scroll-margin-top:140px">
+        <p class="text-terracotta mb-1 eyebrow-label">Free preview</p>
+        <h3 class="font-display text-2xl font-semibold text-sage mb-1">See your first 2 minutes</h3>
+        <p class="text-sm text-slate-soft mb-4">Only the main concern is needed. What you type here stays on your device.</p>
+        <form id="preview-form" novalidate>
+          <label for="pv-for" class="text-sm font-semibold block mb-1">Who is it for?</label>
+          <select id="pv-for" class="w-full px-4 py-3 border border-sand text-base bg-white mb-3"><option value="me">Me</option><option value="child">My child</option><option value="other">Someone I care for</option></select>
+          <label for="pv-condition" class="text-sm font-semibold block mb-1">What is the main concern?</label>
+          <input id="pv-condition" maxlength="120" autocomplete="off" placeholder="e.g. heavy periods, migraines, earache" aria-describedby="pv-error" class="w-full px-4 py-3 border border-sand text-base bg-white" />
+          <p id="pv-error" role="alert" class="text-sm font-semibold text-[#8a4b32] mt-1 mb-3"></p>
+          <label for="pv-duration" class="text-sm font-semibold block mb-1">How long has it been going on?</label>
+          <input id="pv-duration" maxlength="60" autocomplete="off" placeholder="e.g. 6 months" class="w-full px-4 py-3 border border-sand text-base bg-white mb-3" />
+          <fieldset class="mb-3"><legend class="text-sm font-semibold mb-1">What does it affect?</legend>
+            <div id="pv-impact" class="flex flex-wrap gap-2"><label class="pill"><input type="checkbox" value="sleep" class="mr-1.5">Sleep</label><label class="pill"><input type="checkbox" value="work or school" class="mr-1.5">Work / school</label><label class="pill"><input type="checkbox" value="energy" class="mr-1.5">Energy</label><label class="pill"><input type="checkbox" value="mood" class="mr-1.5">Mood</label><label class="pill"><input type="checkbox" value="relationships" class="mr-1.5">Relationships</label><label class="pill"><input type="checkbox" value="exercise and daily tasks" class="mr-1.5">Daily tasks</label></div></fieldset>
+          <label for="pv-worry" class="text-sm font-semibold block mb-1">What worries you most?</label>
+          <input id="pv-worry" maxlength="160" autocomplete="off" placeholder="e.g. that it is not getting better" class="w-full px-4 py-3 border border-sand text-base bg-white mb-3" />
+          <label for="pv-ask" class="text-sm font-semibold block mb-1">What are you hoping for?</label>
+          <input id="pv-ask" maxlength="160" autocomplete="off" placeholder="e.g. to understand what is causing it" class="w-full px-4 py-3 border border-sand text-base bg-white mb-4" />
+          <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-sage text-white font-semibold hover:bg-sage-dark">Show my first 2 minutes</button>
+        </form>
+        <p class="text-xs text-slate-muted mt-3">This helps you prepare. It is not medical advice. For urgent help use NHS 111. In an emergency, call 999.</p>
+        <div id="preview-out" class="hidden mt-6" style="scroll-margin-top:140px;outline:none" tabindex="-1" aria-live="polite" data-unlock-scope>
+          <div class="rounded-xl bg-[#EDF3EF] p-4 mb-4"><p class="text-sage mb-1 eyebrow-label">My first 2 minutes</p><p id="preview-text" class="text-base text-slate italic"></p></div>
+          <p class="font-semibold mb-1">Get the full page for £4.99, once</p>
+          <ul class="text-sm text-slate-soft space-y-1.5 mb-4"><li>&#10003; Your story in the order clinicians use</li><li>&#10003; Suggested questions, and a "before you leave" checklist</li><li>&#10003; A PDF to print, and a version to paste into eConsult</li><li>&#10003; Both referral letter builders</li></ul>
+          <button type="button" data-plan="one_off" class="unlock-btn w-full sm:w-auto px-6 py-3.5 rounded-xl bg-sage text-white font-semibold hover:bg-sage-dark">Get my full brief, £4.99</button>
+          <p class="u-msg text-sm text-slate-muted mt-3"></p>
+          <p class="u-detail hidden text-[11px] text-slate-muted/80 mt-1 font-mono break-words"></p>
+          <p class="text-xs text-slate-muted mt-2">Pay once. No account. Your answers are carried over, so you do not type them again. By paying you agree to our <a href="/terms" class="underline text-sage">terms</a> and <a href="/privacy" class="underline text-sage">privacy page</a>.</p>
+        </div>
+      </div>
       <div class="grid sm:grid-cols-3 gap-4 text-left mb-10">
         <div class="card p-5"><p class="text-terracotta mb-1 eyebrow-label">Step 1</p><p class="font-semibold mb-1">Tell us what is happening</p><p class="text-sm text-slate-soft">A few plain questions about your symptoms, what you have tried and what you hope for.</p></div>
         <div class="card p-5"><p class="text-terracotta mb-1 eyebrow-label">Step 2</p><p class="font-semibold mb-1">Get your brief and letters</p><p class="text-sm text-slate-soft">Built in the order clinicians use, with questions picked for your concern.</p></div>
@@ -1302,8 +1334,8 @@
         <div class="card p-5 mb-8">
           <h4 class="font-semibold text-center mb-3">Free vs the prep tools</h4>
           <div class="grid sm:grid-cols-2 gap-4 text-sm">
-            <div><p class="font-semibold text-sage mb-1">Always free</p><ul class="list-disc pl-5 text-slate-soft space-y-1"><li>Find your NHS options by postcode</li><li>Health topics, guides and the Journal</li><li>The Prep playbook and SBAR guide</li><li>Private care costs and second-opinion guide</li></ul></div>
-            <div><p class="font-semibold text-terracotta mb-1">With a pass</p><ul class="list-disc pl-5 text-slate-soft space-y-1"><li>The 1-page brief builder, with your first-2-minutes script and suggested questions</li><li>Referral and Right to Choose letter builders</li><li>eConsult and NHS App versions, and a printable page</li><li>Download as a polished PDF</li><li>The 5-day symptom and flare log</li></ul></div>
+            <div><p class="font-semibold text-sage mb-1">Always free</p><ul class="list-disc pl-5 text-slate-soft space-y-1"><li>Find your NHS options by postcode</li><li>Health topics, guides and the Journal</li><li>The Prep playbook and SBAR guide</li><li>Private care costs and second-opinion guide</li><li>A preview of your first 2 minutes</li></ul></div>
+            <div><p class="font-semibold text-terracotta mb-1">With a pass</p><ul class="list-disc pl-5 text-slate-soft space-y-1"><li>The full 1-page brief, with suggested questions and a checklist</li><li>Referral and Right to Choose letter builders</li><li>eConsult and NHS App versions, and a printable page</li><li>Download as a polished PDF</li><li>The 5-day symptom and flare log</li></ul></div>
           </div>
         </div>
       </div>
@@ -1817,8 +1849,34 @@
       if (p.letterCondition === 'Second opinion'){ if (typeof setLetterMode === 'function') setLetterMode('ref'); if ($('l-reftype')) $('l-reftype').value = 'second'; }
       else if (p.letterCondition && $('l-condition')) $('l-condition').value = p.letterCondition;
       if (p.letterCondition && /adhd|autis/i.test(p.letterCondition) && $('l-adhd')) $('l-adhd').checked = true;
+      if (p.who && $('b-for')) $('b-for').value = p.who;
+      if (p.duration && $('b-duration')) $('b-duration').value = p.duration;
+      if (p.chips) document.querySelectorAll('#b-impact-chips input').forEach(function(x){ x.checked = p.chips.indexOf(x.value) > -1; });
       savePending(null);
+      // Open the filled-in form rather than building the page: severity still shows its default until they set it.
+      if (p.fromPreview) state.finishBrief = true;
     }
+    // Free preview on /prep-tools. Runs in the browser. Answers wait in sessionStorage so the
+    // full brief is already filled in after payment. They are never added to the checkout request.
+    function openPreview(){
+      showPage('prep-tools', true);
+      setTimeout(function(){ var b = $('preview'); if (b) b.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80);
+    }
+    function showPreview(e){
+      if (e) e.preventDefault();
+      var val = function(id){ return ($(id).value || '').trim(); };
+      var m = { who: $('pv-for').value, concern: val('pv-condition'), duration: val('pv-duration'), worry: val('pv-worry'), ask: val('pv-ask'), ideas: '',
+        chips: Array.prototype.slice.call(document.querySelectorAll('#pv-impact input:checked')).map(function(x){ return x.value; }) };
+      $('pv-error').textContent = m.concern ? '' : 'Please add the main concern, in a few words.';
+      $('pv-condition').setAttribute('aria-invalid', m.concern ? 'false' : 'true');
+      if (!m.concern){ $('preview-out').classList.add('hidden'); $('pv-condition').focus(); return; }
+      $('preview-text').textContent = '\u201C' + openerText(m) + '\u201D';
+      savePending({ fromPreview: true, who: m.who, condition: m.concern, duration: m.duration, chips: m.chips, worry: m.worry, ask: m.ask });
+      var out = $('preview-out'); out.classList.remove('hidden');
+      try { out.focus({ preventScroll:true }); } catch(x){}
+      out.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+    if ($('preview-form')) $('preview-form').addEventListener('submit', showPreview);
     function flash(text){
       var t = document.getElementById('toast');
       if (!t){ t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role','status'); t.className = 'fixed left-1/2 -translate-x-1/2 bottom-6 z-[60] max-w-[90%] text-center px-4 py-2.5 rounded-xl bg-sage text-white text-sm font-medium shadow-lg transition-opacity duration-300'; document.body.appendChild(t); }
@@ -2003,6 +2061,7 @@
       $('tools-locked').classList.toggle('hidden', on);
       $('tools-partner').classList.toggle('hidden', !(on && viaPartner));
       var ob = $('owned-bar'); if (ob) ob.classList.toggle('hidden', !on);
+      var pv = $('preview'); if (pv) pv.classList.toggle('hidden', on);
       document.querySelectorAll('.restore-slot').forEach(function(s){ s.classList.toggle('hidden', on); });
       if (on) initProfile();
       if (on) applyPending();
@@ -2012,7 +2071,7 @@
       var r = $('results');
       if (!r.classList.contains('kc-shown')){ r.classList.add('kc-shown', 'kc-tools-only'); }
       showPage('home', true);
-      setTimeout(function(){ var t = $('prep-tools-block'); if (t) t.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80);
+      setTimeout(function(){ var t = $(state.finishBrief ? 'brief-tool' : 'prep-tools-block'); if (t) t.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80);
     }
     async function checkUnlock(){
       var params = new URLSearchParams(location.search);
@@ -2055,7 +2114,7 @@
             if (justPaid){
               var um0 = $('unlock-msg'); if (um0) um0.textContent = 'Unlocked. Thank you.';
               openTools();
-              flash('Payment confirmed. Your prep tools are unlocked.');
+              flash(state.finishBrief ? 'Payment confirmed. Your answers are filled in. Finish the rest, then tap Build my brief.' : 'Payment confirmed. Your prep tools are unlocked.');
               try { history.replaceState({ kc:'home' }, '', '/'); } catch(e){}
             }
             return;
@@ -2618,7 +2677,7 @@
 
     // ---- Multi-page router: each nav item is its own page with a real URL ----
     var KC_PATHS = { '/nhs-search':'home', '/':'home', '/how-it-works':'home', '/whats-covered':'home', '/health-topics':'health-topics', '/babies-pregnancy-menopause':'health-topics', '/eczema-skin':'health-topics', '/uk-nations':'uk-nations', '/private-care':'private-care', '/prep-playbook':'prep-playbook', '/wellness':'wellness', '/prep-tools':'prep-tools', '/partners':'partners', '/faqs':'faqs', '/tools/pharmacy-first':'home', '/tools/right-to-choose':'prep-tools', '/tools/sbar':'prep-tools' };
-    var KC_TITLES = { 'home':'Kaur Care | Skip the Queue for NHS & Private Care', 'how-it-works':'How it works | Kaur Care', 'whats-covered':"What's covered | Kaur Care", 'health-topics':'Health topics | Kaur Care', 'uk-nations':'Care across the UK | Kaur Care', 'private-care':'Private care costs and second opinions | Kaur Care', 'prep-playbook':'Appointment prep playbook | Kaur Care', 'wellness':'Holistic wellness | Kaur Care', 'prep-tools':'Appointment prep tools | Kaur Care', 'partners':'For partners | Kaur Care', 'faqs':'FAQs | Kaur Care' };
+    var KC_TITLES = { 'home':'Free NHS Search: Find the Right Care Near You | Kaur Care', 'how-it-works':'How it works | Kaur Care', 'whats-covered':"What's covered | Kaur Care", 'health-topics':'Health topics | Kaur Care', 'uk-nations':'Care across the UK | Kaur Care', 'private-care':'Private care costs and second opinions | Kaur Care', 'prep-playbook':'Appointment prep playbook | Kaur Care', 'wellness':'Holistic wellness | Kaur Care', 'prep-tools':'Appointment prep tools | Kaur Care', 'partners':'For partners | Kaur Care', 'faqs':'FAQs | Kaur Care' };
     var KC_ANCHOR = { 'find':'home', 'how':'home', 'covered':'home', 'health-topics':'health-topics', 'uk-nations':'uk-nations', 'private-care':'private-care', 'prep-playbook':'prep-playbook', 'holistic':'wellness', 'pricing':'prep-tools', 'free':'prep-tools', 'faq':'faqs', 'white-label':'partners' };
     function kcPathFor(slug){ for (var k in KC_PATHS){ if (KC_PATHS[k] === slug) return k; } return '/'; }
     function kcCurrent(){ var p = (location.pathname || '/').replace(/\/+$/,'') || '/'; return KC_PATHS[p] || 'home'; }

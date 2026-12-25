@@ -238,14 +238,14 @@ const home = page({
 <span class="eyebrow">For you and your family</span>
 <h1>Get heard at your <em>next appointment.</em></h1>
 <p class="lead">Kaur Care makes the NHS easy to understand. Find the right care near you, prepare what to say in your first 2 minutes, and talk it through with a registered nurse (UK).</p>
-<div class="btns"><a class="btn primary" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener">Book a prep call, £19</a><a class="btn ghost" href="/nhs-search">Start the free NHS search ${"&rarr;"}</a></div>
+<div class="btns"><a class="btn primary" href="/nhs-search">Start the free NHS search ${"&rarr;"}</a><a class="btn ghost" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener">Book a prep call, £19</a></div>
 <p style="margin:-10px 0 22px;font-size:15px">Not sure? Email <a href="mailto:admin@kaurcare.com?subject=Kaur%20Care%20question" style="font-weight:700">admin@kaurcare.com</a>, we reply within two working days.</p>
 <ul class="trust"><li>Registered nurse (UK)</li><li>LSE MSc Global Health Policy</li><li>Navigation help, not medical advice</li></ul>
 </div>
 <div class="reveal" style="display:grid;gap:14px">
 <a class="card" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="kicker">£19 · 20 minutes</span><h3 style="margin:6px 0">Appointment prep call</h3><p style="margin:0">A video call with a registered nurse (UK). Plan what to say first, what you are hoping for and what to ask. Pay, then pick a time.</p></a>
 <a class="card alt" href="/nhs-search" style="display:block;text-decoration:none;color:inherit"><span class="kicker">Free</span><h3 style="margin:6px 0">NHS search</h3><p style="margin:0">Type what is wrong and your postcode to see your NHS options nearby, including same-day pharmacy help.</p></a>
-<a class="card" href="/prep-tools" style="display:block;text-decoration:none;color:inherit"><span class="kicker">From £4.99</span><h3 style="margin:6px 0">GP brief and letters</h3><p style="margin:0">A one-page brief for your appointment, plus Right to Choose and second opinion letters. Family &amp; Women's Health Pass £7.99 a month.</p></a>
+<a class="card" href="/prep-tools" style="display:block;text-decoration:none;color:inherit"><span class="kicker">From £4.99</span><h3 style="margin:6px 0">GP brief and letters</h3><p style="margin:0">See what to say in your first 2 minutes, free. Then get the full one-page brief, plus Right to Choose and second opinion letters. Family &amp; Women's Health Pass £7.99 a month.</p></a>
 </div>
 </div></div></section>
 <div class="kint"></div>

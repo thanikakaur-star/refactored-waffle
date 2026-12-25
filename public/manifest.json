@@ -1,7 +1,7 @@
 {
   "name": "Kaur Care",
   "short_name": "Kaur Care",
-  "description": "Skip the 8 AM GP queue. Check same-day NHS pharmacy care, Right to Choose options and build a 1-page GP brief.",
+  "description": "Find the right NHS door. Check same-day NHS pharmacy care, Right to Choose options and build a 1-page GP brief.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

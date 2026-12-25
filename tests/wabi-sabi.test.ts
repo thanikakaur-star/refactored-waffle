@@ -38,3 +38,18 @@ describe("Patient search results", () => {
     expect(html).not.toContain("commissioning data");
   });
 });
+
+describe("Free preview of the GP brief", () => {
+  const html = readFileSync(join(pub, "fast-track.html"), "utf8");
+
+  it("offers the preview with a way to pay", () => {
+    expect(html).toContain('id="preview-form"');
+    expect(html).toMatch(/id="preview-out"[\s\S]*?data-plan="one_off"/);
+  });
+
+  it("never adds typed health answers to the checkout request", () => {
+    const body = html.match(/\/api\/fast-track\/checkout'[\s\S]*?JSON\.stringify\(\{([^}]*)\}\)/)?.[1] ?? "";
+    expect(body).toContain("plan: plan");
+    expect(body).not.toMatch(/pv-|preview|worry|loadPending/);
+  });
+});
