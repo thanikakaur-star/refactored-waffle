@@ -362,7 +362,7 @@ const FAQS = [
   ["How does this fit with our EAP and occupational health?", "It complements them. An EAP supports wellbeing and occupational health advises on fitness for work. We help employees understand and use NHS routes, and help managers have clearer conversations."],
   ["How are workshops delivered?", "Remote, hybrid or in person anywhere in the UK. Content is adapted to England, and we note where Scotland, Wales and Northern Ireland differ."],
   ["Who is it for?", "HR and wellbeing leads, line managers and employees. Workshops and the start small options suit teams of any size. Ongoing staff support suits employers with several people on long NHS waits."],
-  ["How is it priced?", "The start small options have fixed prices. Workshops start from &pound;1,500, and ongoing support is scoped as a fixed-fee proposal after a short discovery call."],
+  ["How is it priced?", "The start small options have fixed prices. Workshops start from £1,500, and ongoing support is scoped as a fixed-fee proposal after a short discovery call."],
 ];
 const employers = page({
   path: "/employers",
