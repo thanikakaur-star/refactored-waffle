@@ -101,6 +101,7 @@
     html[data-kc="home"] #results.kc-shown { display: block; }
     /* After buying (or opening your tools) without a search: show only the prep tools, not empty result panels. */
     #results.kc-tools-only > :not(.kc-prep) { display: none; }
+    html.kc-abroad [data-ukonly] { display: none !important; }
     #results.kc-intl > :not(.kc-prep) { display: none; }
     html[data-kc="how-it-works"] .kc-page[data-page="how-it-works"],
     html[data-kc="whats-covered"] .kc-page[data-page="whats-covered"],
@@ -154,7 +155,7 @@
     <div class="kc-sub" aria-label="NHS tools">
       <div class="kc-subin">
         <a href="/" class="kc-back">&larr; Kaur Care home</a>
-        <span class="kc-subl eyebrow-label">NHS tools</span>
+        <span class="kc-subl eyebrow-label" data-local="tools">NHS tools</span>
         <a href="/how-it-works" class="nav-link">How it works</a>
         <a href="/health-topics" data-nav="health-topics" class="nav-link">Health topics</a>
         <a href="/prep-tools" data-nav="prep-tools" class="nav-link kc-hl">Prep tools</a>
@@ -175,7 +176,7 @@
       <a href="/insights">Insights</a>
       <a href="/about">About</a>
       <a href="/employers#book">Book a Discovery Call</a>
-      <span class="kc-mlbl eyebrow-label">NHS tools</span>
+      <span class="kc-mlbl eyebrow-label" data-local="tools">NHS tools</span>
       <a href="/how-it-works" class="nav-link">How it works</a>
       <a href="/health-topics" data-nav="health-topics" class="nav-link">Health topics</a>
       <a href="/prep-tools" data-nav="prep-tools" class="nav-link">Prep tools</a>
@@ -201,12 +202,12 @@
       <!-- Left: copy -->
       <div>
         <p class="eyebrow mb-3">Your health, your voice</p>
-        <h1 class="font-display text-4xl md:text-5xl font-semibold text-sage leading-[1.05] mb-5">Not sure where to go? Find the right NHS door.</h1>
-        <p class="text-slate-soft text-lg mb-6 max-w-xl">Check same-day NHS pharmacy care, clinic and screening options, and build a clear 1-page GP brief in seconds. Made simple for parents, women, men and every adult.</p>
+        <h1 class="font-display text-4xl md:text-5xl font-semibold text-sage leading-[1.05] mb-5"><span data-local="hero">Not sure where to go? Find the right NHS door.</span></h1>
+        <p class="text-slate-soft text-lg mb-6 max-w-xl"><span data-local="heroSub">Check same-day NHS pharmacy care, clinic and screening options, and build a clear 1-page GP brief in seconds. Made simple for parents, women, men and every adult.</span></p>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-muted mb-7">
-          <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> Free NHS guidance</span>
+          <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> <span data-local="free">Free NHS guidance</span></span>
           <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> No sign-up to search</span>
-          <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> Built on NHS data</span>
+          <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> <span data-local="data">Built on NHS data</span></span>
         </div>
         <p class="text-sm text-slate-muted mb-6">The search is free. <a href="/prep-tools" class="text-sage font-semibold underline">Prep tools from £4.99</a> help you walk in prepared.</p>
         <div>
@@ -264,9 +265,9 @@
   <!-- Trust strip -->
   <div data-page="home" class="kc-page site-section border-y border-sand bg-white/60">
     <div class="max-w-6xl mx-auto px-5 py-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-sm text-slate-soft">
-      <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> Links to official NHS services</span>
+      <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> <span data-local="links">Links to official NHS services</span></span>
       <span class="hidden sm:inline" style="color:#cdbfad">·</span>
-      <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> Free NHS search</span>
+      <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> <span data-local="search">Free NHS search</span></span>
       <span class="hidden sm:inline" style="color:#cdbfad">·</span>
       <span class="flex items-center gap-1.5"><span class="text-sage">✓</span> No sign-up</span>
       <span class="hidden sm:inline" style="color:#cdbfad">·</span>
@@ -278,7 +279,7 @@
   <section id="sample-brief" data-page="home" class="kc-page site-section">
     <div class="max-w-5xl mx-auto px-5 pt-14 pb-4">
       <p class="eyebrow mb-2 text-center">See what you get</p>
-      <h2 class="font-display text-3xl font-semibold text-sage text-center mb-3">One page. Everything the GP needs.</h2>
+      <h2 class="font-display text-3xl font-semibold text-sage text-center mb-3"><span data-local="sample">One page. Everything the GP needs.</span></h2>
       <p class="text-slate-soft text-center max-w-2xl mx-auto mb-9">Here's an example of a 1-page brief. It's a made-up example to show the format, not a real patient. Yours is built from what you type, on your own device.</p>
       <div class="grid md:grid-cols-2 gap-6 items-start">
         <div class="space-y-4">
@@ -300,7 +301,7 @@
         </div>
         <div class="card p-6 md:p-7 relative" style="background:#fff;box-shadow:0 14px 40px rgba(45,90,71,.12)">
           <span class="absolute -top-3 right-5 px-3 py-1 rounded-full bg-terracotta text-white eyebrow-label">Example only</span>
-          <p class="text-slate-muted mb-1 eyebrow-label">1-page GP / appointment brief</p>
+          <p class="text-slate-muted mb-1 eyebrow-label" data-local="briefTitle">1-page GP / appointment brief</p>
           <p class="font-display text-xl font-semibold text-sage mb-3">Heavy, painful periods</p>
           <dl class="text-sm space-y-2.5">
             <div><dt class="font-semibold">Duration</dt><dd class="text-slate-soft">About 8 months, getting worse</dd></div>
@@ -324,7 +325,7 @@
       <div class="card p-8 md:p-10 bg-[#FBF3EE] border-[#efd9cc]">
         <p class="eyebrow mb-2">Sound familiar?</p>
         <h2 class="font-display text-2xl md:text-3xl font-semibold text-sage mb-4">"I waited months, got passed around, and still had no answers."</h2>
-        <p class="text-slate-soft mb-6 max-w-2xl">GP to physio to scan to GP to specialist. Results you can't get hold of. A 10-minute appointment that's over before you've explained. The system makes you wait, but you have more rights and faster routes than you've been told. Kaur Care helps you use them, so you can advocate for yourself with confidence.</p>
+        <p class="text-slate-soft mb-6 max-w-2xl" data-local="story">GP to physio to scan to GP to specialist. Results you can't get hold of. A 10-minute appointment that's over before you've explained. The system makes you wait, but you have more rights and faster routes than you've been told. Kaur Care helps you use them, so you can advocate for yourself with confidence.</p>
         <div class="flex flex-wrap gap-3">
           <a href="#find" class="px-5 py-3 rounded-2xl bg-sage text-white font-semibold text-sm hover:bg-sage-dark">Find my care options</a>
           <a href="/journal/nhs-referral-loop-how-to-get-seen-faster" class="px-5 py-3 rounded-2xl border border-sage text-sage font-semibold text-sm hover:bg-sage/5">Read: escape the referral loop</a>
@@ -377,7 +378,7 @@
             <div class="absolute inset-x-0 bottom-0 h-24" style="background:linear-gradient(to top,#fff 25%,rgba(255,255,255,0))"></div>
             <div class="absolute bottom-3 inset-x-0 text-center text-xs font-semibold text-sage">&#128274; Unlocks with a pass</div>
           </div>
-          <div class="relative rounded-2xl border border-sand bg-white overflow-hidden" style="height:250px">
+          <div data-ukonly class="relative rounded-2xl border border-sand bg-white overflow-hidden" style="height:250px">
             <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-terracotta text-white eyebrow-label">Example</span>
             <div class="p-4">
               <p class="text-sage mb-1 eyebrow-label">Right to Choose letter</p>
@@ -443,7 +444,7 @@
           <p id="family-teaser" class="hidden text-xs text-slate-muted mt-3">Looking after more than one person? The Family &amp; Women&rsquo;s Health Pass keeps a separate saved profile for each family member. <a href="/prep-tools" class="underline text-sage">See the plans</a></p>
           <input type="file" id="profile-file" accept="application/json,.json" class="hidden">
         </div>
-        <div class="card p-6">
+        <div data-ukonly class="card p-6">
           <h3 class="font-display text-xl font-semibold mb-1">Tool A: Referral letters</h3>
           <p class="text-sm text-slate-soft mb-3">Choose a letter type. Each one is written to be clear, polite and easy to act on, with a deadline and a request to record any refusal in your notes.</p>
           <div id="l-mode" class="seg mb-4" style="grid-template-columns:repeat(2,1fr)">
@@ -491,7 +492,7 @@
         </div>
 
         <div class="card p-6" id="brief-tool" style="scroll-margin-top:140px">
-          <h3 class="font-display text-xl font-semibold mb-1">Tool B: 1-page GP / appointment brief</h3>
+          <h3 class="font-display text-xl font-semibold mb-1">Tool B: <span data-local="briefTitle">1-page GP / appointment brief</span></h3>
           <p class="text-sm text-slate-soft mb-4">Answer what you can. The brief builds what to say in your first 2 minutes with the GP, a clear one-page summary in SBAR order with your ideas, concerns and expectations, questions to ask and a "before you leave" checklist. Works for you, a child or someone you care for.</p>
           <p class="text-sm font-semibold mb-2">First, where are you?</p>
           <div id="b-places" class="flex flex-wrap gap-2 mb-3">
@@ -577,7 +578,7 @@
   </main>
 
   <!-- How it works -->
-  <section id="how" data-page="home" class="kc-page site-section border-t border-sand bg-white/50">
+  <section data-ukonly id="how" data-page="home" class="kc-page site-section border-t border-sand bg-white/50">
     <div class="max-w-6xl mx-auto px-5 py-14">
       <p class="eyebrow mb-2 text-center">How it works</p>
       <h2 class="font-display text-3xl font-semibold text-sage text-center mb-10">Advocate for yourself, in three steps</h2>
@@ -602,7 +603,7 @@
   </section>
 
   <!-- What's covered -->
-  <section id="covered" data-page="home" class="kc-page site-section">
+  <section data-ukonly id="covered" data-page="home" class="kc-page site-section">
     <div class="max-w-6xl mx-auto px-5 py-14">
       <p class="eyebrow mb-2 text-center">What's covered</p>
       <h2 class="font-display text-3xl font-semibold text-sage text-center mb-10">Everyday care for the whole family</h2>
@@ -1229,7 +1230,16 @@
         <p class="text-terracotta mb-1 eyebrow-label">Free preview</p>
         <h3 class="font-display text-2xl font-semibold text-sage mb-1">See your first 2 minutes</h3>
         <p class="text-sm text-slate-soft mb-4">Only the main concern is needed. What you type here stays on your device.</p>
-        <form id="preview-form" novalidate>
+        <p class="text-sm font-semibold mb-2">First, where are you?</p>
+        <div id="pv-places" class="flex flex-wrap gap-2 mb-3">
+              <button type="button" class="pill" data-place="england" onclick="pickPlace('england')">England</button>
+              <button type="button" class="pill" data-place="scotland" onclick="pickPlace('scotland')">Scotland</button>
+              <button type="button" class="pill" data-place="wales" onclick="pickPlace('wales')">Wales</button>
+              <button type="button" class="pill" data-place="northern-ireland" onclick="pickPlace('northern-ireland')">Northern Ireland</button>
+              <button type="button" class="pill" data-place="usa" onclick="pickPlace('usa')">United States</button>
+              <button type="button" class="pill" data-place="canada" onclick="pickPlace('canada')">Canada</button>
+          </div>
+        <form id="preview-form" class="hidden" novalidate>
           <label for="pv-for" class="text-sm font-semibold block mb-1">Who is it for?</label>
           <select id="pv-for" class="w-full px-4 py-3 border border-sand text-base bg-white mb-3"><option value="me">Me</option><option value="child">My child</option><option value="other">Someone I care for</option></select>
           <label for="pv-condition" class="text-sm font-semibold block mb-1">What is the main concern?</label>
@@ -1288,7 +1298,7 @@
             <div class="absolute inset-x-0 bottom-0 h-24" style="background:linear-gradient(to top,#fff 25%,rgba(255,255,255,0))"></div>
             <div class="absolute bottom-3 inset-x-0 text-center text-xs font-semibold text-sage">&#128274; Unlocks with a pass</div>
           </div>
-          <div class="relative rounded-2xl border border-sand bg-white overflow-hidden" style="height:250px">
+          <div data-ukonly class="relative rounded-2xl border border-sand bg-white overflow-hidden" style="height:250px">
             <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-terracotta text-white eyebrow-label">Example</span>
             <div class="p-4">
               <p class="text-sage mb-1 eyebrow-label">Right to Choose letter</p>
@@ -1330,7 +1340,7 @@
         <p class="u-detail hidden text-[11px] text-slate-muted/80 mt-1 font-mono break-words max-w-md mx-auto text-center"></p>
         <div class="card p-5 mt-6" style="background:#EDF3EF;border-color:#d9e6de">
           <p class="font-display text-xl font-semibold text-sage mb-1">Your health details stay on your device</p>
-          <p class="text-sm text-slate-soft">Many online tools send what you type to their servers. Kaur Care&rsquo;s brief and letter builders run in your browser, so your symptoms, date of birth and NHS number are never sent to us. Keep them on your own device, or in a file only you hold.</p>
+          <p class="text-sm text-slate-soft">Many online tools send what you type to their servers. Kaur Care&rsquo;s brief and letter builders run in your browser, so your symptoms, date of birth and <span data-local="idnum">NHS number</span> are never sent to us. Keep them on your own device, or in a file only you hold.</p>
           <p class="text-xs text-slate-muted mt-2">At checkout we keep your email, plan and search terms so you can get back in. Read the <a href="/privacy" class="underline text-sage">privacy page</a>.</p>
         </div>
         <ul class="flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-xs text-slate-soft mt-5">
@@ -1355,7 +1365,7 @@
         <div class="card p-5 mb-8">
           <h4 class="font-semibold text-center mb-3">Free vs the prep tools</h4>
           <div class="grid sm:grid-cols-2 gap-4 text-sm">
-            <div><p class="font-semibold text-sage mb-1">Always free</p><ul class="list-disc pl-5 text-slate-soft space-y-1"><li>Find your NHS options by postcode</li><li>Health topics, guides and the Journal</li><li>The Prep playbook and SBAR guide</li><li>Private care costs and second-opinion guide</li><li>A preview of your first 2 minutes</li></ul></div>
+            <div><p class="font-semibold text-sage mb-1">Always free</p><ul class="list-disc pl-5 text-slate-soft space-y-1"><li data-ukonly>Find your NHS options by postcode</li><li>Health topics, guides and the Journal</li><li>The Prep playbook and SBAR guide</li><li>Private care costs and second-opinion guide</li><li>A preview of your first 2 minutes</li></ul></div>
             <div><p class="font-semibold text-terracotta mb-1">With a pass</p><ul class="list-disc pl-5 text-slate-soft space-y-1"><li>The full 1-page brief, with suggested questions and a checklist</li><li>Referral and Right to Choose letter builders</li><li data-local="versions">eConsult and NHS App versions, and a printable page</li><li>Download as a polished PDF</li><li>The 5-day symptom and flare log</li></ul></div>
           </div>
         </div>
@@ -1364,7 +1374,7 @@
   </section>
 
   <!-- Is it free -->
-  <section id="free" data-page="prep-tools" class="kc-page site-section">
+  <section data-ukonly id="free" data-page="prep-tools" class="kc-page site-section">
     <div class="max-w-4xl mx-auto px-5 py-14">
       <div class="card p-8 md:p-10 bg-[#EDF3EF] border-[#d9e6de] text-center">
         <p class="eyebrow mb-2">Is it free?</p>
@@ -1433,7 +1443,7 @@
   </section>
 
   <!-- From the Kaur Care Journal -->
-  <section data-page="home" class="kc-page site-section border-t border-sand bg-white/50">
+  <section data-ukonly data-page="home" class="kc-page site-section border-t border-sand bg-white/50">
     <div class="max-w-6xl mx-auto px-5 py-14">
       <div class="flex items-end justify-between mb-8 gap-4">
         <div>
@@ -1485,9 +1495,9 @@
   <footer class="kc-foot"><div class="kc-wrap">
     <div class="kc-cols">
       <div><div class="kc-flogo"><img class="kc-femb" src="/logo-emblem.png" alt="" width="44" height="44"><img class="kc-fwm" src="/consultancy/logo-wordmark-white.png" alt="Kaur Care" width="138" height="31"></div>
-      <p>Helping people understand and use the NHS in England, and supporting the workplaces and organisations around them.</p>
+      <p><span data-local="about">Helping people understand and use the NHS in England, and supporting the workplaces and organisations around them.</span></p>
       <p><a href="mailto:admin@kaurcare.com">admin@kaurcare.com</a></p></div>
-      <div><h4 class="eyebrow-label">For you</h4><ul><li><a href="/nhs-search">NHS search</a></li><li><a href="/tools/right-to-choose">Right to Choose letters</a></li><li><a href="/tools/sbar">SBAR GP brief</a></li><li><a href="/tools/pharmacy-first">Pharmacy First checker</a></li><li><a href="/journal">Journal</a></li></ul></div>
+      <div><h4 class="eyebrow-label">For you</h4><ul><li data-ukonly><a href="/nhs-search">NHS search</a></li><li data-ukonly><a href="/tools/right-to-choose">Right to Choose letters</a></li><li data-ukonly><a href="/tools/sbar">SBAR GP brief</a></li><li data-ukonly><a href="/tools/pharmacy-first">Pharmacy First checker</a></li><li data-ukonly><a href="/journal">Journal</a></li></ul></div>
       <div><h4 class="eyebrow-label">Work with us</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
       <div><h4 class="eyebrow-label">Company</h4><ul><li><a href="/about">About</a></li><li><a href="/insights">Insights</a></li><li><a href="/uk-nations">Across the UK</a></li><li><a href="/legal">Legal and data protection</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
     </div>
@@ -2663,7 +2673,8 @@
     // The brief form stays hidden until the person says where they are.
     function showPlace(n){
       $('b-form').classList.remove('hidden');
-      document.querySelectorAll('#b-places [data-place]').forEach(function(x){ var on = x.getAttribute('data-place') === n; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
+      if ($('preview-form')) $('preview-form').classList.remove('hidden');
+      document.querySelectorAll('#b-places [data-place], #pv-places [data-place]').forEach(function(x){ var on = x.getAttribute('data-place') === n; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
       var code = n === 'usa' ? 'us' : n === 'canada' ? 'ca' : 'uk';
       if ($('b-country').value !== code || !$('b-provider').options.length){ $('b-country').value = code; setCountry(); }
       localWording(code);
@@ -2672,6 +2683,7 @@
     // NHS-only wording marked data-local. The UK text is kept, so switching back restores it.
     function localWording(code){
       var c = countries()[code], intl = code !== 'uk';
+      document.documentElement.classList.toggle('kc-abroad', intl);
       var words = intl && {
         banner: '<strong>' + c.emergency.replace('call ', '') + '</strong>',
         footer: 'Check with your local health service, and seek urgent help for serious symptoms. In an emergency ' + c.emergency + '.',
@@ -2684,7 +2696,14 @@
         letterCard: 'These letters are written for the NHS in the UK, so they may not suit your health system. The one-page brief does.',
         formCard: 'A short version to paste straight into an online form or message, plus a printable page.',
         versions: 'A version for your ' + c.portal + ', and a printable page',
-        clinician: 'doctor'
+        clinician: 'doctor',
+        hero: 'Walk into your appointment prepared.',
+        heroSub: 'Find places to start near you, and build a clear one-page appointment brief. Made simple for parents, women, men and every adult.',
+        free: 'Free local links', data: 'Official sources', links: 'Links to official services', search: 'Free area search',
+        sample: 'One page. Everything your doctor needs.',
+        story: 'Long waits, short appointments, and the thing that matters most comes out last. Kaur Care helps you put your story on one page, so you can speak up for yourself with confidence.',
+        about: 'Based in the UK. Helping people prepare for healthcare appointments, and supporting the workplaces and organisations around them.',
+        tools: 'Tools', idnum: 'personal details'
       };
       document.querySelectorAll('[data-local]').forEach(function(el){
         if (el._uk === undefined) el._uk = el.innerHTML;
