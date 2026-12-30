@@ -91,7 +91,7 @@
     NB: { name: "New Brunswick", find: ["NB Health Link", "https://nbhealthlink.ca/"], about: "For people without a family doctor or nurse practitioner. This service is moving to the health authorities, so call 811 if you are not sure where to register.", advice: L811 },
     NL: { name: "Newfoundland and Labrador", find: ["Patient Connect NL", "https://www.gov.nl.ca/hcs/patient-connect-nl/"], about: "Register if you do not have a family doctor or nurse practitioner. Have your MCP card ready.", advice: L811, adviceLink: ["811 HealthLine", "https://www.811healthline.ca/"] },
     NS: { name: "Nova Scotia", find: ["Need a Family Practice Registry", "https://www.nshealth.ca/clinics-programs-and-services/need-family-practice-registry"], about: "Register if you do not have a family doctor or nurse practitioner.", advice: L811, adviceLink: ["811 Nova Scotia", "https://811.novascotia.ca/"] },
-    NT: { name: "the Northwest Territories", find: ["Northwest Territories health services", "https://gnwt.ca/health-and-wellness"], about: "Your community health centre is usually the first place to go.", advice: L811, adviceLink: ["NWT 811", "https://www.hss.gov.nt.ca/en/services/811"] },
+    NT: { name: "the Northwest Territories", find: ["Find a health centre in the Northwest Territories", "https://gnwt.ca/your-government/contacts-and-points-service/find-health-centre-northwest-territories"], about: "Your community health centre is usually the first place to go.", advice: L811, adviceLink: ["NWT 811", "https://www.hss.gov.nt.ca/en/services/811"] },
     NU: { name: "Nunavut", find: ["Nunavut health services", "https://www.gov.nu.ca/en/department-health/health-care-service-delivery"], about: "Your community health centre is usually the first place to go.", advice: "call your community health centre",
       emergency: "Nunavut has no 911 service. For the RCMP, dial the first three digits of your local phone number, then 1111. Fire and ambulance numbers are different in each community, so save yours now.", emergencyLink: ["Contact the Nunavut RCMP", "https://rcmp.ca/en/nunavut/corporate-information/contact-nunavut-rcmp"] },
     ON: { name: "Ontario", find: ["Health Care Connect", "https://www.ontario.ca/page/find-family-doctor-or-nurse-practitioner"], about: "Register online, or by phone on 811, to be matched with a family doctor or nurse practitioner.", advice: L811, adviceLink: ["Health811", "https://health811.ontario.ca/"] },
@@ -121,8 +121,36 @@
     if (!code) return null;
     var p = PROVINCES[code], o = { country: "ca", code: code, area: pc.length > 3 ? f + " " + pc.slice(3) : f };
     for (var k in p) o[k] = p[k];
+    o.list = LISTS[code] || null; o.language = LANGUAGE[code] || [code === "NU" ? "Ask for an interpreter when you call your community health centre or book a visit." : ANYWHERE]; o.ask = ASK;
     return o;
   }
+  // Where each province's clinic list comes from: [heading, line under it, source name, source link].
+  var CALL = "Call first: some need an appointment, and hours can change.";
+  var LISTS = {
+    AB: ["Urgent care centres", "For problems that cannot wait but are not life-threatening.", "Alberta Health Services", "https://www.albertahealthservices.ca/findhealth/service.aspx?id=1003853"],
+    BC: ["Walk-in clinics", CALL, "HealthLink BC walk-in clinic list, Open Government Licence \u2013 British Columbia", "https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc"],
+    MB: ["Walk-In Connected Care clinics", "For health needs you did not expect, when your usual clinic is not available. Call to check the hours.", "Winnipeg Regional Health Authority", "https://wrha.mb.ca/wait-times/walk-in-connected-care/"],
+    NB: ["Health centres", "Most need an appointment. Call first and ask if they can see you.", "Horizon Health Network", "https://horizonnb.ca/facilities/"],
+    NL: ["Clinics and health centres", "Call first and ask if they can see you.", "NL Health Services", "https://nlhealthservices.ca/contact-us/phone-directory/"],
+    NS: ["Urgent treatment centres", "For problems that cannot wait but are not life-threatening. Most need you to call for an appointment.", "Nova Scotia Health", "https://www.nshealth.ca/urgenttreatmentcentre"],
+    NT: ["Clinics", "Call first and ask if they can see you.", "Government of the Northwest Territories", "https://gnwt.ca/your-government/contacts-and-points-service/find-health-centre-northwest-territories"],
+    ON: ["Community health centres", "Set up for people who find it hard to get care, including newcomers and people without health insurance. Call first and ask if they can see you.", "Government of Ontario", "https://www.ontario.ca/page/community-health-centres"],
+    PE: ["Walk-in clinics", CALL, "Government of Prince Edward Island", "https://www.princeedwardisland.ca/en/information/health-pei/walk-in-clinics"],
+    QC: ["Local health centres (CLSC)", "Many services need an appointment. This list has no phone numbers, so call 811 before you go.", "Qu\u00e9bec Ministry of Health and Social Services, Donn\u00e9es Qu\u00e9bec, CC BY 4.0", "https://www.donneesquebec.ca/recherche/dataset/51998b55-7d4c-4381-8c20-0ac1cd9c1b87"],
+    SK: ["Clinics and health centres", "Call first and ask if they can see you.", "Saskatchewan Health Authority and the community clinics\u2019 own sites", "https://www.saskhealthauthority.ca/facilities-locations"]
+  };
+  // Help in Punjabi and other languages: [text, then links]. Only what the service itself, or an official directory, says.
+  var ASK = "Say the name of your language in English, for example \u201cPunjabi\u201d, and ask for an interpreter. It helps to have an English speaker with you for the first minute.";
+  var LANGUAGE = {
+    AB: ["Health Link on 811 can bring an interpreter onto the call, in over 240 languages. Alberta Find a Provider lets you search for doctors by language, and Punjabi is on the list. Punjabi Community Health Services Calgary also supports families.", ["Search doctors by language", "https://albertafindaprovider.ca/find-a-doc/map"], ["Call PCHS Calgary: 587-999-9312", "tel:+15879999312"]],
+    BC: ["Call 8-1-1 for translation in over 130 languages. In Surrey, the South Asian Health Centre works in Punjabi, Hindi and Urdu, and takes calls from people without a family doctor. Roshni Clinic (alcohol and drug support, age 19 and over) also works in Punjabi.", ["Call South Asian Health Centre: 604-591-5751", "tel:+16045915751"], ["Call Roshni Clinic: 604-953-6190", "tel:+16049536190"], ["Fraser Health South Asian health", "https://www.fraserhealth.ca/health-topics-a-to-z/south-asian-health"]],
+    MB: ["Health Links \u2013 Info Sant\u00e9 has interpreters in more than 200 languages, day and night.", ["Call Health Links: 1-888-315-9257", "tel:+18883159257"]],
+    NS: ["811 can use an interpreter for many languages."],
+    NT: ["811 is available in English and French, with translation for the official languages of the Northwest Territories. For Punjabi, ask your health centre for an interpreter when you book."],
+    ON: ["Call 811 (Health811) and ask for an interpreter: it covers many languages by phone. Punjabi Community Health Services (Mississauga and Brampton) and Indus Community Services also have staff who speak Punjabi.", ["Call PCHS: 905-677-0889", "tel:+19056770889"], ["Call Indus: 905-275-2369", "tel:+19052752369"], ["PCHS website", "https://pchs4u.com/"]],
+    SK: ["HealthLine 811 has translation in over 100 languages."]
+  };
+  var ANYWHERE = "Ask for an interpreter when you call 811 or book a visit. We could not confirm which languages this area offers.";
   var CHECKED = "30 December 2026", cache = {};
   // The town (and neighbourhoods) for a code, with the nearest official clinics. Gives null if the list has no such code.
   function local(a) {
@@ -132,10 +160,11 @@
   }
   function place(d, key, a) {
     var v = d.p[key]; if (!v) return null;
-    var m = /^(.*?)\s*\((.*)\)$/.exec(v[0]), town = m ? m[1] : v[0], parts = m ? m[2].split(" / ").join(", ") : v[1];
+    var m = /^(.*?)\s*\((.*)\)/.exec(v[0]), town = (m ? m[1] : v[0]).replace(/( British Columbia| Manitoba| New Brunswick| Newfoundland & Labrador| Nova Scotia| Ontario| Prince Edward Island| Saskatchewan)? Provincial Government$/, ""), parts = m ? m[2].split(" / ").join(", ") : v[1];
     // Large northern areas are named after the territory itself.
     if (/^Outer |Nunavut|Northwest Territories|Yukon/.test(town)) { parts = m ? "Includes " + parts : ""; town = ""; }
-    return { town: town, parts: parts, checked: CHECKED, clinics: v[3].map(function (n) { var c = d.c[n[0]]; return { name: c[0], address: c[1] + ", " + c[2] + ", " + c[3] + " " + c[4], phone: c[5], web: c[6], languages: c[7] || "", distance: n[1] }; }) };
+    return { town: town, parts: parts, checked: CHECKED, clinics: v[3].map(clinic), punjabi: (v[4] || []).map(clinic) };
+    function clinic(n) { var c = d.c[n[0]]; return { name: c[0], address: (c[1] ? c[1] + ", " : "") + c[2] + ", " + (c[3] + " " + c[4]).trim(), phone: c[5], web: c[6], languages: c[7] || "", distance: n[1] }; }
   }
   root.KCAreas = { local: local, place: place, find: function (country, raw) { return country === "ca" ? caArea(raw) : usArea(raw); }, STATES: STATES, PROVINCES: PROVINCES };
 })(typeof window !== "undefined" ? window : globalThis);

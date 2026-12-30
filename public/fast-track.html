@@ -1673,7 +1673,7 @@
       $('area-brief').addEventListener('click', function(){ var q = $('condition').value.trim(); if (q) savePending(Object.assign(loadPending() || {}, { condition: q })); });
       
     }
-    function pillLink(l){ return '<a class="pill" target="_blank" rel="noopener" href="' + l[1] + '">' + esc(l[0]) + '</a>'; }
+    function pillLink(l){ return '<a class="pill"' + (/^tel:/.test(l[1]) ? '' : ' target="_blank" rel="noopener"') + ' href="' + l[1] + '">' + esc(l[0]) + '</a>'; }
     // Only the province is remembered (never the postal code), so the brief can use the right phone numbers.
     var AREA_KEY = 'kaurcare_province';
     function saveArea(code){ try { if (code) sessionStorage.setItem(AREA_KEY, code); else sessionStorage.removeItem(AREA_KEY); } catch(e){} }
@@ -1705,24 +1705,26 @@
     function clinicRow(c, us){
       var digits = c.phone.replace(/\D/g, '');
       return '<li class="py-3 border-t border-sand"><p class="font-semibold text-sm">' + esc(c.name) + '</p><p class="text-sm text-slate-soft">' + esc(c.address) + '</p>'
-        + '<p class="text-xs text-slate-muted mt-0.5">About ' + c.distance + (us ? (c.distance === 1 ? ' mile' : ' miles') : ' km') + ' away' + (c.languages ? '. Languages: ' + esc(c.languages) : '') + '</p>'
-        + '<p class="mt-2 flex flex-wrap gap-2"><a class="pill" href="tel:+1' + digits + '" aria-label="Call ' + esc(c.name) + '">Call ' + esc(c.phone) + '</a>' + (c.web ? '<a class="pill" target="_blank" rel="noopener" href="' + esc(c.web) + '" aria-label="Website for ' + esc(c.name) + '">Website</a>' : '') + '</p></li>';
+        + '<p class="text-xs text-slate-muted mt-0.5">' + (c.distance ? 'About ' + c.distance + (us ? (c.distance === 1 ? ' mile' : ' miles') : ' km') + ' away' : 'In your postal area') + (c.languages ? '. Languages: ' + esc(c.languages) : '') + '</p>'
+        + '<p class="mt-2 flex flex-wrap gap-2">' + (digits ? '<a class="pill" href="tel:+1' + digits + '" aria-label="Call ' + esc(c.name) + '">Call ' + esc(c.phone) + '</a>' : '<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(c.name + ', ' + c.address) + '" aria-label="Map for ' + esc(c.name) + '">Map</a>') + (c.web ? '<a class="pill" target="_blank" rel="noopener" href="' + esc(c.web) + '" aria-label="Website for ' + esc(c.name) + '">Website</a>' : '') + '</p></li>';
     }
     function areaResult(a, p, us){
       var concern = $('condition').value.trim(), town = p && p.town, clinics = (p && p.clinics) || [];
       var h = '<div class="rounded-2xl bg-[#EDF3EF] p-4 mb-3"><p class="font-display text-lg font-semibold text-sage" style="font-feature-settings:\'lnum\' 1">' + esc(a.area) + ' is in ' + esc(town && town !== a.name ? town + ', ' + a.name.replace(/^the /, '') : a.name) + '</p>'
         + (p && p.parts ? '<p class="text-sm font-semibold text-slate-soft">' + esc(p.parts) + '</p>' : '') + '<p class="text-sm text-slate-soft">Places to start' + (concern ? '. Your concern: ' + esc(concern) : '') + '.</p></div>';
       if (a.emergency) h += '<div class="rounded-2xl bg-[#FBF3EE] border border-[#efd9cc] p-4 mb-3"><p class="font-semibold text-sm text-[#8a4b32] mb-1">In an emergency</p><p class="text-sm text-slate-soft mb-3">' + esc(a.emergency) + '</p>' + pillLink(a.emergencyLink) + '</div>';
-      if (clinics.length) h += '<div class="rounded-2xl border border-sand bg-white p-4 mb-3"><p class="font-semibold text-sm mb-1">' + (us ? 'Health centers near ' : 'Walk-in clinics near ') + esc(a.area) + '</p><p class="text-sm text-slate-soft mb-2">' + (us ? 'These are community health centers. They must see you even if you cannot pay.' : 'Call first: some need an appointment, and hours can change.') + '</p><ul>' + clinics.map(function(c){ return clinicRow(c, us); }).join('') + '</ul>'
-        + '<p class="text-xs text-slate-muted mt-2">' + (us ? 'From the US government health center list (HRSA)' : 'From the HealthLink BC walk-in clinic list, <a class="underline" target="_blank" rel="noopener" href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc">Open Government Licence \u2013 British Columbia</a>') + ', checked ' + esc(p.checked) + '. Distances are from the middle of ' + esc(us ? a.area : a.area.slice(0, 3)) + '. Please call before you go.</p>' + (us ? '<p class="mt-2">' + pillLink(['See more health centers', 'https://findahealthcenter.hrsa.gov/']) + '</p>' : '') + '</div>';
+      if (clinics.length) h += '<div class="rounded-2xl border border-sand bg-white p-4 mb-3"><p class="font-semibold text-sm mb-1">' + (us ? 'Health centers near ' : a.list[0] + ' near ') + esc(a.area) + '</p><p class="text-sm text-slate-soft mb-2">' + (us ? 'These are community health centers. They must see you even if you cannot pay.' : esc(a.list[1])) + '</p><ul>' + clinics.map(function(c){ return clinicRow(c, us); }).join('') + '</ul>'
+        + '<p class="text-xs text-slate-muted mt-2">' + (us ? 'From the US government health center list (HRSA)' : 'From <a class="underline" target="_blank" rel="noopener" href="' + a.list[3] + '">' + esc(a.list[2]) + '</a>') + ', checked ' + esc(p.checked) + '. Distances are from the middle of ' + esc(us ? a.area : a.area.slice(0, 3)) + '. Please call before you go.</p>' + (us ? '<p class="mt-2">' + pillLink(['See more health centers', 'https://findahealthcenter.hrsa.gov/']) + '</p>' : '') + '</div>';
       if (us){
         if (a.marketplace) h += areaCard('Health insurance', a.ownMarketplace ? a.marketplace[0] + ' is the official marketplace for this state. See plans, prices and whether you can get help paying.' : 'This state uses the national marketplace. See plans, prices and whether you can get help paying.', a.marketplace);
         if (!clinics.length) h += areaCard('No insurance, or worried about the cost?', 'Community health centers must see you even if you cannot pay. Enter ' + a.area + ' on their site to look for one.', ['Find a health center', 'https://findahealthcenter.hrsa.gov/']);
         h += areaCard('Doctors and hospitals', 'Medicare\u2019s official comparison tool, for providers that accept Medicare. Enter ' + a.area + ' to search.', ['Compare doctors and hospitals', 'https://www.medicare.gov/care-compare/']);
         h += areaCard('Your health department', 'Local clinics, vaccines and health information.', [a.name.replace(/^the /, '') + ' health department', a.dept]);
       } else {
+        if (!clinics.length && a.list) h += areaCard(a.list[0], 'We found none on the official list close to ' + a.area.slice(0, 3) + '. The full list shows the others in ' + a.name + '.', ['See the full list', a.list[3]]);
         h += areaCard('Find a family doctor', a.about, a.find);
         h += areaCard('Health advice today', 'If it is not an emergency, ' + a.advice + '.', a.adviceLink);
+        h += '<div class="rounded-2xl border border-sand bg-white p-4 mb-3"><p class="font-semibold text-sm mb-1">Speak Punjabi or another language?</p><p class="text-sm text-slate-soft mb-2">' + esc(a.language[0]) + '</p><p class="text-sm text-slate-soft mb-2">' + esc(a.ask) + '</p>' + (p && p.punjabi && p.punjabi.length ? '<p class="font-semibold text-sm mt-3">Walk-in clinics that list Punjabi</p><ul>' + p.punjabi.map(function(c){ return clinicRow(c, us); }).join('') + '</ul>' : '') + (a.language.length > 1 ? '<p class="mt-2 mb-1 flex flex-wrap gap-2">' + a.language.slice(1).map(pillLink).join('') + '</p>' : '') + '</div>';
         h += areaCard('Local support services', 'Search 211 for help near you, such as food, transport, housing and counselling.', ['211 Canada', 'https://211.ca/']);
       }
       return h + (p ? '<p class="text-xs text-slate-muted mb-3">Town names from <a class="underline" target="_blank" rel="noopener" href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p>' : '');

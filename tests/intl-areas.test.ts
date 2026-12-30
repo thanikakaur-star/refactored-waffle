@@ -56,12 +56,24 @@ describe("towns and nearby clinics", () => {
     expect(n).toBeGreaterThan(42000); expect(wrong).toEqual([]);
   });
   it("only has usable phone numbers, web links and distances", () => {
-    for (const s of shards) { for (const c of s.d.c) { expect(c[5]).toMatch(/^\d{3}-\d{3}-\d{4}$/); if (c[6]) expect(c[6]).toMatch(/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}/i); } for (const v of Object.values(s.d.p)) for (const [i, km] of v[3]) if (!s.d.c[i] || km < 1 || km > 60) throw new Error(v[0]); }
+    for (const s of shards) { for (const c of s.d.c) { if (c[3] !== "QC" || c[5]) expect(c[5]).toMatch(/^\d{3}-\d{3}-\d{4}$/); // Quebec's list has no phone numbers
+      if (c[6]) expect(c[6]).toMatch(/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}/i); } for (const v of Object.values(s.d.p)) for (const [i, km] of v[3]) if (!s.d.c[i] || km > 60 || (km < 1 && (s.cc === "us" || km !== 0))) throw new Error(v[0]); }
   });
   it("names the exact town and area", () => {
     expect(local("93722", "us")).toMatchObject({ town: "Fresno", parts: "Fresno County" }); expect(local("93722", "us")!.clinics.length).toBeGreaterThan(1);
-    expect(local("T3J 0G7", "ca")).toMatchObject({ town: "Calgary", clinics: [] }); expect(local("T3J", "ca")!.parts).toContain("Martindale");
+    expect(local("T3J 0G7", "ca")).toMatchObject({ town: "Calgary" }); expect(local("T3J", "ca")!.parts).toContain("Martindale");
     expect(local("X0A", "ca")).toMatchObject({ town: "", parts: "Includes Iqaluit" }); expect(local("V3W", "ca")!.clinics.some((c) => c.languages.includes("Punjabi"))).toBe(true);
+  });
+  it("has named clinics in every big Canadian city, all in the right province", () => {
+    const cities: [string, string][] = [["V6B 1A1", "BC"], ["V3W 1A1", "BC"], ["V2T 1A1", "BC"], ["V8W 1A1", "BC"], ["T3J 0G7", "AB"], ["T5J 0A1", "AB"], ["R3C 4T3", "MB"], ["S4P 3Y2", "SK"], ["S7K 0A1", "SK"], ["M5V 2T6", "ON"], ["L6P 1A1", "ON"], ["L5B 1A1", "ON"], ["K1A 0B1", "ON"], ["L8P 1A1", "ON"], ["N6A 1A1", "ON"], ["N9A 1A1", "ON"], ["H2Y 1C6", "QC"], ["G1R 4S9", "QC"], ["J8X 3X7", "QC"], ["E3B 5H1", "NB"], ["E2L 1A1", "NB"], ["C1A 4P3", "PE"], ["A1C 5S7", "NL"]];
+    for (const [pc, prov] of cities) { const c = local(pc, "ca")!.clinics; expect(c.length, pc).toBeGreaterThan(0); for (const x of c) expect(x.address, pc).toContain(", " + prov); }
+  });
+  it("shows clinics that list Punjabi around Vancouver, and tidy town names", () => {
+    for (const pc of ["V3W 1A1", "V5X 1A1"]) { const p = local(pc, "ca") as unknown as { punjabi: { languages: string }[] }; expect(p.punjabi.length, pc).toBeGreaterThan(0); for (const c of p.punjabi) expect(c.languages).toContain("Punjabi"); }
+    expect(local("R3C", "ca")!.town).toBe("Winnipeg"); expect(local("V8W", "ca")!.town).toBe("Victoria Central");
+  });
+  it("names the source of every province's clinic list, and has language help everywhere", () => {
+    for (const s of shards.filter((x) => x.cc === "ca")) for (const [code, v] of Object.entries(s.d.p)) { const a = ca(code) as unknown as { list: string[] | null; language: unknown[]; ask: string }; if (v[3].length) expect(a.list?.length, code).toBe(4); expect(a.language.length, code).toBeGreaterThan(0); expect(a.ask).toContain("Punjabi"); }
   });
   it("does not treat the Marshall Islands or Micronesia as Guam", () => { expect(us("96960")).toBeNull(); expect(us("96941")).toBeNull(); expect(us("96910")?.code).toBe("GU"); });
 });
