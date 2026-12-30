@@ -1479,6 +1479,7 @@
   <div id="print-area" class="hidden"></div>
 
   <script src="/fast-track-config.js"></script>
+  <script src="/intl-areas.js"></script>
   <script src="/kc-pdf.js" defer></script>
 
   <footer class="kc-foot"><div class="kc-wrap">
@@ -1519,8 +1520,9 @@
           document.querySelectorAll('#pills .pill').forEach(function(x){ x.classList.remove('active'); });
           b.classList.add('active'); $('condition').value = b.getAttribute('data-c');
           // With a postcode already entered, search now. Otherwise let them add it first, so local options come with the results.
-          if (($('postcode').value || '').replace(/\s/g, '').length >= 5){ doSearch(); }
-          else { var hint = $('pill-hint'); if (hint) hint.classList.remove('hidden'); }
+          var intlNow = NATIONS[currentNation()].intl, codeBox = intlNow ? $('area-code') : $('postcode');
+          if (((codeBox && codeBox.value) || '').replace(/\s/g, '').length >= (intlNow === 'ca' ? 3 : 5)){ doSearch(); }
+          else { var hint = $('pill-hint'); if (hint){ hint.textContent = 'Got it. Now add your ' + (intlNow === 'us' ? 'ZIP code' : intlNow === 'ca' ? 'postal code' : 'postcode') + ' below (optional), then tap Find care.'; hint.classList.remove('hidden'); } }
         });
       });
     }
@@ -1538,7 +1540,7 @@
 
     $('search-btn').addEventListener('click', doSearch);
     async function doSearch(){
-      if (NATIONS[currentNation()].intl){ $('intl-panel').scrollIntoView({ behavior:'smooth' }); return; }
+      if (NATIONS[currentNation()].intl){ intlSearch(); return; }
       state.condition = $('condition').value.trim();
       state.postcode = $('postcode').value.trim();
       if (!state.condition){ alert('Please pick or type a concern.'); return; }
@@ -1637,6 +1639,7 @@
     function loadNation(){ try { var n = localStorage.getItem(NATION_KEY); if (n && NATIONS[n]) return n; } catch(e){} return 'england'; }
     function setNation(n){
       if (!NATIONS[n]) n = 'england';
+      if (NATIONS[n].intl !== 'ca') saveArea('');
       state.nation = n;
       try { localStorage.setItem(NATION_KEY, n); } catch(e){}
       var sel = $('nation'); if (sel && sel.value !== n) sel.value = n;
@@ -1645,7 +1648,7 @@
       if (state.data && !NATIONS[n].intl){ renderResults(); }
       refreshLetterNationWarning();
     }
-    // US and Canada have no NHS search: swap the postcode step for local help and the brief.
+    // US and Canada have no NHS search: a ZIP or postal code finds the official services for that state or province.
     function renderIntl(n){
       var code = NATIONS[n].intl, panel = $('intl-panel'); if (!panel) return;
       $('uk-postcode').classList.toggle('hidden', !!code);
@@ -1653,11 +1656,76 @@
       var res = $('results'); if (res) res.classList.toggle('kc-intl', !!code);
       if (!code) return;
       var c = countries()[code];
-      panel.innerHTML = '<p class="text-sm text-slate-soft mb-3">Pharmacy First, Right to Choose and the NHS search are UK only. You can still build your appointment brief, and these are good places to start.</p>'
-        + '<div class="flex flex-wrap gap-2 mb-4">' + c.links.map(function(l){ return '<a class="pill" target="_blank" rel="noopener" href="' + l[1] + '">' + esc(l[0]) + '</a>'; }).join('') + '</div>'
-        + '<a class="inline-block px-6 py-3 rounded-2xl bg-sage text-white font-semibold text-sm" href="/prep-tools?country=' + code + '">Build my appointment brief</a>'
-        + '<p class="text-xs text-slate-muted mt-2">In an emergency ' + esc(c.emergency) + '. General information, not medical advice.</p>';
+      var us = code === 'us';
+      panel.innerHTML = '<label for="area-code" class="block text-sm font-semibold mb-2">' + (us ? 'Your ZIP code' : 'Your postal code') + '</label>'
+        + '<div class="flex flex-col sm:flex-row gap-3"><input id="area-code" type="text" autocomplete="postal-code" ' + (us ? 'inputmode="numeric" maxlength="10" placeholder="e.g. 93722"' : 'autocapitalize="characters" maxlength="7" placeholder="e.g. L6P 1A1"') + ' aria-describedby="area-error" class="flex-1 min-w-0 px-4 py-3 border border-sand text-sm focus:outline-none focus:border-sage" />'
+        + '<button id="area-btn" type="button" class="px-6 py-3 rounded-2xl bg-sage text-white font-semibold text-sm hover:bg-sage-dark whitespace-nowrap">Find care</button></div>'
+        + '<p id="area-error" role="alert" class="text-sm font-semibold text-[#8a4b32] mt-1"></p>'
+        + '<p class="text-xs text-slate-muted mb-4">' + (us ? 'Finds your town, nearby health centers and the official services for your state.' : 'Finds your area and the official services for your province or territory. The first three characters are enough.') + ' Your full code stays on your device.</p>'
+        + '<div id="area-out" aria-live="polite" style="scroll-margin-top:140px"></div>'
+        + '<div id="area-general"><p class="text-sm font-semibold mb-2">' + (us ? 'For anywhere in the United States' : 'For anywhere in Canada') + '</p>'
+        + '<div class="flex flex-wrap gap-2 mb-4">' + c.links.map(function(l){ return pillLink(l); }).join('') + '</div></div>'
+        + '<a id="area-brief" class="inline-block px-6 py-3 rounded-2xl bg-sage text-white font-semibold text-sm" href="/prep-tools?country=' + code + '">Build my appointment brief</a>'
+        + '<p class="text-xs text-slate-muted mt-2"><span id="area-emergency">In an emergency ' + esc(c.emergency) + '.</span> General information, not medical advice.</p>';
+      $('area-btn').addEventListener('click', intlSearch);
+      $('area-code').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); intlSearch(); } });
+      // Carry the concern over to the brief, on this device only.
+      $('area-brief').addEventListener('click', function(){ var q = $('condition').value.trim(); if (q) savePending(Object.assign(loadPending() || {}, { condition: q })); });
       
+    }
+    function pillLink(l){ return '<a class="pill" target="_blank" rel="noopener" href="' + l[1] + '">' + esc(l[0]) + '</a>'; }
+    // Only the province is remembered (never the postal code), so the brief can use the right phone numbers.
+    var AREA_KEY = 'kaurcare_province';
+    function saveArea(code){ try { if (code) sessionStorage.setItem(AREA_KEY, code); else sessionStorage.removeItem(AREA_KEY); } catch(e){} }
+    function savedArea(){ try { return (window.KCAreas && window.KCAreas.PROVINCES[sessionStorage.getItem(AREA_KEY)]) || null; } catch(e){ return null; } }
+    function areaCard(title, text, link){
+      return '<div class="rounded-2xl border border-sand bg-white p-4 mb-3"><p class="font-semibold text-sm mb-1">' + esc(title) + '</p><p class="text-sm text-slate-soft mb-3">' + esc(text) + '</p>' + (link ? '<p class="mt-2 mb-1">' + pillLink(link) + '</p>' : '') + '</div>';
+    }
+    function intlSearch(){
+      var code = NATIONS[currentNation()].intl, box = $('area-code'), out = $('area-out'), raw = box.value.trim();
+      if (!raw){ $('area-error').textContent = ''; $('intl-panel').scrollIntoView({ behavior:'smooth', block:'center' }); box.focus({ preventScroll:true }); return; }
+      var a = window.KCAreas && window.KCAreas.find(code, raw), us = code === 'us';
+      box.setAttribute('aria-invalid', a ? 'false' : 'true');
+      $('area-error').textContent = a ? '' : (us ? 'We could not match that ZIP code. Please check it has 5 numbers, like 93722.' : 'We could not match that postal code. It should look like L6P 1A1, or just L6P.');
+      saveArea(a && !us ? a.code : '');
+      localWording(code);
+      $('area-emergency').textContent = 'In an emergency ' + countries()[code].emergency + '.';
+      var turn = areaTurn = areaTurn + 1;
+      if (!a){ out.innerHTML = ''; return; }
+      $('area-btn').textContent = 'Finding care\u2026';
+      // If the town list is slow or missing, still show the state or province.
+      Promise.race([window.KCAreas.local(a), new Promise(function(ok){ setTimeout(ok, 4000, null); })]).then(function(p){
+        if (turn !== areaTurn || !$('area-out')) return;
+        $('area-btn').textContent = 'Find care';
+        $('area-out').innerHTML = areaResult(a, p, us);
+        $('area-out').scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+    }
+    var areaTurn = 0;
+    function clinicRow(c, us){
+      var digits = c.phone.replace(/\D/g, '');
+      return '<li class="py-3 border-t border-sand"><p class="font-semibold text-sm">' + esc(c.name) + '</p><p class="text-sm text-slate-soft">' + esc(c.address) + '</p>'
+        + '<p class="text-xs text-slate-muted mt-0.5">About ' + c.distance + (us ? (c.distance === 1 ? ' mile' : ' miles') : ' km') + ' away' + (c.languages ? '. Languages: ' + esc(c.languages) : '') + '</p>'
+        + '<p class="mt-2 flex flex-wrap gap-2"><a class="pill" href="tel:+1' + digits + '" aria-label="Call ' + esc(c.name) + '">Call ' + esc(c.phone) + '</a>' + (c.web ? '<a class="pill" target="_blank" rel="noopener" href="' + esc(c.web) + '" aria-label="Website for ' + esc(c.name) + '">Website</a>' : '') + '</p></li>';
+    }
+    function areaResult(a, p, us){
+      var concern = $('condition').value.trim(), town = p && p.town, clinics = (p && p.clinics) || [];
+      var h = '<div class="rounded-2xl bg-[#EDF3EF] p-4 mb-3"><p class="font-display text-lg font-semibold text-sage" style="font-feature-settings:\'lnum\' 1">' + esc(a.area) + ' is in ' + esc(town && town !== a.name ? town + ', ' + a.name.replace(/^the /, '') : a.name) + '</p>'
+        + (p && p.parts ? '<p class="text-sm font-semibold text-slate-soft">' + esc(p.parts) + '</p>' : '') + '<p class="text-sm text-slate-soft">Places to start' + (concern ? '. Your concern: ' + esc(concern) : '') + '.</p></div>';
+      if (a.emergency) h += '<div class="rounded-2xl bg-[#FBF3EE] border border-[#efd9cc] p-4 mb-3"><p class="font-semibold text-sm text-[#8a4b32] mb-1">In an emergency</p><p class="text-sm text-slate-soft mb-3">' + esc(a.emergency) + '</p>' + pillLink(a.emergencyLink) + '</div>';
+      if (clinics.length) h += '<div class="rounded-2xl border border-sand bg-white p-4 mb-3"><p class="font-semibold text-sm mb-1">' + (us ? 'Health centers near ' : 'Walk-in clinics near ') + esc(a.area) + '</p><p class="text-sm text-slate-soft mb-2">' + (us ? 'These are community health centers. They must see you even if you cannot pay.' : 'Call first: some need an appointment, and hours can change.') + '</p><ul>' + clinics.map(function(c){ return clinicRow(c, us); }).join('') + '</ul>'
+        + '<p class="text-xs text-slate-muted mt-2">' + (us ? 'From the US government health center list (HRSA)' : 'From the HealthLink BC walk-in clinic list, <a class="underline" target="_blank" rel="noopener" href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc">Open Government Licence \u2013 British Columbia</a>') + ', checked ' + esc(p.checked) + '. Distances are from the middle of ' + esc(us ? a.area : a.area.slice(0, 3)) + '. Please call before you go.</p>' + (us ? '<p class="mt-2">' + pillLink(['See more health centers', 'https://findahealthcenter.hrsa.gov/']) + '</p>' : '') + '</div>';
+      if (us){
+        if (a.marketplace) h += areaCard('Health insurance', a.ownMarketplace ? a.marketplace[0] + ' is the official marketplace for this state. See plans, prices and whether you can get help paying.' : 'This state uses the national marketplace. See plans, prices and whether you can get help paying.', a.marketplace);
+        if (!clinics.length) h += areaCard('No insurance, or worried about the cost?', 'Community health centers must see you even if you cannot pay. Enter ' + a.area + ' on their site to look for one.', ['Find a health center', 'https://findahealthcenter.hrsa.gov/']);
+        h += areaCard('Doctors and hospitals', 'Medicare\u2019s official comparison tool, for providers that accept Medicare. Enter ' + a.area + ' to search.', ['Compare doctors and hospitals', 'https://www.medicare.gov/care-compare/']);
+        h += areaCard('Your health department', 'Local clinics, vaccines and health information.', [a.name.replace(/^the /, '') + ' health department', a.dept]);
+      } else {
+        h += areaCard('Find a family doctor', a.about, a.find);
+        h += areaCard('Health advice today', 'If it is not an emergency, ' + a.advice + '.', a.adviceLink);
+        h += areaCard('Local support services', 'Search 211 for help near you, such as food, transport, housing and counselling.', ['211 Canada', 'https://211.ca/']);
+      }
+      return h + (p ? '<p class="text-xs text-slate-muted mb-3">Town names from <a class="underline" target="_blank" rel="noopener" href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p>' : '');
     }
     function nationNotice(){
       var n = currentNation(); if (n === 'england') return '';
@@ -1917,6 +1985,8 @@
       out.scrollIntoView({ behavior:'smooth', block:'start' });
     }
     if ($('preview-form')) $('preview-form').addEventListener('submit', showPreview);
+    // Arriving from the US or Canada search: the concern is already filled in.
+    (function(){ var q = loadPending(); if (q && q.condition && $('pv-condition') && !$('pv-condition').value) $('pv-condition').value = q.condition; })();
     function flash(text){
       var t = document.getElementById('toast');
       if (!t){ t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role','status'); t.className = 'fixed left-1/2 -translate-x-1/2 bottom-6 z-[60] max-w-[90%] text-center px-4 py-2.5 rounded-xl bg-sage text-white text-sm font-medium shadow-lg transition-opacity duration-300'; document.body.appendChild(t); }
@@ -2549,7 +2619,7 @@
     // Country and clinician wording for the brief. UK is the default.
     // Each provider is [label in the list, how the brief refers to them].
     // A function, so a saved profile can be restored before this point in the script has run.
-    function countries(){ return {
+    function countries(){ var all = {
       uk: { providers: [['GP','GP'],['Practice nurse','practice nurse'],['Pharmacist','pharmacist'],['Specialist','specialist']],
         emergency: 'call 999', advice: 'call NHS 111', sooner: 'call 111 or call 999', bran: 'Choosing Wisely UK', portal: 'eConsult / NHS App',
         links: [['NHS website','https://www.nhs.uk/'],['Find a GP','https://www.nhs.uk/service-search/find-a-gp'],['Samaritans, 116 123','https://www.samaritans.org/']] },
@@ -2559,7 +2629,16 @@
       ca: { providers: [['Family doctor (MD)','family doctor'],['Doctor of osteopathic medicine (DO)','doctor'],['Naturopathic doctor (ND)','naturopathic doctor'],['Nurse practitioner (NP)','nurse practitioner'],['Specialist','specialist']],
         emergency: 'call 911', advice: 'call 811 (in most provinces)', sooner: 'call 811 or call 911', bran: 'Choosing Wisely Canada', portal: 'patient portal',
         links: [['Health Canada','https://www.canada.ca/en/health-canada.html'],['Choosing Wisely Canada','https://choosingwiselycanada.org/'],['9-8-8 Suicide Crisis Helpline','https://988.ca/']] }
-    }; }
+      };
+      // Manitoba has no 811 advice line, and Nunavut has no 911 service.
+      var p = savedArea();
+      if (p){
+        all.ca.advice = p.advice;
+        if (p.name === 'Manitoba') all.ca.sooner = 'call Health Links or call 911';
+        if (p.emergency){ all.ca.emergency = 'call your local emergency number'; all.ca.sooner = 'call my health centre or my local emergency number'; }
+      }
+      return all;
+    }
     function loc(){
       var key = ($('b-country') && $('b-country').value) || 'uk', c = countries()[key];
       var i = Number($('b-provider').value) || 0, p = c.providers[i] || c.providers[0];
