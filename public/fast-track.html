@@ -487,6 +487,13 @@
         <div class="card p-6" id="brief-tool" style="scroll-margin-top:140px">
           <h3 class="font-display text-xl font-semibold mb-1">Tool B: 1-page GP / appointment brief</h3>
           <p class="text-sm text-slate-soft mb-4">Answer what you can. The brief builds what to say in your first 2 minutes with the GP, a clear one-page summary in SBAR order with your ideas, concerns and expectations, questions to ask and a "before you leave" checklist. Works for you, a child or someone you care for.</p>
+          <div class="grid sm:grid-cols-2 gap-3 mb-3">
+            <label class="text-sm font-semibold">Where you are
+              <select id="b-country" onchange="setCountry()" class="mt-1 w-full px-4 py-2.5 border border-sand text-sm bg-white font-normal"><option value="uk">United Kingdom</option><option value="us">United States</option><option value="ca">Canada</option></select></label>
+            <label class="text-sm font-semibold">Who you are seeing
+              <select id="b-provider" onchange="setProvider()" class="mt-1 w-full px-4 py-2.5 border border-sand text-sm bg-white font-normal"></select></label>
+          </div>
+          <div id="b-resources" class="rounded-2xl border border-sand bg-[#faf8f5] p-4 mb-3 text-sm"></div>
           <div class="grid sm:grid-cols-3 gap-3 mb-3">
             <select id="b-for" class="px-4 py-2.5 border border-sand text-sm bg-white"><option value="me">This is for me</option><option value="child">This is for my child</option><option value="other">Someone I care for</option></select>
             <input id="b-name" placeholder="Name (optional)" class="px-4 py-2.5 border border-sand text-sm" />
@@ -528,7 +535,7 @@
             <label for="b-ask" class="text-terracotta eyebrow-label block mb-1">E: What I&rsquo;m hoping for (open to your advice)</label>
             <input id="b-ask" placeholder="What I hope happens today (e.g. to understand the cause, to talk about tests or treatment options)" class="w-full px-4 py-2.5 border border-sand text-sm bg-white" />
           </div>
-          <div class="flex items-center justify-between mb-1"><label class="text-sm font-semibold">Questions for the GP (one per line)</label><button type="button" onclick="suggestQuestions()" class="text-xs font-semibold text-sage underline">Suggest questions for my concern</button></div>
+          <div class="flex items-center justify-between mb-1"><label class="text-sm font-semibold" id="b-q-label">Questions for the GP (one per line)</label><button type="button" onclick="suggestQuestions()" class="text-xs font-semibold text-sage underline">Suggest questions for my concern</button></div>
           <textarea id="b-questions" placeholder="Your questions" rows="4" class="w-full px-4 py-2.5 border border-sand text-sm mb-1"></textarea>
           <p class="text-xs text-slate-muted mb-4">Your brief also adds four BRAN questions from Choosing Wisely UK, to ask if a test, treatment or referral is suggested: benefits, risks, alternatives, and what if I do nothing.</p>
 
@@ -2169,7 +2176,7 @@
     // ---- Remember my details: on this device, or as a file you keep ----
     // Family & Women's Health Pass holders can keep a separate saved profile for each person.
     var PROFILE_KEY = 'kaurcare_profile', PEOPLE_KEY = 'kaurcare_people', REMEMBER_KEY = 'kaurcare_remember', MAX_PEOPLE = 6;
-    var PROFILE_TEXT = ['l-name','l-dob','l-nhs','l-contact','l-gp','l-gpname','l-condition','l-clinic','l-clinic-loc','l-wait','l-reftype','l-reason','l-summary','l-tried','l-impact','l-days','b-for','b-name','b-age','b-condition','b-duration','b-triggers','b-tried','b-meds','b-impact','b-ideas','b-worry','b-ask','b-questions'];
+    var PROFILE_TEXT = ['l-name','l-dob','l-nhs','l-contact','l-gp','l-gpname','l-condition','l-clinic','l-clinic-loc','l-wait','l-reftype','l-reason','l-summary','l-tried','l-impact','l-days','b-country','b-provider','b-for','b-name','b-age','b-condition','b-duration','b-triggers','b-tried','b-meds','b-impact','b-ideas','b-worry','b-ask','b-questions'];
     var PROFILE_CHECKS = ['l-confirmed','l-adhd'];
     var profileReady = false, profileTimer = null, PEOPLE = null;
     function isFamily(){ return state.plan === 'family_monthly_799'; }
@@ -2188,6 +2195,7 @@
         v = v.slice(0, 1500);
         if (e.tagName === 'SELECT'){ var ok = [].some.call(e.options, function(o){ return o.value === v; }); if (ok) e.value = v; }
         else e.value = v;
+        if (id === 'b-country' && window.setCountry) window.setCountry();
       });
       var c = (p.checks && typeof p.checks === 'object') ? p.checks : {};
       PROFILE_CHECKS.forEach(function(id){ var e = $(id); if (e && typeof c[id] === 'boolean') e.checked = c[id]; });
@@ -2499,10 +2507,43 @@
       var c = (($('b-condition').value || state.condition || '') + '').toLowerCase();
       var list = SUGG_DEFAULT;
       for (var i = 0; i < SUGG.length; i++){ if (SUGG[i][0].test(c)){ list = SUGG[i][1]; break; } }
+      list = list.map(function(q){ return q.replace('call 111, or', loc().sooner + ',').replace('call 111', loc().sooner); });
       var ta = $('b-questions'); var existing = (ta.value || '').trim();
       ta.value = (existing ? existing + '\n' : '') + list.join('\n');
       flash('Questions added. Edit or delete any that don’t fit.');
     }
+    // Country and clinician wording for the brief. UK is the default.
+    // Each provider is [label in the list, how the brief refers to them].
+    // A function, so a saved profile can be restored before this point in the script has run.
+    function countries(){ return {
+      uk: { providers: [['GP','GP'],['Practice nurse','practice nurse'],['Pharmacist','pharmacist'],['Specialist','specialist']],
+        emergency: 'call 999', advice: 'call NHS 111', sooner: 'call 111 or call 999', bran: 'Choosing Wisely UK', portal: 'eConsult / NHS App',
+        links: [['NHS website','https://www.nhs.uk/'],['Find a GP','https://www.nhs.uk/service-search/find-a-gp'],['Samaritans, 116 123','https://www.samaritans.org/']] },
+      us: { providers: [['Primary care doctor (MD)','doctor'],['Primary care doctor (DO)','doctor'],['Naturopathic doctor (ND)','naturopathic doctor'],['Nurse practitioner (NP)','nurse practitioner'],['Physician assistant (PA)','physician assistant'],['Specialist','specialist']],
+        emergency: 'call 911', advice: 'call your provider\u2019s office or nurse line', sooner: 'call the office or call 911', bran: '', portal: 'patient portal',
+        links: [['Find a community health centre','https://findahealthcenter.hrsa.gov/'],['Insurance options, HealthCare.gov','https://www.healthcare.gov/'],['Medicare','https://www.medicare.gov/'],['988 Suicide and Crisis Lifeline','https://988lifeline.org/']] },
+      ca: { providers: [['Family doctor (MD)','family doctor'],['Doctor of osteopathic medicine (DO)','doctor'],['Naturopathic doctor (ND)','naturopathic doctor'],['Nurse practitioner (NP)','nurse practitioner'],['Specialist','specialist']],
+        emergency: 'call 911', advice: 'call 811 (in most provinces)', sooner: 'call 811 or call 911', bran: 'Choosing Wisely Canada', portal: 'patient portal',
+        links: [['Health Canada','https://www.canada.ca/en/health-canada.html'],['Choosing Wisely Canada','https://choosingwiselycanada.org/'],['9-8-8 Suicide Crisis Helpline','https://988.ca/']] }
+    }; }
+    function loc(){
+      var key = ($('b-country') && $('b-country').value) || 'uk', c = countries()[key];
+      var i = Number($('b-provider').value) || 0, p = c.providers[i] || c.providers[0];
+      return { country: key, clinician: p[1], emergency: c.emergency, advice: c.advice, sooner: c.sooner, bran: c.bran, portal: c.portal };
+    }
+    function setProvider(){ $('b-q-label').textContent = 'Questions for the ' + loc().clinician + ' (one per line)'; }
+    function setCountry(){
+      var c = countries()[$('b-country').value];
+      $('b-provider').innerHTML = c.providers.map(function(p, i){ return '<option value="' + i + '">' + esc(p[0]) + '</option>'; }).join('');
+      $('b-resources').innerHTML = '<p class="font-semibold mb-1">Where to get help</p><p class="text-slate-soft mb-1">Emergency: ' + esc(c.emergency) + '. Urgent advice: ' + esc(c.advice) + '.</p><ul class="space-y-0.5">'
+        + c.links.map(function(l){ return '<li><a class="text-sage underline" href="' + l[1] + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a></li>'; }).join('') + '</ul>';
+      setProvider();
+    }
+    (function(){
+      var q = new URLSearchParams(location.search).get('country');
+      if (q && countries()[q]) { $('b-country').value = q; setCountry(); }
+      else if (!$('b-provider').options.length) setCountry();
+    })();
     function briefModel(){
       var who = $('b-for').value, name = ($('b-name').value || '').trim(), age = ($('b-age').value || '').trim();
       var chips = Array.prototype.slice.call(document.querySelectorAll('#b-impact-chips input:checked')).map(function(x){ return x.value; });
@@ -2521,6 +2562,7 @@
         worry: ($('b-worry').value || '').trim(),
         ask: ($('b-ask').value || '').trim(),
         questions: qs,
+        loc: loc(),
         log: loadLog()
       };
     }
@@ -2575,16 +2617,16 @@
       L.push('MY QUESTIONS');
       (m.questions.length ? m.questions : ['[your questions]']).forEach(function(q, i){ L.push('  ' + (i + 1) + '. ' + q); });
       L.push('');
-      L.push('IF A TEST, TREATMENT OR REFERRAL IS SUGGESTED, I MAY ASK (BRAN, from Choosing Wisely UK)');
+      L.push('IF A TEST, TREATMENT OR REFERRAL IS SUGGESTED, I MAY ASK (BRAN' + (m.loc.bran ? ', from ' + m.loc.bran : '') + ')');
       BRAN.forEach(function(b){ L.push('  ' + b[0] + ': ' + b[1]); });
       L.push('');
       L.push('BEFORE I LEAVE, I WILL ASK');
       L.push('  [ ] What is the plan, and who is doing what?');
       L.push('  [ ] When is my follow-up?');
-      L.push('  [ ] What would mean I should come back, call 111 or call 999 sooner?');
+      L.push('  [ ] What would mean I should come back, ' + m.loc.sooner + ' sooner?');
       L.push('  [ ] Can my concerns and the plan be written in my notes?');
       L.push('');
-      L.push('My own summary to help the appointment. It is not a diagnosis. For an emergency call 999; for urgent advice call NHS 111.');
+      L.push('My own summary to help the appointment. It is not a diagnosis. For an emergency ' + m.loc.emergency + '; for urgent advice ' + m.loc.advice + '.');
       return L.join('\n');
     }
     function econsultText(m){
@@ -2604,7 +2646,7 @@
       function row(k, v){ return v ? '<div class="py-1.5 border-b border-[#f0ebe3]"><dt class="text-terracotta eyebrow-label">' + esc(k) + '</dt><dd class="text-sm text-slate">' + esc(v) + '</dd></div>' : ''; }
       var logHtml = m.log.length ? '<div class="py-1.5 border-b border-[#f0ebe3]"><dt class="text-terracotta eyebrow-label">Recent symptom log</dt><dd class="text-sm text-slate">' + m.log.map(function(e){ return esc(e.date) + ': ' + esc(e.note); }).join('<br>') + '</dd></div>' : '';
       return '<div class="rounded-2xl border border-sand bg-white p-5">'
-        + '<div class="rounded-xl bg-[#EDF3EF] p-4 mb-4"><p class="text-sage mb-1 eyebrow-label">My first 2 minutes</p><p class="text-xs text-slate-muted mb-1.5">What I will say at the start, before the GP asks questions.</p><p class="text-sm text-slate italic">“' + esc(openerText(m)) + '”</p></div>'
+        + '<div class="rounded-xl bg-[#EDF3EF] p-4 mb-4"><p class="text-sage mb-1 eyebrow-label">My first 2 minutes</p><p class="text-xs text-slate-muted mb-1.5">What I will say at the start, before the ' + esc(m.loc.clinician) + ' asks questions.</p><p class="text-sm text-slate italic">“' + esc(openerText(m)) + '”</p></div>'
         + '<dl>'
         + row('S: Situation', (m.concern || '') + (m.duration ? ' (for ' + m.duration + ')' : ''))
         + row('B: Pattern / triggers', m.pattern) + row('B: Already tried', m.tried) + row('B: Medicines & allergies', m.meds)
@@ -2614,17 +2656,17 @@
         + row('E: What I’m hoping for (open to your advice)', m.ask)
         + '</dl>'
         + (m.questions.length ? '<p class="text-terracotta mt-3 mb-1 eyebrow-label">My questions</p><ol class="list-decimal pl-5 text-sm text-slate space-y-0.5">' + m.questions.map(function(q){ return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '')
-        + '<div class="rounded-xl border border-[#d9e6de] bg-[#f6faf7] p-4 mt-4"><p class="text-sage mb-1 eyebrow-label">If a test, treatment or referral is suggested, I may ask</p><ul class="text-sm text-slate space-y-0.5">' + BRAN.map(function(b){ return '<li><strong class="text-sage">' + b[0] + ':</strong> ' + esc(b[1]) + '</li>'; }).join('') + '</ul><p class="text-[11px] text-slate-muted mt-1.5">The BRAN questions, from Choosing Wisely UK.</p></div>'
-        + '<div class="rounded-xl bg-[#FBF3EE] p-4 mt-4"><p class="text-[#8a4b32] mb-1 eyebrow-label">Before I leave, I will ask</p><ul class="text-sm text-slate space-y-0.5"><li>☐ What is the plan, and who is doing what?</li><li>☐ When is my follow-up?</li><li>☐ What would mean I should come back or call 111 / 999 sooner?</li><li>☐ Can my concerns and the plan be written in my notes?</li></ul></div>'
-        + '<p class="text-[11px] text-slate-muted mt-3">My own summary to help the appointment. Not a diagnosis. For an emergency call 999; for urgent advice call NHS 111. Prepared with Kaur Care.</p></div>';
+        + '<div class="rounded-xl border border-[#d9e6de] bg-[#f6faf7] p-4 mt-4"><p class="text-sage mb-1 eyebrow-label">If a test, treatment or referral is suggested, I may ask</p><ul class="text-sm text-slate space-y-0.5">' + BRAN.map(function(b){ return '<li><strong class="text-sage">' + b[0] + ':</strong> ' + esc(b[1]) + '</li>'; }).join('') + '</ul><p class="text-[11px] text-slate-muted mt-1.5">The BRAN questions' + (m.loc.bran ? ', from ' + esc(m.loc.bran) : '') + '.</p></div>'
+        + '<div class="rounded-xl bg-[#FBF3EE] p-4 mt-4"><p class="text-[#8a4b32] mb-1 eyebrow-label">Before I leave, I will ask</p><ul class="text-sm text-slate space-y-0.5"><li>☐ What is the plan, and who is doing what?</li><li>☐ When is my follow-up?</li><li>☐ What would mean I should come back, or ' + esc(m.loc.sooner) + ' sooner?</li><li>☐ Can my concerns and the plan be written in my notes?</li></ul></div>'
+        + '<p class="text-[11px] text-slate-muted mt-3">My own summary to help the appointment. Not a diagnosis. For an emergency ' + esc(m.loc.emergency) + '; for urgent advice ' + esc(m.loc.advice) + '. Prepared with Kaur Care.</p></div>';
     }
     function genBrief(){
       var m = briefModel();
       var text = briefText(m);
       var el = $('b-out');
       el.innerHTML = briefCardHtml(m)
-        + '<div class="flex flex-wrap gap-2 mt-3"><button class="pill pill-primary" onclick="downloadBriefPdf()">Download PDF</button><button class="pill" onclick="copyText(\'b-out\')">Copy brief</button><button class="pill" onclick="printBrief()">Print</button><button class="pill" onclick="downloadText(\'kaur-care-appointment-brief\',\'b-out\')">Text file</button><button class="pill" onclick="copyEconsult()">Copy as an eConsult / NHS App message</button><button class="pill" onclick="shareWhatsApp(\'b-out\')">Send via WhatsApp</button></div>'
-        + '<p class="text-xs text-slate-muted mt-2">Tip: hand over the printed page at the start, or paste the eConsult version into your surgery’s online form.</p>';
+        + '<div class="flex flex-wrap gap-2 mt-3"><button class="pill pill-primary" onclick="downloadBriefPdf()">Download PDF</button><button class="pill" onclick="copyText(\'b-out\')">Copy brief</button><button class="pill" onclick="printBrief()">Print</button><button class="pill" onclick="downloadText(\'kaur-care-appointment-brief\',\'b-out\')">Text file</button><button class="pill" onclick="copyEconsult()">Copy as a ' + esc(m.loc.portal) + ' message</button><button class="pill" onclick="shareWhatsApp(\'b-out\')">Send via WhatsApp</button></div>'
+        + '<p class="text-xs text-slate-muted mt-2">Tip: hand over the printed page at the start, or paste the message version into the ' + esc(m.loc.portal) + '.</p>';
       el.dataset.text = text; el.dataset.econsult = econsultText(m); el._model = m;
       el.classList.remove('hidden');
       el.scrollIntoView({ behavior:'smooth', block:'nearest' });

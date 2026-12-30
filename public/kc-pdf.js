@@ -87,6 +87,7 @@
   /* ---------- Appointment brief: one A4 page, scaled to fit ---------- */
   function drawBrief(doc, m, opener, assets, sc) {
     var W = 210, H = 297, M = 18, CW = W - 2 * M, LIMIT = H - 24, y = 0;
+    var loc = m.loc || { emergency: 'call 999', advice: 'call NHS 111', sooner: 'call 111 or call 999', bran: 'Choosing Wisely UK' };
     var body = 9.6 * sc, lh = body * PT * 1.5, labelW = 49, pad = 2 * sc;
 
     function footer() {
@@ -95,7 +96,7 @@
         doc.setPage(p);
         doc.setDrawColor.apply(doc, C.sand); doc.setLineWidth(0.25); doc.line(M, H - 17, W - M, H - 17);
         setFont(doc, 'sans', 7, C.muted);
-        var note = wrap(doc, 'My own summary to help the appointment. It is not a diagnosis. For an emergency call 999; for urgent advice call NHS 111.', CW);
+        var note = wrap(doc, 'My own summary to help the appointment. It is not a diagnosis. For an emergency ' + loc.emergency + '; for urgent advice ' + loc.advice + '.', CW);
         doc.text(note, M, H - 13);
         setFont(doc, 'bold', 7, C.sage);
         doc.text('Prepared with Kaur Care  |  kaurcare.com', W - M, H - 13 + note.length * 3, { align: 'right' });
@@ -200,12 +201,12 @@
       setFont(doc, 'sans', body, C.ink); doc.text(b[1], M + 12, ry);
       ry += lh;
     });
-    setFont(doc, 'sans', 7 * sc, C.muted); doc.text('The BRAN questions, from Choosing Wisely UK.', M + 6, ry + 0.6 * sc);
+    setFont(doc, 'sans', 7 * sc, C.muted); doc.text('The BRAN questions' + (loc.bran ? ', from ' + loc.bran : '') + '.', M + 6, ry + 0.6 * sc);
     y += rh;
 
     // Before I leave
     var asks = ['What is the plan, and who is doing what?', 'When is my follow-up?',
-      'What would mean I should come back, call 111 or call 999 sooner?', 'Can my concerns and the plan be written in my notes?'];
+      'What would mean I should come back, ' + loc.sooner + ' sooner?', 'Can my concerns and the plan be written in my notes?'];
     var bh = (asks.length * lh) + 12 * sc;
     y += 4 * sc; room(bh);
     doc.setFillColor.apply(doc, C.blush); doc.roundedRect(M, y, CW, bh, 2.2, 2.2, 'F');
