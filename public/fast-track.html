@@ -127,7 +127,7 @@
 
   <!-- Safety banner (always visible, calm and reassuring) -->
   <div class="bg-[#FBEEE7] text-[#8a4b32] border-b border-[#eeccba] text-sm px-4 py-2.5 text-center">
-    <span class="inline-block mr-1">♥</span> Your safety comes first. For a medical emergency or severe symptoms (chest pain, trouble breathing, a stiff neck with high fever, or heavy bleeding), please call <strong>999</strong> or <strong>NHS 111</strong> straight away.
+    <span class="inline-block mr-1">♥</span> Your safety comes first. For a medical emergency or severe symptoms (chest pain, trouble breathing, a stiff neck with high fever, or heavy bleeding), please call <span data-local="banner"><strong>999</strong> or <strong>NHS 111</strong></span> straight away.
   </div>
 
   <nav class="kc-nav" aria-label="Main">
@@ -1222,7 +1222,7 @@
       <div class="restore-slot mb-8"></div>
       <p class="eyebrow mb-2">Prep tools</p>
       <h2 class="font-display text-3xl md:text-4xl font-semibold text-sage mb-3">Be heard in a 10-minute appointment</h2>
-      <p class="text-slate-soft mb-6 max-w-2xl mx-auto">Answer a few questions and see what to say in your first 2 minutes with the GP. The preview is free. The full one-page brief and referral letters are <strong>£4.99, once</strong>.</p>
+      <p data-local="intro" class="text-slate-soft mb-6 max-w-2xl mx-auto">Answer a few questions and see what to say in your first 2 minutes with the GP. The preview is free. The full one-page brief and referral letters are <strong>£4.99, once</strong>.</p>
       <p class="review-slot hidden text-xs font-semibold text-sage mb-4" role="note"></p>
       <!-- Free preview: shows "My first 2 minutes" from the visitor's own answers before any payment -->
       <div id="preview" class="card p-5 md:p-7 text-left mb-10" style="scroll-margin-top:140px">
@@ -1245,11 +1245,11 @@
           <input id="pv-ask" maxlength="160" autocomplete="off" placeholder="e.g. to understand what is causing it" class="w-full px-4 py-3 border border-sand text-base bg-white mb-4" />
           <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-sage text-white font-semibold hover:bg-sage-dark">Show my first 2 minutes</button>
         </form>
-        <p class="text-xs text-slate-muted mt-3">This helps you prepare. It is not medical advice. For urgent help use NHS 111. In an emergency, call 999.</p>
+        <p class="text-xs text-slate-muted mt-3">This helps you prepare. It is not medical advice. <span data-local="urgent">For urgent help use NHS 111. In an emergency, call 999.</span></p>
         <div id="preview-out" class="hidden mt-6" style="scroll-margin-top:140px;outline:none" tabindex="-1" aria-live="polite" data-unlock-scope>
           <div class="rounded-xl bg-[#EDF3EF] p-4 mb-4"><p class="text-sage mb-1 eyebrow-label">My first 2 minutes</p><p id="preview-text" class="text-base text-slate italic"></p></div>
           <p class="font-semibold mb-1">Get the full page for £4.99, once</p>
-          <ul class="text-sm text-slate-soft space-y-1.5 mb-4"><li>&#10003; Your story in the order clinicians use</li><li>&#10003; Suggested questions, and a "before you leave" checklist</li><li>&#10003; A PDF to print, and a version to paste into eConsult</li><li>&#10003; Both referral letter builders</li></ul>
+          <ul class="text-sm text-slate-soft space-y-1.5 mb-4"><li>&#10003; Your story in the order clinicians use</li><li>&#10003; Suggested questions, and a "before you leave" checklist</li><li data-local="paste">&#10003; A PDF to print, and a version to paste into eConsult</li><li data-local="letters">&#10003; Both referral letter builders</li></ul>
           <button type="button" data-plan="one_off" class="unlock-btn w-full sm:w-auto px-6 py-3.5 rounded-xl bg-sage text-white font-semibold hover:bg-sage-dark">Get my full brief, £4.99</button>
           <p class="u-msg text-sm text-slate-muted mt-3"></p>
           <p class="u-detail hidden text-[11px] text-slate-muted/80 mt-1 font-mono break-words"></p>
@@ -1259,16 +1259,16 @@
       <div class="grid sm:grid-cols-3 gap-4 text-left mb-10">
         <div class="card p-5"><p class="text-terracotta mb-1 eyebrow-label">Step 1</p><p class="font-semibold mb-1">Tell us what is happening</p><p class="text-sm text-slate-soft">A few plain questions about your symptoms, what you have tried and what you hope for.</p></div>
         <div class="card p-5"><p class="text-terracotta mb-1 eyebrow-label">Step 2</p><p class="font-semibold mb-1">Get your brief and letters</p><p class="text-sm text-slate-soft">Built in the order clinicians use, with questions picked for your concern.</p></div>
-        <div class="card p-5"><p class="text-terracotta mb-1 eyebrow-label">Step 3</p><p class="font-semibold mb-1">Hand it over or send it</p><p class="text-sm text-slate-soft">Download a PDF, print it, or paste the short version into eConsult or the NHS App.</p></div>
+        <div class="card p-5"><p class="text-terracotta mb-1 eyebrow-label">Step 3</p><p class="font-semibold mb-1">Hand it over or send it</p><p class="text-sm text-slate-soft">Download a PDF, print it, or paste the short version into <span data-local="portal">eConsult or the NHS App</span>.</p></div>
       </div>
       <div class="grid sm:grid-cols-2 gap-5 text-left">
         <div class="card p-6">
           <p class="font-semibold mb-1">Referral letters</p>
-          <p class="text-sm text-slate-soft">Right to Choose and referral or second-opinion letters with a reply deadline, a request to record any refusal, a before-you-send checklist and a short eConsult version.</p>
+          <p data-local="letterCard" class="text-sm text-slate-soft">Right to Choose and referral or second-opinion letters with a reply deadline, a request to record any refusal, a before-you-send checklist and a short eConsult version.</p>
         </div>
         <div class="card p-6">
-          <p class="font-semibold mb-1">1-page GP / appointment brief</p>
-          <p class="text-sm text-slate-soft">What to say in your first 2 minutes, an SBAR summary with your ideas, concerns and expectations, questions suggested for your concern, a "before you leave" checklist, and a copy for eConsult or the NHS App.</p>
+          <p data-local="briefTitle" class="font-semibold mb-1">1-page GP / appointment brief</p>
+          <p class="text-sm text-slate-soft">What to say in your first 2 minutes, an SBAR summary with your ideas, concerns and expectations, questions suggested for your concern, a "before you leave" checklist, and a copy for <span data-local="portal">eConsult or the NHS App</span>.</p>
         </div>
       </div>
       <div class="mt-8 max-w-3xl mx-auto">
@@ -1314,7 +1314,7 @@
             <span class="absolute -top-3 left-5 px-3 py-1 rounded-full bg-sage text-white eyebrow-label">Best for one appointment</span>
             <p class="font-semibold">Fast-Track Pass</p>
             <p class="my-2"><span class="font-display text-5xl font-semibold text-sage">£4.99</span> <span class="text-sm text-slate-muted">pay once</span></p>
-            <ul class="text-sm text-slate-soft space-y-1.5 mb-5 flex-1"><li>&#10003; The 1-page brief and both letter builders</li><li>&#10003; Download a polished PDF, or paste into eConsult</li><li>&#10003; Yours to keep. No renewal, no account</li></ul>
+            <ul class="text-sm text-slate-soft space-y-1.5 mb-5 flex-1"><li>&#10003; The 1-page brief and both letter builders</li><li>&#10003; Download a polished PDF, or paste into <span data-local="portal">eConsult</span></li><li>&#10003; Yours to keep. No renewal, no account</li></ul>
             <button type="button" data-plan="one_off" class="unlock-btn px-5 py-3.5 rounded-xl bg-sage text-white font-semibold hover:bg-sage-dark">Unlock for £4.99</button>
           </div>
           <div class="card p-6 flex flex-col relative">
@@ -1342,11 +1342,11 @@
       <div class="mt-10 text-left">
         <h3 class="font-display text-2xl font-semibold text-sage text-center mb-6">What you get</h3>
         <div class="grid sm:grid-cols-2 gap-4 mb-8">
-          <div class="card p-5"><p class="font-semibold mb-1">Your first 2 minutes, ready to read out</p><p class="text-sm text-slate-soft">Built from your own answers, so you start the conversation clearly and the main thing is never forgotten. It ends by inviting your GP&rsquo;s advice.</p></div>
+          <div class="card p-5"><p class="font-semibold mb-1">Your first 2 minutes, ready to read out</p><p class="text-sm text-slate-soft">Built from your own answers, so you start the conversation clearly and the main thing is never forgotten. It ends by inviting your <span data-local="clinician">GP</span>&rsquo;s advice.</p></div>
           <div class="card p-5"><p class="font-semibold mb-1">Your story in SBAR order, plus your view</p><p class="text-sm text-slate-soft">Situation, background and assessment in the order clinicians use, then your ideas, concerns and what you are hoping for. One tidy page to hand over.</p></div>
           <div class="card p-5"><p class="font-semibold mb-1">Questions picked for your concern</p><p class="text-sm text-slate-soft">Suggested questions for periods, menopause, skin, pregnancy, children, ADHD and autism, headaches and more, plus the four BRAN questions from Choosing Wisely UK. Edit them freely.</p></div>
           <div class="card p-5"><p class="font-semibold mb-1">Letters that are clear and polite</p><p class="text-sm text-slate-soft">Right to Choose, referral and second-opinion letters with a reply deadline and a request to record any refusal in writing.</p></div>
-          <div class="card p-5"><p class="font-semibold mb-1">Ready for eConsult and the NHS App</p><p class="text-sm text-slate-soft">A short version to paste straight into your surgery&rsquo;s online form, plus a printable page.</p></div>
+          <div class="card p-5"><p class="font-semibold mb-1">Ready for <span data-local="portal">eConsult and the NHS App</span></p><p data-local="formCard" class="text-sm text-slate-soft">A short version to paste straight into your surgery&rsquo;s online form, plus a printable page.</p></div>
           <div class="card p-5"><p class="font-semibold mb-1">A &ldquo;before you leave&rdquo; checklist</p><p class="text-sm text-slate-soft">Plan, follow-up date and when to come back, so you walk out knowing what happens next.</p></div>
           <div class="card p-5"><p class="font-semibold mb-1">A polished PDF in one tap</p><p class="text-sm text-slate-soft">A clean one-page brief and properly laid out letters you can print, email or hand over.</p></div>
           <div class="card p-5"><p class="font-semibold mb-1">Your details, if you want them kept</p><p class="text-sm text-slate-soft">Save your answers on your own device or in a file, so a repeat appointment takes a minute. The monthly plan keeps a separate profile for each family member. Lost access? We email you a link.</p></div>
@@ -1356,7 +1356,7 @@
           <h4 class="font-semibold text-center mb-3">Free vs the prep tools</h4>
           <div class="grid sm:grid-cols-2 gap-4 text-sm">
             <div><p class="font-semibold text-sage mb-1">Always free</p><ul class="list-disc pl-5 text-slate-soft space-y-1"><li>Find your NHS options by postcode</li><li>Health topics, guides and the Journal</li><li>The Prep playbook and SBAR guide</li><li>Private care costs and second-opinion guide</li><li>A preview of your first 2 minutes</li></ul></div>
-            <div><p class="font-semibold text-terracotta mb-1">With a pass</p><ul class="list-disc pl-5 text-slate-soft space-y-1"><li>The full 1-page brief, with suggested questions and a checklist</li><li>Referral and Right to Choose letter builders</li><li>eConsult and NHS App versions, and a printable page</li><li>Download as a polished PDF</li><li>The 5-day symptom and flare log</li></ul></div>
+            <div><p class="font-semibold text-terracotta mb-1">With a pass</p><ul class="list-disc pl-5 text-slate-soft space-y-1"><li>The full 1-page brief, with suggested questions and a checklist</li><li>Referral and Right to Choose letter builders</li><li data-local="versions">eConsult and NHS App versions, and a printable page</li><li>Download as a polished PDF</li><li>The 5-day symptom and flare log</li></ul></div>
           </div>
         </div>
       </div>
@@ -1389,7 +1389,7 @@
         <div class="card p-6"><div class="text-2xl mb-2">📓</div><h3 class="font-semibold mb-1.5">Track what helps</h3><p class="text-sm text-slate-soft">Jot supplements, routines and how you feel in the free 5-day log, so you can share patterns with your GP.</p></div>
       </div>
       <div class="card p-6 mt-7 bg-[#FBF3EE] border-[#efd9cc]">
-        <p class="text-sm text-slate-soft"><strong>A calm boundary.</strong> These habits support wellbeing but do not replace NHS care, diagnosis or treatment, and nothing here cures a condition. If symptoms are new, worsening or worrying, speak to your pharmacist or GP — and for anything serious, call <strong>999</strong> or <strong>NHS 111</strong>.</p>
+        <p class="text-sm text-slate-soft"><strong>A calm boundary.</strong> These habits support wellbeing but do not replace NHS care, diagnosis or treatment, and nothing here cures a condition. If symptoms are new, worsening or worrying, speak to your pharmacist or GP — and for anything serious, call <span data-local="banner"><strong>999</strong> or <strong>NHS 111</strong></span>.</p>
       </div>
     </div>
   </section>
@@ -1402,7 +1402,7 @@
       <div class="space-y-3">
         <details class="card p-5"><summary class="cursor-pointer font-semibold text-sage">Is Kaur Care free?</summary><p class="text-sm text-slate-soft mt-2">Yes. Checking your NHS Pharmacy First eligibility, your Right to Choose rights and the official NHS and CQC directories is completely free, with no sign-up. The only paid extra is the optional document generators (the referral letter and GP brief), which save you the writing.</p></details>
         <details class="card p-5"><summary class="cursor-pointer font-semibold text-sage">Is this an official NHS service?</summary><p class="text-sm text-slate-soft mt-2">No. Kaur Care is an independent navigation tool that helps you understand and reach real NHS services faster. We point you to official NHS and CQC pages; we are not the NHS and we do not provide treatment.</p></details>
-        <details class="card p-5"><summary class="cursor-pointer font-semibold text-sage">Is this medical advice?</summary><p class="text-sm text-slate-soft mt-2">No. Kaur Care helps you navigate to the right care, but it does not diagnose, prescribe or replace a consultation. Always confirm eligibility with your pharmacy, GP or NHS 111, and for anything serious call 999 or 111.</p></details>
+        <details class="card p-5"><summary class="cursor-pointer font-semibold text-sage">Is this medical advice?</summary><p class="text-sm text-slate-soft mt-2">No. Kaur Care helps you navigate to the right care, but it does not diagnose, prescribe or replace a consultation. Always confirm eligibility with your pharmacy, GP or NHS 111, and for anything serious call <span data-local="banner">999 or 111</span>.</p></details>
         <details class="card p-5"><summary class="cursor-pointer font-semibold text-sage">What happens to my health information?</summary><p class="text-sm text-slate-soft mt-2">The referral letter and symptom brief are generated entirely in your browser. The details you type never reach our servers and are never stored by us. See our <a href="/privacy" class="text-sage underline">privacy note</a> for the full picture.</p></details>
         <details class="card p-5"><summary class="cursor-pointer font-semibold text-sage">Do I need to create an account?</summary><p class="text-sm text-slate-soft mt-2">No. You can search and see all your NHS options without signing up. You only enter an email if you choose to buy the optional document pass.</p></details>
         <details class="card p-5"><summary class="cursor-pointer font-semibold text-sage">Does it work across the UK?</summary><p class="text-sm text-slate-soft mt-2">The NHS Pharmacy First and Right to Choose pathways apply in England. The self-care guidance and the appointment-prep tools are useful wherever you are in the UK. Always confirm local availability with your pharmacy or GP.</p></details>
@@ -1490,7 +1490,7 @@
       <div><h4 class="eyebrow-label">Work with us</h4><ul><li><a href="/employers">For employers</a></li><li><a href="/advisory">Advisory and audits</a></li><li><a href="/employers#book">Book a discovery call</a></li></ul></div>
       <div><h4 class="eyebrow-label">Company</h4><ul><li><a href="/about">About</a></li><li><a href="/insights">Insights</a></li><li><a href="/uk-nations">Across the UK</a></li><li><a href="/legal">Legal and data protection</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
     </div>
-    <div class="kc-legal"><p><strong>This is a navigation and directory tool, not medical advice.</strong> It does not diagnose, prescribe or replace a consultation. Always confirm eligibility with your pharmacy, GP or NHS 111, and seek urgent help for serious symptoms. In an emergency call 999.</p><p>&copy; 2026 Kaur Care. All rights reserved.</p></div>
+    <div class="kc-legal"><p><strong>This is a navigation and directory tool, not medical advice.</strong> It does not diagnose, prescribe or replace a consultation. <span data-local="footer">Always confirm eligibility with your pharmacy, GP or NHS 111, and seek urgent help for serious symptoms. In an emergency call 999.</span></p><p>&copy; 2026 Kaur Care. All rights reserved.</p></div>
   </div></footer>
 
   <script>
@@ -2555,7 +2555,7 @@
         links: [['NHS website','https://www.nhs.uk/'],['Find a GP','https://www.nhs.uk/service-search/find-a-gp'],['Samaritans, 116 123','https://www.samaritans.org/']] },
       us: { providers: [['Primary care doctor (MD)','doctor'],['Primary care doctor (DO)','doctor'],['Naturopathic doctor (ND)','naturopathic doctor'],['Nurse practitioner (NP)','nurse practitioner'],['Physician assistant (PA)','physician assistant'],['Specialist','specialist']],
         emergency: 'call 911', advice: 'call your provider\u2019s office or nurse line', sooner: 'call the office or call 911', bran: '', portal: 'patient portal',
-        links: [['Find a community health centre','https://findahealthcenter.hrsa.gov/'],['Insurance options, HealthCare.gov','https://www.healthcare.gov/'],['Medicare','https://www.medicare.gov/'],['988 Suicide and Crisis Lifeline','https://988lifeline.org/']] },
+        links: [['Find a community health center','https://findahealthcenter.hrsa.gov/'],['Insurance options, HealthCare.gov','https://www.healthcare.gov/'],['Medicare','https://www.medicare.gov/'],['988 Suicide and Crisis Lifeline','https://988lifeline.org/']] },
       ca: { providers: [['Family doctor (MD)','family doctor'],['Doctor of osteopathic medicine (DO)','doctor'],['Naturopathic doctor (ND)','naturopathic doctor'],['Nurse practitioner (NP)','nurse practitioner'],['Specialist','specialist']],
         emergency: 'call 911', advice: 'call 811 (in most provinces)', sooner: 'call 811 or call 911', bran: 'Choosing Wisely Canada', portal: 'patient portal',
         links: [['Health Canada','https://www.canada.ca/en/health-canada.html'],['Choosing Wisely Canada','https://choosingwiselycanada.org/'],['9-8-8 Suicide Crisis Helpline','https://988.ca/']] }
@@ -2585,6 +2585,30 @@
       document.querySelectorAll('#b-places [data-place]').forEach(function(x){ var on = x.getAttribute('data-place') === n; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
       var code = n === 'usa' ? 'us' : n === 'canada' ? 'ca' : 'uk';
       if ($('b-country').value !== code || !$('b-provider').options.length){ $('b-country').value = code; setCountry(); }
+      localWording(code);
+    }
+    // The page is written for the UK. For the US and Canada, swap the emergency numbers and the
+    // NHS-only wording marked data-local. The UK text is kept, so switching back restores it.
+    function localWording(code){
+      var c = countries()[code], intl = code !== 'uk';
+      var words = intl && {
+        banner: '<strong>' + c.emergency.replace('call ', '') + '</strong>',
+        footer: 'Check with your local health service, and seek urgent help for serious symptoms. In an emergency ' + c.emergency + '.',
+        intro: 'Answer a few questions and see what to say in the first 2 minutes of your appointment. The preview is free. The full one-page brief is <strong>\u00A34.99, once</strong>, charged in pounds.',
+        urgent: 'For urgent advice, ' + c.advice + '. In an emergency, ' + c.emergency + '.',
+        paste: '\u2713 A PDF to print, and a version to paste into your ' + c.portal,
+        letters: '\u2713 Referral letter builders (written for the NHS in the UK)',
+        portal: 'your ' + c.portal,
+        briefTitle: '1-page appointment brief',
+        letterCard: 'These letters are written for the NHS in the UK, so they may not suit your health system. The one-page brief does.',
+        formCard: 'A short version to paste straight into an online form or message, plus a printable page.',
+        versions: 'A version for your ' + c.portal + ', and a printable page',
+        clinician: 'doctor'
+      };
+      document.querySelectorAll('[data-local]').forEach(function(el){
+        if (el._uk === undefined) el._uk = el.innerHTML;
+        el.innerHTML = intl ? words[el.getAttribute('data-local')] : el._uk;
+      });
     }
     function pickPlace(n){ showPlace(n); setNation(n); }
     window.pickPlace = pickPlace; window.showPlace = showPlace;
