@@ -233,38 +233,73 @@ const home = page({
     email: "admin@kaurcare.com",
   },
   body: `
-<section class="hero paper"><div class="wrap"><div class="grid">
+<section class="hero paper" style="min-height:0"><div class="wrap"><div class="grid">
 <div class="reveal">
 <span class="eyebrow">For you and your family</span>
 <h1>Get heard at your <em>next appointment.</em></h1>
-<p class="lead">Kaur Care makes the NHS easy to understand. Find the right care near you, prepare what to say in your first 2 minutes, and talk it through with a registered nurse (UK).</p>
-<div class="btns"><a class="btn primary" href="/nhs-search">Start the free NHS search ${"&rarr;"}</a><a class="btn ghost" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener">Book a prep call, £19</a></div>
-<p style="margin:-10px 0 22px;font-size:15px">Not sure? Email <a href="mailto:admin@kaurcare.com?subject=Kaur%20Care%20question" style="font-weight:700">admin@kaurcare.com</a>, we reply within two working days.</p>
-<ul class="trust"><li>Registered nurse (UK)</li><li>LSE MSc Global Health Policy</li><li>Navigation help, not medical advice</li></ul>
+<p class="lead">Ten minutes goes fast. Walk in with one clear page that says what is wrong, what worries you and what you want to ask.</p>
+<div class="btns"><a class="btn primary" href="/prep-tools">Build my brief, preview free</a><a class="btn ghost" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener">Talk it through with a nurse, £19</a></div>
+<p style="margin:-10px 0 22px;font-size:15px">Not sure where to go first? <a href="/nhs-search" style="font-weight:700">Search NHS care near you, free</a></p>
+<ul class="trust"><li>Built by a registered nurse (UK)</li><li>No sign-up to preview</li><li>Navigation help, not medical advice</li></ul>
 </div>
-<div class="reveal" style="display:grid;gap:14px">
-<a class="card" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="kicker">£19 · 20 minutes</span><h3 style="margin:6px 0">Appointment prep call</h3><p style="margin:0">A video call with a registered nurse (UK). Plan what to say first, what you are hoping for and what to ask. Pay, then pick a time.</p></a>
-<a class="card alt" href="/nhs-search" style="display:block;text-decoration:none;color:inherit"><span class="kicker">Free</span><h3 style="margin:6px 0">NHS search</h3><p style="margin:0">Type what is wrong and your postcode to see your NHS options nearby, including same-day pharmacy help.</p></a>
-<a class="card" href="/prep-tools" style="display:block;text-decoration:none;color:inherit"><span class="kicker">From £4.99</span><h3 style="margin:6px 0">GP brief and letters</h3><p style="margin:0">See what to say in your first 2 minutes, free. Then get the full one-page brief, plus Right to Choose and second opinion letters. Family &amp; Women's Health Pass £7.99 a month.</p></a>
-</div>
+<div class="reveal"><a href="/prep-tools" style="display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #E8E0D5;border-radius:0 12px 0 12px;box-shadow:0 14px 40px rgba(0,0,0,.09);padding:24px;font-size:.98rem;line-height:1.5">
+<p style="margin:0 0 14px;display:flex;justify-content:space-between;gap:10px"><strong style="color:#2D5A47">Your one page brief</strong><span style="font-size:.8rem;color:#A8613F;font-weight:700">Example</span></p>
+<p style="margin:0 0 10px"><strong style="display:block;color:#A8613F;font-size:.8rem">Why I am here</strong>Heavy, painful periods for 8 months.</p><p style="margin:0 0 10px"><strong style="display:block;color:#A8613F;font-size:.8rem">How it affects me</strong>Missing work. Exhausted most days.</p><p style="margin:0 0 10px"><strong style="display:block;color:#A8613F;font-size:.8rem">What worries me</strong>That something is being missed.</p><p style="margin:0 0 10px"><strong style="display:block;color:#A8613F;font-size:.8rem">What I am hoping for</strong>To understand the next step. I am open to your advice.</p><p style="margin:0 0 10px"><strong style="display:block;color:#A8613F;font-size:.8rem">What I will ask</strong>What are the benefits, the risks and the other options?</p>
+<p style="margin:14px 0 0;color:#2D5A47;font-weight:700">Make yours &rarr;</p></a></div>
 </div></div></section>
 <div class="kint"></div>
 
-<section style="padding:44px 0 0" id="us-canada"><div class="wrap">
-<p class="kicker">United States and Canada</p>
-<h2>Now available in the US and Canada</h2>
-<p class="lead">Based in the UK. You can search for places to start near you and prepare for your appointment.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:22px">
-<div class="card"><span class="kicker">United States</span><h3 style="margin:6px 0">How to search</h3><ol style="margin:0 0 16px;padding-left:20px"><li style="margin:6px 0">Open the search</li><li style="margin:6px 0">Check that United States is selected</li><li style="margin:6px 0">Enter your ZIP code</li><li style="margin:6px 0">Press Find care</li></ol><a class="btn primary sm" href="/nhs-search?country=us">Search in the US</a></div><div class="card"><span class="kicker">Canada</span><h3 style="margin:6px 0">How to search</h3><ol style="margin:0 0 16px;padding-left:20px"><li style="margin:6px 0">Open the search</li><li style="margin:6px 0">Check that Canada is selected</li><li style="margin:6px 0">Enter your postal code, or just the first three characters</li><li style="margin:6px 0">Press Find care</li></ol><a class="btn primary sm" href="/nhs-search?country=ca">Search in Canada</a></div>
+<section id="choose" style="padding:52px 0 0"><div class="wrap">
+<p class="kicker">Choose your help</p><h2>Start free. <em>Pay only for what you need.</em></h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px">
+<article class="card" style="display:flex;flex-direction:column;"><span class="kicker">Free</span><h3 style="margin:6px 0 10px">Find where to go</h3><ul style="margin:0 0 20px;padding-left:18px"><li style="margin:6px 0">NHS options near your postcode</li><li style="margin:6px 0">Same-day pharmacy help</li><li style="margin:6px 0">No account needed</li></ul><a class="btn ghost" style="margin-top:auto" href="/nhs-search">Search now</a></article>
+<article class="card" style="display:flex;flex-direction:column;border:2px solid #2D5A47"><span class="kicker">£4.99 once</span><h3 style="margin:6px 0 10px">Your appointment brief</h3><ul style="margin:0 0 20px;padding-left:18px"><li style="margin:6px 0">What to say in your first 2 minutes</li><li style="margin:6px 0">One clear page to print or paste</li><li style="margin:6px 0">Referral and second opinion letters</li><li style="margin:6px 0">14 day refund if you change your mind</li></ul><a class="btn primary" style="margin-top:auto" href="/prep-tools">Preview mine free</a></article>
+<article class="card" style="display:flex;flex-direction:column;"><span class="kicker">£19, 20 minutes</span><h3 style="margin:6px 0 10px">Call with a nurse</h3><ul style="margin:0 0 20px;padding-left:18px"><li style="margin:6px 0">Video call with a registered nurse (UK)</li><li style="margin:6px 0">Plan what to say and what to ask</li><li style="margin:6px 0">Help with navigation, not diagnosis</li><li style="margin:6px 0">Pay, then pick a time</li></ul><a class="btn ghost" style="margin-top:auto" href="https://buy.stripe.com/14A00i57R85J4qV0Z6cZa00">Book my call</a></article>
 </div>
-<p class="fine" style="margin-top:14px">Want to prepare for a visit? Build your one page brief for <a href="/prep-tools?country=us">the US</a> or <a href="/prep-tools?country=ca">Canada</a>. The full brief is £4.99, charged in pounds. General information, not medical advice. In an emergency call 911.</p>
+<p class="fine" style="margin-top:14px">Looking after a family? The <a href="/prep-tools">Family &amp; Women\'s Health Pass</a> is £7.99 a month, with profiles for up to 6 people. Cancel any time.</p>
 </div></section>
 
-<section style="padding:44px 0 0" id="what-people-say"><div class="wrap">
+<section style="padding:52px 0 0" id="how-it-helps"><div class="wrap">
+<p class="kicker">How it works</p><h2>Ready in <em>three steps</em></h2>
+<ol class="steps" style="margin-top:22px"><li><div><strong>Answer a few questions</strong><br>What is happening, how long, and what worries you.</div></li><li><div><strong>See your opening</strong><br>Read what to say in your first 2 minutes before you pay.</div></li><li><div><strong>Take your page with you</strong><br>Hand it over, read from it, or paste it into an online form.</div></li></ol>
+<div class="btns"><a class="btn primary" href="/prep-tools">Build my brief</a></div>
+</div></section>
+
+<section style="padding:24px 0 0" id="what-people-say"><div class="wrap">
 <p class="kicker">What people are saying</p><h2>In their <em>own words</em></h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-top:22px"><figure class="card" style="margin:0"><blockquote style="margin:0;font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.3;color:var(--brand)">&ldquo;An amazing effort to empower our Kaurs. In my GP role, I see many women who do not have the knowledge about their health and of the services available to them. Thank you for creating this platform.&rdquo;</blockquote><figcaption style="margin-top:12px;font-size:.85rem;color:#5d6b65">A GP (primary care and family medicine doctor)</figcaption></figure><figure class="card" style="margin:0"><blockquote style="margin:0;font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.3;color:var(--brand)">&ldquo;Excellent stuff. This will help doctors and patients so much.&rdquo;</blockquote><figcaption style="margin-top:12px;font-size:.85rem;color:#5d6b65">A doctor training as a GP (primary care and family medicine)</figcaption></figure><figure class="card" style="margin:0"><blockquote style="margin:0;font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.3;color:var(--brand)">&ldquo;This is such a fantastic initiative, especially for those that don't have anyone to advocate on their behalf.&rdquo;</blockquote><figcaption style="margin-top:12px;font-size:.85rem;color:#5d6b65">A carer for loved ones</figcaption></figure><figure class="card" style="margin:0"><blockquote style="margin:0;font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.3;color:var(--brand)">&ldquo;The right knowledge and understanding can make such a difference when navigating our health journey. Well done on bringing this together.&rdquo;</blockquote><figcaption style="margin-top:12px;font-size:.85rem;color:#5d6b65">Someone who has supported people with health conditions</figcaption></figure></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px"><figure class="card" style="margin:0"><blockquote style="margin:0;font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.3;color:var(--brand)">&ldquo;An amazing effort to empower our Kaurs. In my GP role, I see many women who do not have the knowledge about their health and of the services available to them. Thank you for creating this platform.&rdquo;</blockquote><figcaption style="margin-top:12px;font-size:.85rem;color:#5d6b65">A GP (primary care and family medicine doctor)</figcaption></figure><figure class="card" style="margin:0"><blockquote style="margin:0;font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.3;color:var(--brand)">&ldquo;Excellent stuff. This will help doctors and patients so much.&rdquo;</blockquote><figcaption style="margin-top:12px;font-size:.85rem;color:#5d6b65">A doctor training as a GP (primary care and family medicine)</figcaption></figure><figure class="card" style="margin:0"><blockquote style="margin:0;font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.3;color:var(--brand)">&ldquo;This is such a fantastic initiative, especially for those that don't have anyone to advocate on their behalf.&rdquo;</blockquote><figcaption style="margin-top:12px;font-size:.85rem;color:#5d6b65">A carer for loved ones</figcaption></figure></div>
 <p class="fine" style="margin-top:14px">Comments left on our Instagram, shared without names.</p>
 </div></section>
+
+<section style="padding:52px 0 0" id="organisations"><div class="wrap">
+<p class="kicker">For employers and organisations</p><h2>Your team is waiting on the NHS. <em>Help them prepare.</em></h2>
+<p class="lead">An assistance programme supports wellbeing. We show people how to ask for a referral, use their options and get the most from a short appointment.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px">
+<article class="card" style="display:flex;flex-direction:column;"><span class="kicker">£295</span><h3 style="margin:6px 0 10px">3 month pilot</h3><ul style="margin:0 0 20px;padding-left:18px"><li style="margin:6px 0">Prep tools for up to 25 staff</li><li style="margin:6px 0">No health data needed from you</li><li style="margin:6px 0">A small first step to test with your team</li></ul><a class="btn ghost" style="margin-top:auto" href="/employers#start-small">Ask about the pilot</a></article>
+<article class="card" style="display:flex;flex-direction:column;border:2px solid #2D5A47"><span class="kicker">From £395</span><h3 style="margin:6px 0 10px">Lunch and learn</h3><ul style="margin:0 0 20px;padding-left:18px"><li style="margin:6px 0">30 to 45 minutes online</li><li style="margin:6px 0">Pharmacy First, referral rights and talking to a GP</li><li style="margin:6px 0">Easy to approve, quick to run</li></ul><a class="btn primary" style="margin-top:auto" href="/employers#book">Book a discovery call</a></article>
+<article class="card" style="display:flex;flex-direction:column;"><span class="kicker">From £1,500</span><h3 style="margin:6px 0 10px">Corporate workshop</h3><ul style="margin:0 0 20px;padding-left:18px"><li style="margin:6px 0">60 minutes, remote or in person</li><li style="margin:6px 0">Handouts and a manager one-pager</li><li style="margin:6px 0">Right to Choose, neurodiversity and long term conditions</li></ul><a class="btn ghost" style="margin-top:auto" href="/employers#syllabus">See the syllabus</a></article>
+</div>
+<p class="fine" style="margin-top:14px">Also: <a href="/employers#start-small">10 nurse prep calls for £250</a>, <a href="/advisory">audits for charities and health teams</a>, <a href="/advisory#ekta">Ekta faith and care sessions</a> and <a href="/work-with-us">partnerships</a>. Prices exclude VAT where it applies.</p>
+</div></section>
+
+<section style="padding:52px 0 0"><div class="wrap"><div class="card alt duo">
+<div><span class="kicker">Why trust us</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">Ward experience and <em>health policy</em></h2></div>
+<div><p style="margin-top:0">Kaur Care was founded by a registered nurse (UK) with more than 2,300 hours of clinical placement experience and an MSc in Global Health Policy from the London School of Economics.</p><a class="btn ghost" href="/about">About Kaur Care</a></div>
+</div></div></section>
+
+<section style="padding:52px 0 0" id="questions"><div class="wrap">
+<p class="kicker">Before you buy</p><h2>Quick <em>questions</em></h2>
+<details class="faq"><summary>Is this medical advice?</summary><p>No. We help you find your way around and say things clearly. We do not diagnose, treat or prescribe.</p></details>
+<details class="faq"><summary>What do I see before paying?</summary><p>A preview of what to say in your first 2 minutes. No sign-up needed.</p></details>
+<details class="faq"><summary>Can I get a refund?</summary><p>If you change your mind within 14 days of buying a pass, email us and we will refund you. <a href="/terms">Read the terms</a>.</p></details>
+<details class="faq"><summary>I have a question first</summary><p>Email <a href="mailto:admin@kaurcare.com?subject=Kaur%20Care%20question">admin@kaurcare.com</a>. We reply within two working days.</p></details>
+</div></section>
+
+<section style="padding:52px 0 0" id="us-canada"><div class="wrap"><div class="card">
+<span class="kicker">United States and Canada</span><h3 style="margin:6px 0 8px">Now available in the US and Canada</h3>
+<p>Open the search, check your country, enter your ZIP or postal code, then press Find care. The full brief is £4.99, charged in pounds. In an emergency call 911.</p>
+<div class="btns" style="margin:0"><a class="btn ghost sm" href="/nhs-search?country=us">Search in the US</a><a class="btn ghost sm" href="/nhs-search?country=ca">Search in Canada</a></div>
+</div></div></section>
 
 <section style="padding:44px 0 0"><div class="wrap"><div class="card duo" id="checklist">
 <div class="reveal"><span class="kicker">Free download</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">The appointment <em>checklist</em></h2>
@@ -291,71 +326,12 @@ fetch("/api/checklist/signup",{method:"POST",headers:{"Content-Type":"applicatio
 .finally(function(){btn.disabled=false;btn.textContent="Send me the checklist"})});})();
 </script>
 
-<section style="padding:44px 0"><div class="wrap"><div class="card alt duo">
-<div class="reveal"><span class="kicker">The second door</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">Here for your <em>organisation?</em></h2>
-<p style="font-size:1rem;max-width:46ch">Kaur Pathways helps employers, charities, universities and health teams support people through the NHS: workshops, staff access, audits and Ekta faith and care sessions.</p></div>
-<div class="reveal" style="display:grid;gap:10px">
-<a class="btn primary" href="/employers">For employers ${"&rarr;"}</a>
-<a class="btn ghost" href="/advisory">Advisory and audits</a>
-<a class="btn ghost" href="/work-with-us">Partner with us</a>
-<a class="btn ghost" href="/employers#book" data-book="workshop">Book a discovery call</a>
-<a class="btn ghost" href="mailto:admin@kaurcare.com?subject=Organisation%20enquiry">Email admin@kaurcare.com</a>
-</div>
-</div></div></section>
 
-<section class="hero paper" id="organisations" style="min-height:0"><div class="wrap"><div class="grid">
-<div class="reveal">
-<span class="eyebrow">Kaur Pathways: for employers and organisations</span>
-<h2 style="font-size:clamp(2.2rem,4.5vw,3.6rem)">Policy, <em>Clarity</em> &amp; Care.</h2>
-<p class="lead">Translating NHS policy into practical pathways for UK workplaces and people. We help employers cut waiting-list absenteeism and equip teams to navigate NHS referrals, neurodiversity assessments and primary care.</p>
-<div class="btns"><a class="btn primary" href="/employers#book" data-book="workshop">Book a Corporate Workshop</a><a class="btn ghost" href="#tools-showcase">Explore the NHS tools ${"&rarr;"}</a></div>
-<ul class="trust"><li>NMC-registered NHS nurse</li><li>LSE MSc Global Health Policy</li><li>${esc(TRUST_DATA)}</li></ul>
-</div>
-<div class="reveal"><div class="frame">${pathwayCard}<span class="annot">bridging NHS policy &amp; frontline reality</span></div></div>
-</div></div></section>
-
-<section><div class="wrap">
-<div class="reveal"><span class="kicker">Why employers hire Kaur Care</span>
-<h2>Your employees already have an EAP. They are still stuck on NHS waiting lists.</h2>
-<p class="lead" style="margin-bottom:34px">An employee assistance programme supports wellbeing. It does not tell someone how to ask for a referral, use a statutory right or prepare for a ten-minute appointment.</p></div>
-<div class="asym">
-<article class="card a7" style="grid-row:span 2;display:flex;flex-direction:column;justify-content:center;padding:40px"><div class="num">01</div><h3 style="font-size:2rem">The waiting-list bottleneck</h3><p style="font-size:1.02rem">Employees lose months to unmanaged referrals and unmonitored GP follow-ups, which can prolong sickness absence and reduce productivity. Few know a referral can be chased, or that a choice of provider may exist.</p></article>
-<article class="card alt a5"><div class="num">02</div><h3>The policy literacy gap</h3><p>Most staff, and many HR managers, do not know how to use rights such as Right to Choose or services such as Pharmacy First, so faster routes go unused.</p></article>
-<article class="card a5"><div class="num">03</div><h3>The communication breakdown</h3><p>Ten-minute GP slots fail when patients arrive overwhelmed. Structured communication turns a stalled appointment into a clear action plan.</p></article>
-</div></div></section>
-
-<section class="paper"><div class="wrap">
-<div class="reveal"><span class="kicker">How we work with organisations</span>
-<h2>Three ways to work together</h2>
-<p class="lead" style="margin-bottom:34px">Each service is non-clinical. We help people and teams understand and use the system. We do not diagnose or treat.</p></div>
-<div class="asym stagger">
-${pillar("For HR &amp; people leads", "Corporate workshops &amp; workshop toolkit", "60-minute interactive workshops on Navigating the NHS, Neurodiversity and Right to Choose, and Managing Chronic Conditions at Work, with a workshop toolkit every attendee keeps: handouts and a manager one-pager.", ["60 minutes", "Remote or in person", "Workshop toolkit"], "Request syllabus", "workshop")}
-${pillar("For teams of any size", "Start small", "An online lunch and learn from &pound;395, a 3-month prep tools pilot for up to 25 staff for &pound;295, or a bundle of 10 confidential nurse prep calls for &pound;250. Easy to approve, quick to run.", ["From &pound;250", "Remote", "No health data needed"], "Ask about start small", "start-small", true)}
-${pillar("For charities, ICBs &amp; health tech", "Health equity &amp; triage audits", "Patient experience and access reviews of triage flows, patient communications and outreach, including for South Asian and other underserved UK communities.", ["Pathway mapping", "Accessibility review", "Roadmap"], "Enquire on audits", "audit")}
-</div></div></section>
-
-<section id="tools-showcase" class="dark"><div class="wrap">
-<div class="reveal"><span class="kicker">NHS tools</span>
-<h2>Built on practical frameworks, not vague advice</h2>
-<p class="lead" style="margin-bottom:34px">Three working tools sit behind our workshops. They show how we think.</p></div>
-<div>${TOOLS.map(([n, t, d, h]) => `<div class="tool-row reveal"><span class="n">${n}</span><div><h3>${t}</h3><p>${d}</p></div><a class="go" href="${h}">Open the tool ${"&rarr;"}</a></div>`).join("")}</div>
+<section style="padding:52px 0 64px"><div class="wrap" style="text-align:center">
+<h2>Your next appointment deserves <em>a plan</em></h2>
+<div class="btns" style="justify-content:center"><a class="btn primary" href="/prep-tools">Build my brief, preview free</a><a class="btn ghost" href="/employers#book">I am here for my team</a></div>
 </div></section>
 
-${ektaSection()}
-
-<section><div class="wrap"><div class="split">
-<div class="reveal"><span class="kicker">Founder</span><h2>Clinical reality meets <em>health policy</em> rigour</h2>
-<ul class="creds"><li>Qualified NHS nurse, NMC-registered<small>2,300+ clinical placement hours</small></li><li>MSc Global Health Policy (2026)<small>The London School of Economics (LSE)</small></li></ul></div>
-<div class="reveal editorial"><p>Kaur Care was founded by a qualified NHS nurse with more than 2,300 hours of clinical placement experience and an MSc in Global Health Policy from the London School of Economics.</p>
-<p>That combination matters. Ward-level experience shows where patients lose time, confidence and information. Policy training shows why the system works the way it does, and which statutory routes are open. Kaur Care connects the two, so employers and health organisations get advice that is both practical and grounded.</p>
-<p><a class="btn ghost" href="/about">About Kaur Care ${"&rarr;"}</a></p></div>
-</div></div></section>
-
-<section class="paper"><div class="wrap">
-<div class="reveal"><span class="kicker">Insights</span><h2>Practical reading for HR and health teams</h2></div>
-<div class="asym" style="margin-top:28px">${insightsAsym}</div>
-<p style="margin-top:26px"><a href="/insights" style="font-weight:700">All insights &rarr;</a></p>
-</div></section>
 `,
 });
 

@@ -378,8 +378,8 @@ describe("Consultancy site", () => {
     const home = await (await fetch(`${BASE}/`)).text();
     expect(home).toContain('href="/nhs-search"');
     expect(home).toContain("Get heard at your");
-    expect(home).toContain("Here for your <em>organisation?</em>");
-    expect(home.indexOf("Get heard at your")).toBeLessThan(home.indexOf("Here for your <em>organisation?</em>"));
+    expect(home).toContain("For employers and organisations</p>");
+    expect(home.indexOf("Get heard at your")).toBeLessThan(home.indexOf("For employers and organisations</p>"));
   });
 
   it("states the clinical scope in every page footer", async () => {
