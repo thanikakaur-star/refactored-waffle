@@ -2667,7 +2667,7 @@
     (function(){
       var q = new URLSearchParams(location.search).get('country');
       var saved = null; try { saved = localStorage.getItem(NATION_KEY); } catch(e){}
-      if (q === 'us' || q === 'ca') showPlace(q === 'us' ? 'usa' : 'canada');
+      if (q === 'us' || q === 'ca') pickPlace(q === 'us' ? 'usa' : 'canada');
       else if (saved && NATIONS[saved]) showPlace(saved);
     })();
     // The brief form stays hidden until the person says where they are.
