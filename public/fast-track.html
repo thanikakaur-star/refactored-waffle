@@ -2197,6 +2197,7 @@
         else e.value = v;
         if (id === 'b-country' && window.setCountry) window.setCountry();
       });
+      if (window.setProvider && $('b-provider').options.length) window.setProvider();
       var c = (p.checks && typeof p.checks === 'object') ? p.checks : {};
       PROFILE_CHECKS.forEach(function(id){ var e = $(id); if (e && typeof c[id] === 'boolean') e.checked = c[id]; });
       if (Array.isArray(p.chips)) document.querySelectorAll('#b-impact-chips input').forEach(function(x){ x.checked = p.chips.indexOf(x.value) !== -1; });
