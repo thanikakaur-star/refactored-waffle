@@ -101,6 +101,7 @@
     html[data-kc="home"] #results.kc-shown { display: block; }
     /* After buying (or opening your tools) without a search: show only the prep tools, not empty result panels. */
     #results.kc-tools-only > :not(.kc-prep) { display: none; }
+    #results.kc-intl > :not(.kc-prep) { display: none; }
     html[data-kc="how-it-works"] .kc-page[data-page="how-it-works"],
     html[data-kc="whats-covered"] .kc-page[data-page="whats-covered"],
     html[data-kc="health-topics"] .kc-page[data-page="health-topics"],
@@ -232,6 +233,8 @@
           <option value="scotland">Scotland</option>
           <option value="wales">Wales</option>
           <option value="northern-ireland">Northern Ireland</option>
+          <option value="usa">United States</option>
+          <option value="canada">Canada</option>
         </select>
 
         <label class="block text-sm font-semibold mb-2">Who is this for?</label>
@@ -246,11 +249,14 @@
         <p id="pill-hint" class="hidden text-xs font-semibold text-terracotta mb-3" role="status">Got it. Now add your postcode below (optional), then tap Find care.</p>
         <input id="condition" type="text" placeholder="Type anything (e.g. earache, endometriosis, ADHD, MRI scan)" class="w-full px-4 py-3 border border-sand text-sm mb-5 focus:outline-none focus:border-sage" />
 
+        <div id="uk-postcode">
         <label class="block text-sm font-semibold mb-2">Your UK postcode <span class="font-normal text-slate-muted">(optional)</span></label>
         <div class="flex flex-col sm:flex-row gap-3">
           <input id="postcode" type="text" placeholder="e.g. SW1A 1AA" maxlength="10" class="flex-1 px-4 py-3 border border-sand text-sm focus:outline-none focus:border-sage" />
           <button id="search-btn" class="px-6 py-3 rounded-2xl bg-sage text-white font-semibold text-sm hover:bg-sage-dark whitespace-nowrap">Find care</button>
         </div>
+        </div>
+        <div id="intl-panel" class="hidden"></div>
       </div>
     </div>
   </header>
@@ -487,12 +493,19 @@
         <div class="card p-6" id="brief-tool" style="scroll-margin-top:140px">
           <h3 class="font-display text-xl font-semibold mb-1">Tool B: 1-page GP / appointment brief</h3>
           <p class="text-sm text-slate-soft mb-4">Answer what you can. The brief builds what to say in your first 2 minutes with the GP, a clear one-page summary in SBAR order with your ideas, concerns and expectations, questions to ask and a "before you leave" checklist. Works for you, a child or someone you care for.</p>
-          <div class="grid sm:grid-cols-2 gap-3 mb-3">
-            <label class="text-sm font-semibold">Where you are
-              <select id="b-country" onchange="setCountry()" class="mt-1 w-full px-4 py-2.5 border border-sand text-sm bg-white font-normal"><option value="uk">United Kingdom</option><option value="us">United States</option><option value="ca">Canada</option></select></label>
-            <label class="text-sm font-semibold">Who you are seeing
-              <select id="b-provider" onchange="setProvider()" class="mt-1 w-full px-4 py-2.5 border border-sand text-sm bg-white font-normal"></select></label>
+          <p class="text-sm font-semibold mb-2">First, where are you?</p>
+          <div id="b-places" class="flex flex-wrap gap-2 mb-3">
+              <button type="button" class="pill" data-place="england" onclick="pickPlace('england')">England</button>
+              <button type="button" class="pill" data-place="scotland" onclick="pickPlace('scotland')">Scotland</button>
+              <button type="button" class="pill" data-place="wales" onclick="pickPlace('wales')">Wales</button>
+              <button type="button" class="pill" data-place="northern-ireland" onclick="pickPlace('northern-ireland')">Northern Ireland</button>
+              <button type="button" class="pill" data-place="usa" onclick="pickPlace('usa')">United States</button>
+              <button type="button" class="pill" data-place="canada" onclick="pickPlace('canada')">Canada</button>
           </div>
+          <select id="b-country" class="hidden" aria-hidden="true" tabindex="-1"><option value="uk">United Kingdom</option><option value="us">United States</option><option value="ca">Canada</option></select>
+          <div id="b-form" class="hidden">
+          <label class="text-sm font-semibold block mb-3">Who you are seeing
+            <select id="b-provider" onchange="setProvider()" class="mt-1 w-full px-4 py-2.5 border border-sand text-sm bg-white font-normal"></select></label>
           <div id="b-resources" class="rounded-2xl border border-sand bg-[#faf8f5] p-4 mb-3 text-sm"></div>
           <div class="grid sm:grid-cols-3 gap-3 mb-3">
             <select id="b-for" class="px-4 py-2.5 border border-sand text-sm bg-white"><option value="me">This is for me</option><option value="child">This is for my child</option><option value="other">Someone I care for</option></select>
@@ -552,6 +565,7 @@
 
           <button onclick="genBrief()" class="px-5 py-2.5 rounded-2xl bg-sage text-white font-semibold text-sm">Build my brief</button>
           <div id="b-out" class="hidden mt-4"></div>
+          </div>
         </div>
       </div>
       <div class="card p-5 mt-8 text-center" id="kc-b2b-banner">
@@ -1524,6 +1538,7 @@
 
     $('search-btn').addEventListener('click', doSearch);
     async function doSearch(){
+      if (NATIONS[currentNation()].intl){ $('intl-panel').scrollIntoView({ behavior:'smooth' }); return; }
       state.condition = $('condition').value.trim();
       state.postcode = $('postcode').value.trim();
       if (!state.condition){ alert('Please pick or type a concern.'); return; }
@@ -1611,6 +1626,8 @@
       'wales': { name:'Wales', health:'NHS Wales',
         links:[['NHS Wales: services and information','https://nhs.wales'],['NHS 111 Wales: urgent advice','https://111.wales.nhs.uk']],
         note:'Wales runs its own NHS. Many pharmacies offer a common ailments service, and prescriptions are free. Concerns can go through the health board’s Putting Things Right process.' },
+      'usa': { name:'the United States', intl:'us' },
+      'canada': { name:'Canada', intl:'ca' },
       'northern-ireland': { name:'Northern Ireland', health:'Health and Social Care (HSC) in Northern Ireland',
         links:[['nidirect: health and wellbeing','https://www.nidirect.gov.uk'],['HSC: local health services','https://hscni.net']],
         note:'Northern Ireland has its own Health and Social Care system. Ask your pharmacy which services they offer, and prescriptions are free. For urgent help outside surgery hours, use your GP out-of-hours service.' }
@@ -1623,8 +1640,24 @@
       state.nation = n;
       try { localStorage.setItem(NATION_KEY, n); } catch(e){}
       var sel = $('nation'); if (sel && sel.value !== n) sel.value = n;
-      if (state.data){ renderResults(); }
+      renderIntl(n);
+      if (window.showPlace) window.showPlace(n);
+      if (state.data && !NATIONS[n].intl){ renderResults(); }
       refreshLetterNationWarning();
+    }
+    // US and Canada have no NHS search: swap the postcode step for local help and the brief.
+    function renderIntl(n){
+      var code = NATIONS[n].intl, panel = $('intl-panel'); if (!panel) return;
+      $('uk-postcode').classList.toggle('hidden', !!code);
+      panel.classList.toggle('hidden', !code);
+      var res = $('results'); if (res) res.classList.toggle('kc-intl', !!code);
+      if (!code) return;
+      var c = countries()[code];
+      panel.innerHTML = '<p class="text-sm text-slate-soft mb-3">Pharmacy First, Right to Choose and the NHS search are UK only. You can still build your appointment brief, and these are good places to start.</p>'
+        + '<div class="flex flex-wrap gap-2 mb-4">' + c.links.map(function(l){ return '<a class="pill" target="_blank" rel="noopener" href="' + l[1] + '">' + esc(l[0]) + '</a>'; }).join('') + '</div>'
+        + '<a class="inline-block px-6 py-3 rounded-2xl bg-sage text-white font-semibold text-sm" href="/prep-tools?country=' + code + '">Build my appointment brief</a>'
+        + '<p class="text-xs text-slate-muted mt-2">In an emergency ' + esc(c.emergency) + '. General information, not medical advice.</p>';
+      
     }
     function nationNotice(){
       var n = currentNation(); if (n === 'england') return '';
@@ -2195,7 +2228,7 @@
         v = v.slice(0, 1500);
         if (e.tagName === 'SELECT'){ var ok = [].some.call(e.options, function(o){ return o.value === v; }); if (ok) e.value = v; }
         else e.value = v;
-        if (id === 'b-country' && window.setCountry) window.setCountry();
+        if (id === 'b-country' && window.setCountry){ window.setCountry(); }
       });
       if (window.setProvider && $('b-provider').options.length) window.setProvider();
       var c = (p.checks && typeof p.checks === 'object') ? p.checks : {};
@@ -2542,9 +2575,19 @@
     }
     (function(){
       var q = new URLSearchParams(location.search).get('country');
-      if (q && countries()[q]) { $('b-country').value = q; setCountry(); }
-      else if (!$('b-provider').options.length) setCountry();
+      var saved = null; try { saved = localStorage.getItem(NATION_KEY); } catch(e){}
+      if (q === 'us' || q === 'ca') showPlace(q === 'us' ? 'usa' : 'canada');
+      else if (saved && NATIONS[saved]) showPlace(saved);
     })();
+    // The brief form stays hidden until the person says where they are.
+    function showPlace(n){
+      $('b-form').classList.remove('hidden');
+      document.querySelectorAll('#b-places [data-place]').forEach(function(x){ var on = x.getAttribute('data-place') === n; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
+      var code = n === 'usa' ? 'us' : n === 'canada' ? 'ca' : 'uk';
+      if ($('b-country').value !== code || !$('b-provider').options.length){ $('b-country').value = code; setCountry(); }
+    }
+    function pickPlace(n){ showPlace(n); setNation(n); }
+    window.pickPlace = pickPlace; window.showPlace = showPlace;
     function briefModel(){
       var who = $('b-for').value, name = ($('b-name').value || '').trim(), age = ($('b-age').value || '').trim();
       var chips = Array.prototype.slice.call(document.querySelectorAll('#b-impact-chips input:checked')).map(function(x){ return x.value; });
@@ -2779,7 +2822,7 @@
     // Paid/demo unlock first (never relocks), then partner branding/unlock on top.
     checkUnlock().then(initPartner);
     renderLog();
-    state.nation = loadNation(); (function(){ var sel = $('nation'); if (sel) sel.value = state.nation; })();
+    state.nation = loadNation(); (function(){ var sel = $('nation'); if (sel) sel.value = state.nation; renderIntl(state.nation); })();
     initInstallBanner();
 
     // PWA "Save to Home Screen" banner.
