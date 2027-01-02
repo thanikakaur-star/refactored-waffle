@@ -46,11 +46,12 @@ function nav() {
   return `<nav class="nav" aria-label="Main"><div class="wrap">
 <a class="logo" href="/" aria-label="Kaur Care home"><img class="emblem" src="/logo-emblem.png" alt="" width="40" height="40"><img class="wm" src="/consultancy/logo-wordmark.png" alt="Kaur Care" width="125" height="28"></a>
 <div class="links">
-<a href="/nhs-search">For Individuals</a>
+<a href="/prep-tools" style="font-weight:700">Appointment brief</a>
 <a href="/employers">For Employers</a>
 <a href="/advisory">Advisory &amp; Audits</a>
 <div class="dropdown"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">NHS Tools ${CHEV}</button>
 <div class="menu" role="menu">
+<a role="menuitem" href="/prep-tools">Appointment brief<small>Preview free, £4.99 for the full page</small></a>
 <a role="menuitem" href="/tools/right-to-choose">Right to Choose letters<small>Draft a polite written request</small></a>
 <a role="menuitem" href="/tools/sbar">SBAR GP brief builder<small>A one-page appointment brief</small></a>
 <a role="menuitem" href="/tools/pharmacy-first">Pharmacy First checker<small>Same-day pharmacist help</small></a>
@@ -60,9 +61,11 @@ function nav() {
 <a href="/about">About</a>
 <a class="btn primary sm" href="/employers#book" data-book="workshop">Book a Discovery Call</a>
 </div>
+<a class="btn primary sm nav-brief" href="/prep-tools">My brief</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false">${MENU}</button>
 </div></nav>
 <div class="drawer" aria-label="Mobile menu">
+<a href="/prep-tools" style="font-weight:700">Appointment brief</a>
 <a href="/nhs-search">For Individuals</a>
 <a href="/employers">For Employers</a>
 <a href="/advisory">Advisory &amp; Audits</a>
